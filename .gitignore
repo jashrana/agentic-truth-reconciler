@@ -1,0 +1,9 @@
+@"
+.venv/
+.scratch/
+__pycache__/
+*.pyc
+.env
+*.db
+*.sqlite3
+"@ | Out-File -FilePath .gitignore -Encoding utf8
