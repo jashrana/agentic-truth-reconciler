@@ -110,6 +110,7 @@ class ClaimDraft(BaseModel):
 class Claim(ClaimDraft):
     source_id: str
     invalid: bool = False
+    attempts: int = 1
 
 
 class WorkerOutput(BaseModel):
