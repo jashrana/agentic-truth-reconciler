@@ -1,6 +1,6 @@
 # Concept taxonomy, metrics and package layout
 
-Status: accepted (2026-12-12), except the section marked proposed
+Status: accepted (2026-12-12)
 
 ## Taxonomy
 
@@ -18,7 +18,7 @@ Open vocabulary with fuzzy alignment was rejected because errors could not be at
 4. **Error attribution:** `EXTRACTION_ERROR`, `RECONCILIATION_ERROR`, `FORMULA_ERROR`.
 5. **Performance:** p50/p95 latency, sequential vs. parallel speedup, tokens, cost at list price, from the recorded live run.
 
-The report states that each divergence class has only 8-9 perturbed cases, so one miss moves recall by more than 10 points.
+The report states that each divergence class has only 8-9 perturbed cases, so one miss moves recall by more than 10 points. It also states that printed-rounding tolerance is loose for small ratios: a `0.01` return on assets accepts 0.005 to 0.015.
 
 ## Layout
 
@@ -32,7 +32,7 @@ ui/app.py
 tests/
 ```
 
-## Proposed, pending plan sign-off
+## Amendments made while planning
 
 These amend ADR 0003 and ADR 0004, and arose while planning.
 
