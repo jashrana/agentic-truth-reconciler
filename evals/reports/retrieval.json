@@ -1,0 +1,781 @@
+{
+  "cases": 50,
+  "filings": 44,
+  "mrr_at_5": 0.050666666666666665,
+  "ndcg_at_5": 0.0577634216852651,
+  "per_case": [
+    {
+      "case_id": "financebench_id_02608",
+      "gold_pages": [
+        55
+      ],
+      "top_5": [
+        73,
+        35,
+        80,
+        94,
+        95
+      ],
+      "mrr_at_5": 0.0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "case_id": "financebench_id_02981",
+      "gold_pages": [
+        64
+      ],
+      "top_5": [
+        88,
+        113,
+        110,
+        39,
+        111
+      ],
+      "mrr_at_5": 0.0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "case_id": "financebench_id_02987",
+      "gold_pages": [
+        68,
+        69
+      ],
+      "top_5": [
+        76,
+        33,
+        79,
+        174,
+        58
+      ],
+      "mrr_at_5": 0.0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "case_id": "financebench_id_03029",
+      "gold_pages": [
+        59
+      ],
+      "top_5": [
+        82,
+        48,
+        87,
+        42,
+        43
+      ],
+      "mrr_at_5": 0.0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "case_id": "financebench_id_03031",
+      "gold_pages": [
+        67
+      ],
+      "top_5": [
+        77,
+        50,
+        79,
+        67,
+        96
+      ],
+      "mrr_at_5": 0.25,
+      "ndcg_at_5": 0.43067655807339306
+    },
+    {
+      "case_id": "financebench_id_03069",
+      "gold_pages": [
+        55,
+        59
+      ],
+      "top_5": [
+        191,
+        156,
+        202,
+        2,
+        62
+      ],
+      "mrr_at_5": 0.0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "case_id": "financebench_id_03282",
+      "gold_pages": [
+        44
+      ],
+      "top_5": [
+        30,
+        50,
+        52,
+        29,
+        51
+      ],
+      "mrr_at_5": 0.0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "case_id": "financebench_id_03471",
+      "gold_pages": [
+        49
+      ],
+      "top_5": [
+        95,
+        94,
+        12,
+        26,
+        5
+      ],
+      "mrr_at_5": 0.0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "case_id": "financebench_id_03473",
+      "gold_pages": [
+        73,
+        75
+      ],
+      "top_5": [
+        168,
+        166,
+        63,
+        124,
+        42
+      ],
+      "mrr_at_5": 0.0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "case_id": "financebench_id_03531",
+      "gold_pages": [
+        53
+      ],
+      "top_5": [
+        76,
+        63,
+        64,
+        71,
+        68
+      ],
+      "mrr_at_5": 0.0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "case_id": "financebench_id_03620",
+      "gold_pages": [
+        61,
+        63
+      ],
+      "top_5": [
+        63,
+        46,
+        53,
+        76,
+        104
+      ],
+      "mrr_at_5": 1.0,
+      "ndcg_at_5": 0.6131471927654584
+    },
+    {
+      "case_id": "financebench_id_03718",
+      "gold_pages": [
+        62
+      ],
+      "top_5": [
+        105,
+        67,
+        93,
+        71,
+        96
+      ],
+      "mrr_at_5": 0.0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "case_id": "financebench_id_03838",
+      "gold_pages": [
+        85
+      ],
+      "top_5": [
+        57,
+        72,
+        94,
+        19,
+        138
+      ],
+      "mrr_at_5": 0.0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "case_id": "financebench_id_03849",
+      "gold_pages": [
+        64,
+        66
+      ],
+      "top_5": [
+        50,
+        40,
+        9,
+        75,
+        45
+      ],
+      "mrr_at_5": 0.0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "case_id": "financebench_id_03856",
+      "gold_pages": [
+        56,
+        60
+      ],
+      "top_5": [
+        48,
+        53,
+        76,
+        74,
+        66
+      ],
+      "mrr_at_5": 0.0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "case_id": "financebench_id_03882",
+      "gold_pages": [
+        49
+      ],
+      "top_5": [
+        140,
+        36,
+        112,
+        152,
+        55
+      ],
+      "mrr_at_5": 0.0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "case_id": "financebench_id_04080",
+      "gold_pages": [
+        58,
+        60
+      ],
+      "top_5": [
+        69,
+        83,
+        50,
+        36,
+        43
+      ],
+      "mrr_at_5": 0.0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "case_id": "financebench_id_04103",
+      "gold_pages": [
+        52,
+        54
+      ],
+      "top_5": [
+        106,
+        61,
+        57,
+        102,
+        108
+      ],
+      "mrr_at_5": 0.0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "case_id": "financebench_id_04171",
+      "gold_pages": [
+        56
+      ],
+      "top_5": [
+        48,
+        47,
+        114,
+        178,
+        175
+      ],
+      "mrr_at_5": 0.0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "case_id": "financebench_id_04209",
+      "gold_pages": [
+        37
+      ],
+      "top_5": [
+        29,
+        50,
+        44,
+        4,
+        46
+      ],
+      "mrr_at_5": 0.0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "case_id": "financebench_id_04254",
+      "gold_pages": [
+        85,
+        87
+      ],
+      "top_5": [
+        68,
+        87,
+        85,
+        89,
+        66
+      ],
+      "mrr_at_5": 0.5,
+      "ndcg_at_5": 0.6934264036172708
+    },
+    {
+      "case_id": "financebench_id_04302",
+      "gold_pages": [
+        45
+      ],
+      "top_5": [
+        74,
+        12,
+        15,
+        39,
+        37
+      ],
+      "mrr_at_5": 0.0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "case_id": "financebench_id_04412",
+      "gold_pages": [
+        66,
+        68
+      ],
+      "top_5": [
+        57,
+        76,
+        102,
+        21,
+        91
+      ],
+      "mrr_at_5": 0.0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "case_id": "financebench_id_04417",
+      "gold_pages": [
+        51
+      ],
+      "top_5": [
+        42,
+        34,
+        66,
+        80,
+        43
+      ],
+      "mrr_at_5": 0.0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "case_id": "financebench_id_04458",
+      "gold_pages": [
+        39,
+        41
+      ],
+      "top_5": [
+        26,
+        29,
+        46,
+        11,
+        2
+      ],
+      "mrr_at_5": 0.0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "case_id": "financebench_id_04481",
+      "gold_pages": [
+        61,
+        63
+      ],
+      "top_5": [
+        53,
+        46,
+        110,
+        39,
+        99
+      ],
+      "mrr_at_5": 0.0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "case_id": "financebench_id_04660",
+      "gold_pages": [
+        67
+      ],
+      "top_5": [
+        40,
+        79,
+        67,
+        91,
+        60
+      ],
+      "mrr_at_5": 0.3333333333333333,
+      "ndcg_at_5": 0.5
+    },
+    {
+      "case_id": "financebench_id_04672",
+      "gold_pages": [
+        57
+      ],
+      "top_5": [
+        98,
+        86,
+        105,
+        93,
+        96
+      ],
+      "mrr_at_5": 0.0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "case_id": "financebench_id_04700",
+      "gold_pages": [
+        51
+      ],
+      "top_5": [
+        21,
+        75,
+        20,
+        3,
+        76
+      ],
+      "mrr_at_5": 0.0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "case_id": "financebench_id_04735",
+      "gold_pages": [
+        58,
+        62
+      ],
+      "top_5": [
+        104,
+        2,
+        52,
+        75,
+        73
+      ],
+      "mrr_at_5": 0.0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "case_id": "financebench_id_04784",
+      "gold_pages": [
+        47
+      ],
+      "top_5": [
+        76,
+        17,
+        32,
+        19,
+        28
+      ],
+      "mrr_at_5": 0.0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "case_id": "financebench_id_04854",
+      "gold_pages": [
+        51
+      ],
+      "top_5": [
+        36,
+        12,
+        16,
+        94,
+        51
+      ],
+      "mrr_at_5": 0.2,
+      "ndcg_at_5": 0.38685280723454163
+    },
+    {
+      "case_id": "financebench_id_04980",
+      "gold_pages": [
+        62
+      ],
+      "top_5": [
+        53,
+        73,
+        52,
+        15,
+        56
+      ],
+      "mrr_at_5": 0.0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "case_id": "financebench_id_05718",
+      "gold_pages": [
+        85
+      ],
+      "top_5": [
+        38,
+        64,
+        105,
+        65,
+        67
+      ],
+      "mrr_at_5": 0.0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "case_id": "financebench_id_05915",
+      "gold_pages": [
+        301,
+        303
+      ],
+      "top_5": [
+        112,
+        327,
+        95,
+        322,
+        349
+      ],
+      "mrr_at_5": 0.0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "case_id": "financebench_id_06247",
+      "gold_pages": [
+        56,
+        58
+      ],
+      "top_5": [
+        48,
+        39,
+        30,
+        173,
+        266
+      ],
+      "mrr_at_5": 0.0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "case_id": "financebench_id_06272",
+      "gold_pages": [
+        62,
+        65
+      ],
+      "top_5": [
+        131,
+        55,
+        95,
+        66,
+        160
+      ],
+      "mrr_at_5": 0.0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "case_id": "financebench_id_06655",
+      "gold_pages": [
+        37,
+        39
+      ],
+      "top_5": [
+        19,
+        0,
+        41,
+        18,
+        81
+      ],
+      "mrr_at_5": 0.0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "case_id": "financebench_id_06741",
+      "gold_pages": [
+        50,
+        55
+      ],
+      "top_5": [
+        34,
+        33,
+        80,
+        55,
+        69
+      ],
+      "mrr_at_5": 0.25,
+      "ndcg_at_5": 0.2640681225725909
+    },
+    {
+      "case_id": "financebench_id_07507",
+      "gold_pages": [
+        61
+      ],
+      "top_5": [
+        72,
+        10,
+        88,
+        37,
+        93
+      ],
+      "mrr_at_5": 0.0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "case_id": "financebench_id_07661",
+      "gold_pages": [
+        89
+      ],
+      "top_5": [
+        52,
+        73,
+        137,
+        10,
+        133
+      ],
+      "mrr_at_5": 0.0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "case_id": "financebench_id_07966",
+      "gold_pages": [
+        69,
+        72
+      ],
+      "top_5": [
+        58,
+        59,
+        93,
+        119,
+        94
+      ],
+      "mrr_at_5": 0.0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "case_id": "financebench_id_08135",
+      "gold_pages": [
+        37
+      ],
+      "top_5": [
+        46,
+        42,
+        48,
+        47,
+        61
+      ],
+      "mrr_at_5": 0.0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "case_id": "financebench_id_08286",
+      "gold_pages": [
+        37
+      ],
+      "top_5": [
+        72,
+        0,
+        69,
+        79,
+        80
+      ],
+      "mrr_at_5": 0.0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "case_id": "financebench_id_09724",
+      "gold_pages": [
+        61
+      ],
+      "top_5": [
+        46,
+        48,
+        76,
+        41,
+        74
+      ],
+      "mrr_at_5": 0.0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "case_id": "financebench_id_10130",
+      "gold_pages": [
+        69,
+        71
+      ],
+      "top_5": [
+        42,
+        76,
+        44,
+        45,
+        121
+      ],
+      "mrr_at_5": 0.0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "case_id": "financebench_id_10136",
+      "gold_pages": [
+        44,
+        48
+      ],
+      "top_5": [
+        17,
+        27,
+        34,
+        70,
+        35
+      ],
+      "mrr_at_5": 0.0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "case_id": "financebench_id_10285",
+      "gold_pages": [
+        51
+      ],
+      "top_5": [
+        52,
+        109,
+        63,
+        71,
+        48
+      ],
+      "mrr_at_5": 0.0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "case_id": "financebench_id_10420",
+      "gold_pages": [
+        129,
+        131
+      ],
+      "top_5": [
+        110,
+        170,
+        194,
+        161,
+        83
+      ],
+      "mrr_at_5": 0.0,
+      "ndcg_at_5": 0.0
+    },
+    {
+      "case_id": "financebench_id_10499",
+      "gold_pages": [
+        49,
+        51
+      ],
+      "top_5": [
+        54,
+        78,
+        37,
+        136,
+        65
+      ],
+      "mrr_at_5": 0.0,
+      "ndcg_at_5": 0.0
+    }
+  ]
+}

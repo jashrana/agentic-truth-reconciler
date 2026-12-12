@@ -146,12 +146,13 @@ class ItemResult(BaseModel):
 
 
 class CallTelemetry(BaseModel):
-    role: Literal["planner", "worker"]
+    role: Literal["planner", "worker", "baseline"]
     model: str
     latency_s: float
     wait_s: float
     input_tokens: int
     output_tokens: int
+    source_id: str | None = None  # set on worker calls
 
 
 class ReconciliationResult(BaseModel):

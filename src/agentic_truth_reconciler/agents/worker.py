@@ -71,7 +71,7 @@ def _by_key(output: WorkerOutput, key: str) -> list[ClaimDraft]:
 async def extract(llm, model, run_id, source: Source, items: list[LineItemSpec]):
     """Return the source's claims, one per item in order, and the telemetry of each call."""
     output, telemetry = await llm.call("worker", model, SYSTEM, _prompt(source, items), WorkerOutput)
-    calls = [telemetry]
+    calls = [telemetry.model_copy(update={"source_id": source.source_id})]
     drafts = {item.key: _by_key(output, item.key) for item in items}
     problems = {key: _problem(found, source.content) for key, found in drafts.items()}
     failed = [item for item in items if problems[item.key]]
@@ -80,7 +80,7 @@ async def extract(llm, model, run_id, source: Source, items: list[LineItemSpec])
         reasons = "\n".join(f"- {item.key}: {problems[item.key]}" for item in failed)
         prompt = f"{_prompt(source, failed)}\n\nYour previous answer was rejected:\n{reasons}"
         output, telemetry = await llm.call("worker", model, SYSTEM, prompt, WorkerOutput)
-        calls.append(telemetry)
+        calls.append(telemetry.model_copy(update={"source_id": source.source_id}))
 
     claims = []
     for item in items:

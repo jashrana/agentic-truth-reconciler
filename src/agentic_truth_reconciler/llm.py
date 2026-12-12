@@ -11,7 +11,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ValidationError
 from pydantic_ai import Agent
-from pydantic_ai.exceptions import ModelHTTPError
+from pydantic_ai.exceptions import ModelHTTPError, UnexpectedModelBehavior
 
 from agentic_truth_reconciler.models import CallTelemetry
 
@@ -72,26 +72,32 @@ class LLM:
         path = self.record_dir / f"{hashlib.sha256(key.encode('utf-8')).hexdigest()}.json"
         if self.mode != "live" and path.exists():
             recording = json.loads(path.read_text(encoding="utf-8"))
-            try:
-                output = output_type.model_validate(recording["output"])
-                return output, CallTelemetry.model_validate(recording["telemetry"])
-            except ValidationError:
-                pass  # recorded under an older schema
+            if "error" not in recording:
+                try:
+                    output = output_type.model_validate(recording["output"])
+                    return output, CallTelemetry.model_validate(recording["telemetry"])
+                except ValidationError:
+                    pass  # recorded under an older schema
+            elif self.mode == "replay":
+                raise UnexpectedModelBehavior(recording["error"])
         if self.mode == "replay":
             raise ReplayMiss(f"no recording for {role} call {path.name}; run with --live or --resume")
 
-        output, telemetry = await self._request(role, model, system, prompt, output_type)
+        try:
+            output, telemetry = await self._request(role, model, system, prompt, output_type)
+        except UnexpectedModelBehavior as error:
+            # Recorded too, so a replay fails this case the way the live run did.
+            self._record(path, {"error": error.message})
+            raise
+        recording = {"output": output.model_dump(mode="json"), "telemetry": telemetry.model_dump()}
+        self._record(path, recording)
+        return output, telemetry
+
+    def _record(self, path: Path, recording: dict) -> None:
         self.record_dir.mkdir(parents=True, exist_ok=True)
         tmp = path.with_suffix(".tmp")
-        tmp.write_text(
-            json.dumps(
-                {"output": output.model_dump(mode="json"), "telemetry": telemetry.model_dump()},
-                indent=2,
-            ),
-            encoding="utf-8",
-        )
+        tmp.write_text(json.dumps(recording, indent=2), encoding="utf-8")
         os.replace(tmp, path)
-        return output, telemetry
 
     async def _request(self, role, model, system, prompt, output_type):
         started = self.clock()

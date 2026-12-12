@@ -42,5 +42,6 @@ These amend ADR 0003 and ADR 0004, and arose while planning.
 - `capex` and `dividends_paid` enter the Formula as magnitudes: filings print them as negative outflows and the planner never sees the sign. Claims and comparisons keep the printed sign.
 - Speedup is computed from recorded latencies (sum of all calls vs. critical path), because request pacing would hide it in measured wall-clock time.
 - `--resume` runs live but reuses existing recordings, so a spent daily quota does not repeat finished calls.
-- Replay takes model IDs from the recording manifest, so an `.env` model override during recording does not break replay elsewhere.
+- Recordings are keyed without the model ID and each stores the model that produced it, so an `.env` model override during recording does not break replay elsewhere.
+- A response that never fits its schema is recorded as a failure, so replay fails that case the same way.
 - Ledgers carry a few extra rows from the same statement, so workers must pick the right one.

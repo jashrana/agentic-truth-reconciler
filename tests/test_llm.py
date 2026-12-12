@@ -5,7 +5,7 @@ from itertools import pairwise
 
 import pytest
 from pydantic import BaseModel
-from pydantic_ai.exceptions import ModelHTTPError
+from pydantic_ai.exceptions import ModelHTTPError, UnexpectedModelBehavior
 from pydantic_ai.models.test import TestModel
 
 from agentic_truth_reconciler.llm import LLM, ReplayMiss, agent_transport, load_models
@@ -200,3 +200,13 @@ async def test_agent_transport_returns_output_and_usage():
     out, input_tokens, output_tokens = await agent_transport(TestModel(), "system", "prompt", Out)
     assert isinstance(out, Out)
     assert input_tokens > 0 and output_tokens > 0
+
+
+async def test_unusable_output_is_recorded_so_replay_fails_the_same_way(tmp_path, fake_time):
+    error = UnexpectedModelBehavior("never matched the schema")
+    with pytest.raises(UnexpectedModelBehavior):
+        await call(make("live", tmp_path, fake_time, scripted([error])))
+    with pytest.raises(UnexpectedModelBehavior, match="never matched"):
+        await call(make("replay", tmp_path, fake_time, scripted([])))
+    out, _ = await call(make("resume", tmp_path, fake_time, scripted([ok(3)])))
+    assert out.x == 3
