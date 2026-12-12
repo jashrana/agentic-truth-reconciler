@@ -1,5 +1,8 @@
 """One worker reads one source and fills the planned keys, with one retry for bad claims."""
 
+import re
+from decimal import Decimal
+
 from ..models import (
     Claim,
     ClaimDraft,
@@ -25,10 +28,19 @@ The source may name a line differently from the description: match by meaning. I
 not report a key, set value and every other field except key to null. Never guess or derive a value."""
 
 
+# A printed number: optional thousands separators and decimals.
+_NUMBER = re.compile(r"(?:\d{1,3}(?:,\d{3})+(?!\d)|\d+)(?:\.\d+)?|\.\d+")
+
+
 def quote_ok(quote: str, content: str) -> bool:
     """True if the quote appears in the content, ignoring whitespace."""
     needle = "".join(quote.split())
     return bool(needle) and needle in "".join(content.split())
+
+
+def value_in_quote(value: Decimal, quote: str) -> bool:
+    """True if the quote prints this number. Sign is not checked: (4,625) and a stated loss both count."""
+    return any(Decimal(n.replace(",", "")) == abs(value) for n in _NUMBER.findall(quote))
 
 
 def _prompt(source: Source, items: list[LineItemSpec]) -> str:
@@ -47,6 +59,8 @@ def _problem(drafts: list[ClaimDraft], content: str) -> str | None:
         return "value has no unit"
     if not quote_ok(claim.evidence_quote or "", content):
         return "evidence_quote is not copied from the source"
+    if not value_in_quote(claim.value, claim.evidence_quote):
+        return "evidence_quote does not contain the value"
     return None
 
 

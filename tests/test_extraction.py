@@ -89,6 +89,46 @@ def test_quote_ok_ignores_whitespace_only():
     assert not worker.quote_ok("  ", "net revenue 5")
 
 
+@pytest.mark.parametrize(
+    ("value", "quote"),
+    [
+        ("1248", "Total 1,248"),
+        ("1248", "Total 1248"),
+        ("-4625", "Capital expenditures (4,625)"),
+        ("-4625", "Capital expenditures $ (4,625)"),
+        ("-4625", "Capital expenditures -4625"),
+        ("4.6", "$ 4.60"),
+        ("4.60", "$ 4.6"),
+        ("39403", "Revenue\n $\n39,403\n $\n39,528"),
+        ("1854", "January 31,2015\n1,854."),
+        ("0.5", "rate of .50%"),
+    ],
+)
+def test_value_in_quote(value, quote):
+    assert worker.value_in_quote(Decimal(value), quote)
+
+
+@pytest.mark.parametrize(
+    ("value", "quote"),
+    [
+        ("1249", "Total 1,248"),
+        ("248", "Total 1,248"),
+        ("4.6", "$ 4.625"),
+        ("1248000000", "Total 1,248"),
+        ("5", "no digits here"),
+    ],
+)
+def test_value_not_in_quote(value, quote):
+    assert not worker.value_in_quote(Decimal(value), quote)
+
+
+async def test_real_quote_with_wrong_number_is_rejected():
+    wrong = draft(INCOME, "1845", "Operating income 1,854")
+    llm, claims, _, _ = await extract(output(GOOD_REVENUE, wrong), output(wrong))
+    assert "does not contain the value" in llm.prompts[1]
+    assert claims[INCOME].invalid
+
+
 async def test_good_claims_need_one_call():
     llm, claims, claim_set, telemetry = await extract(output(GOOD_REVENUE, GOOD_INCOME))
     assert len(llm.calls) == len(telemetry) == 1

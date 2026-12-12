@@ -80,7 +80,7 @@ Cases whose Synthetic Ledger is unperturbed.
 Cases whose Synthetic Ledger carries one Perturbation.
 
 **Citation Grounding Rate**:
-The share of claims whose evidence quote is found verbatim in the source, on the first attempt and after retry.
+The share of claims whose evidence quote is found verbatim in the source and prints the claimed number, on the first attempt and after retry.
 
 **HITL Routing Precision**:
 The share of items sent to a human that carry a real Perturbation.

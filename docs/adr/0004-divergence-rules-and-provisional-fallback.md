@@ -24,6 +24,8 @@ On `SOURCE_CONFLICT`, the Formula uses A's value, the `ReconciliationResult` is 
 
 A claim whose `evidence_quote` fails the substring check is retried once, then counted as `EXTRACTION_ERROR`. It is never treated as a missing value, so it cannot produce a false `SILENT_OMISSION`.
 
+Amended 2026-12-12: the quote must also print the claimed number, so a real line paired with a wrong value fails the same way. Numbers are compared as decimals, ignoring thousands separators and trailing zeros. Sign is not compared, because filings show negatives as parentheses or as words such as "net loss"; a wrong sign surfaces instead as a disagreement with the other source.
+
 ## Consequences
 
 - Ledger perturbations cannot change the computed answer, so end-to-end accuracy measures extraction and Formula only. Reconciliation quality is measured by precision, recall and F1 per Divergence Type.
