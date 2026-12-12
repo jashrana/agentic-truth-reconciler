@@ -1,4 +1,4 @@
-# Veritas Reconcile Implementation Plan
+# Agentic Truth Reconciler Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
@@ -33,7 +33,7 @@
 
 ### Task 1: Package skeleton and models
 
-**Files:** Create `src/veritas_reconcile/models.py`, `tests/test_models.py`; modify `pyproject.toml`.
+**Files:** Create `src/agentic_truth_reconciler/models.py`, `tests/test_models.py`; modify `pyproject.toml`.
 
 **Produces:** (all Pydantic v2 unless noted)
 
@@ -77,7 +77,7 @@ def test_unit_conversion():
 
 ### Task 2: Formula evaluator and answer matching
 
-**Files:** Create `src/veritas_reconcile/formula.py`, `tests/test_formula.py`.
+**Files:** Create `src/agentic_truth_reconciler/formula.py`, `tests/test_formula.py`.
 
 **Consumes:** `Unit`, `from_base`.
 
@@ -120,7 +120,7 @@ def test_answer_matches(predicted, truth, ok):
 
 ### Task 3: Merger and classifier
 
-**Files:** Create `src/veritas_reconcile/agents/{__init__,merger,classifier}.py`, `tests/test_classifier.py`.
+**Files:** Create `src/agentic_truth_reconciler/agents/{__init__,merger,classifier}.py`, `tests/test_classifier.py`.
 
 **Consumes:** `Claim`, `ItemResult`, `ExtractedClaimSet`, `to_base`.
 
@@ -210,7 +210,7 @@ Plus: conflict shifts the value by 3-7% even after rounding; omission removes ex
 
 ### Task 5: LLM wrapper (replay, pacing, backoff)
 
-**Files:** Create `src/veritas_reconcile/llm.py`, `tests/test_llm.py`.
+**Files:** Create `src/agentic_truth_reconciler/llm.py`, `tests/test_llm.py`.
 
 **Consumes:** `CallTelemetry`.
 
@@ -249,7 +249,7 @@ Plus, one test each:
 
 ### Task 6: Planner, worker, dispatcher
 
-**Files:** Create `src/veritas_reconcile/orchestrator/{__init__,planner,dispatcher}.py`, `src/veritas_reconcile/agents/worker.py`, `tests/test_extraction.py`.
+**Files:** Create `src/agentic_truth_reconciler/orchestrator/{__init__,planner,dispatcher}.py`, `src/agentic_truth_reconciler/agents/worker.py`, `tests/test_extraction.py`.
 
 **Consumes:** `LLM.call`, `Plan`, `WorkerOutput`, `ExtractedClaimSet`, `Source`, `LineItemSpec`.
 
@@ -272,7 +272,7 @@ Plus, one test each:
 
 ### Task 7: Pipeline, audit trail and HITL queue
 
-**Files:** Create `src/veritas_reconcile/store.py`, `src/veritas_reconcile/orchestrator/pipeline.py`, `tests/test_pipeline.py`.
+**Files:** Create `src/agentic_truth_reconciler/store.py`, `src/agentic_truth_reconciler/orchestrator/pipeline.py`, `tests/test_pipeline.py`.
 
 **Consumes:** `plan`, `dispatch`, `reconcile`, `solve`.
 
@@ -329,11 +329,11 @@ Needs the real key. About 150 calls, so at least 11 minutes of pacing.
 
 ### Task 10: API, UI and README
 
-**Files:** Create `src/veritas_reconcile/api.py`, `ui/app.py`, `tests/test_api.py`, `tests/test_ui.py`; modify `README.md`.
+**Files:** Create `src/agentic_truth_reconciler/api.py`, `ui/app.py`, `tests/test_api.py`, `tests/test_ui.py`; modify `README.md`.
 
 **Consumes:** `Store`, `run_case`, `LLM`, report JSON.
 
-**Produces:** `create_app(store: Store) -> FastAPI` with `GET /reviews`, `GET /results/{run_id}`, `POST /reviews/{id}/resolve` (`{value, unit}`); database at `data/veritas.db`.
+**Produces:** `create_app(store: Store) -> FastAPI` with `GET /reviews`, `GET /results/{run_id}`, `POST /reviews/{id}/resolve` (`{value, unit}`); database at `data/reconciler.db`.
 
 - [ ] **Step 1: Failing tests:** resolve returns 200, again 409, unknown ID 404; `AppTest.from_file("ui/app.py").run()` raises no exception with no key set.
 - [ ] **Step 2:** Run; expected FAIL.

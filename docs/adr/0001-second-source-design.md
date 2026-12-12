@@ -2,7 +2,7 @@
 
 Status: accepted (2026-12-12)
 
-Veritas Reconcile is a portfolio and live-demo project, so reproducibility, offline CI and defensible metrics matter more than source independence. Source B is therefore a synthetic ledger of line items (`label`, `value`, `unit`, `fiscal_period`, `source_doc_id`) derived from FinanceBench evidence, built once, reviewed by hand and committed.
+Agentic Truth Reconciler is a portfolio and live-demo project, so reproducibility, offline CI and defensible metrics matter more than source independence. Source B is therefore a synthetic ledger of line items (`label`, `value`, `unit`, `fiscal_period`, `source_doc_id`) derived from FinanceBench evidence, built once, reviewed by hand and committed.
 
 ## Considered options
 

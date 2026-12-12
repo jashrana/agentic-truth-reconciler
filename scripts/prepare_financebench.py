@@ -1,5 +1,5 @@
 """
-Day 1 Dataset & Benchmark Builder for Veritas Reconcile.
+Day 1 Dataset & Benchmark Builder for Agentic Truth Reconciler.
 Downloads PatronusAI/financebench and constructs:
 1. evals/dataset/clean_split.json  -> Real ground-truth multi-source cases
 2. evals/dataset/dirty_split.json  -> Controlled adversarial conflict/omission/drift cases

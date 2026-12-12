@@ -3,7 +3,7 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from veritas_reconcile.models import (
+from agentic_truth_reconciler.models import (
     Claim,
     Concept,
     LineItemSpec,

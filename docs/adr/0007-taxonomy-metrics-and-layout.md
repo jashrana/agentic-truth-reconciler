@@ -23,7 +23,7 @@ The report states that each divergence class has only 8-9 perturbed cases, so on
 ## Layout
 
 ```text
-src/veritas_reconcile/
+src/agentic_truth_reconciler/
   models.py  llm.py  formula.py  store.py  api.py
   orchestrator/   planner, dispatcher, pipeline
   agents/         worker, merger, classifier

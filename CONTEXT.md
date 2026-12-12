@@ -1,4 +1,4 @@
-# Veritas Reconcile
+# Agentic Truth Reconciler
 
 Reconciles the same financial facts across multiple sources and classifies where they diverge.
 

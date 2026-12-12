@@ -35,7 +35,7 @@ Before writing or modifying application code for any new feature, module, or arc
 
 ## 2. Environment & Platform Constraints (Windows + VS Code)
 - **OS & IDE:** Windows 10/11 (`win32`), developed in VS Code.
-- **Runtime & Package Manager:** Python 3.12 (via Anaconda base interpreter) managed exclusively with `uv`.
+- **Runtime & Package Manager:** Python 3.12 (interpreter from the Anaconda `veritas-ai` environment) managed exclusively with `uv`.
   - Run all commands via `uv run ...` (e.g., `uv run pytest`, `uv run python ...`).
   - Add dependencies only via `uv add <pkg>` (never `pip install`).
 - **Windows File & Encoding Safety:**
@@ -48,10 +48,10 @@ Before writing or modifying application code for any new feature, module, or arc
 ## 3. Project Scope & Architectural Invariants
 - **Objective:** Multi-source truth and divergence reconciliation engine benchmarked on `PatronusAI/financebench` (`evals/dataset/clean_split.json` and `evals/dataset/dirty_split.json`).
 - **Stack:** Python 3.12, `FastAPI`, `Pydantic v2`, `pydantic-ai` (or structured LLM tool-calling), `SQLite` (audit trail & HITL queue), `Streamlit` + `Plotly` (UI), `pytest`, `ruff`.
-- **Parallel Subagent Isolation (`src/veritas_reconcile/orchestrator/`):**
+- **Parallel Subagent Isolation (`src/agentic_truth_reconciler/orchestrator/`):**
   - Dispatch one worker subagent per source concurrently using `asyncio` with an `asyncio.Semaphore(5)`.
   - Each worker writes its validated Pydantic output (`ExtractedClaimSet`) strictly to `.scratch/<run_id>/worker_<source_id>.json`. Workers never read sibling scratch files or mutate shared state.
-- **Deterministic Merge & Divergence Classification (`src/veritas_reconcile/agents/`):**
+- **Deterministic Merge & Divergence Classification (`src/agentic_truth_reconciler/agents/`):**
   - Normalize financial units (`USD`, `USD_MILLIONS`, `USD_THOUSANDS`, `PERCENT`) prior to numeric comparison.
   - Classify every reconciled metric into exactly one `DivergenceType` enum:
     - `CONFIRMED_MATCH`: Values agree within tolerance (default `0.5%`) across >= 2 sources.
