@@ -19,7 +19,7 @@
 - Workers receive one source and `Plan.items`: never the question, Formula or sibling output.
 - Comparison tolerance 0.5%. Worker dispatch `Semaphore(5)`; LLM calls `MAX_CONCURRENT_LLM_CALLS=3`, `LLM_MIN_INTERVAL_SEC=4.5`.
 - Models: `google:gemini-3.8-flash` (planner), `google:gemini-3.5-flash-lite` (workers).
-- Each task ends with `uv run ruff check .` and `uv run pytest` exiting 0, then one commit on branch `feat/reconciliation-engine`.
+- Each task ends with `uv run ruff check .` and `uv run pytest` exiting 0, then **stop**: list created and modified files and suggest a commit message. Agents never commit, push or switch branches (`CLAUDE.md` Section 6).
 
 ## Review Focus
 
@@ -49,7 +49,7 @@
 - `HITLReviewItem(id: int, run_id, case_id, key, provisional_value: Decimal|None, status: "pending"|"resolved", resolved_value: Decimal|None)`
 - `to_base(value: Decimal, unit: Unit) -> Decimal`, `from_base(value: Decimal, unit: Unit) -> Decimal`
 
-- [ ] **Step 1:** Create the branch `feat/reconciliation-engine`; commit the existing docs, scripts and package stub. Confirm `git status` does not list `.env`.
+- [ ] **Step 1:** Confirm with `git status` that the branch is `feat/reconciliation-engine`, the docs baseline is committed (both done by the user) and `.env` is not listed.
 - [ ] **Step 2:** Add to `pyproject.toml`: `[tool.pytest.ini_options]` with `asyncio_mode = "auto"`, `pythonpath = ["."]`, `testpaths = ["tests"]`.
 - [ ] **Step 3: Failing tests**
 
@@ -73,7 +73,7 @@ def test_unit_conversion():
 
 - [ ] **Step 4:** Run `uv run pytest tests/test_models.py`. Expected: FAIL, import error.
 - [ ] **Step 5:** Implement. Formula names are collected with `ast.walk` over `ast.Name`.
-- [ ] **Step 6:** Run tests (PASS) and ruff; commit.
+- [ ] **Step 6:** Run tests (PASS) and ruff; report and stop.
 
 ### Task 2: Formula evaluator and answer matching
 
@@ -116,7 +116,7 @@ def test_answer_matches(predicted, truth, ok):
 
 - [ ] **Step 2:** Run; expected FAIL.
 - [ ] **Step 3:** Implement with an `ast` whitelist: `+ - * / **`, unary minus, names, numeric constants. Exponent magnitude above 10 is rejected. Every arithmetic, syntax or lookup error becomes `FormulaError`. Match rule: `abs(p - g) <= max(0.005 * abs(g), 0.5 * 10**-decimals)`.
-- [ ] **Step 4:** Run tests and ruff; commit.
+- [ ] **Step 4:** Run tests and ruff; report and stop.
 
 ### Task 3: Merger and classifier
 
@@ -165,7 +165,7 @@ Plus `test_reconcile_marks_conflict`: conflicting sets give `value == Decimal("1
 
 - [ ] **Step 2:** Run; expected FAIL.
 - [ ] **Step 3:** Implement the rules of ADR 0004 in table order.
-- [ ] **Step 4:** Run tests and ruff; commit.
+- [ ] **Step 4:** Run tests and ruff; report and stop.
 
 ### Task 4: Gold data and benchmark builder
 
@@ -203,10 +203,10 @@ Plus: conflict shifts the value by 3-7% even after rounding; omission removes ex
 
 - [ ] **Step 2:** Run; expected FAIL.
 - [ ] **Step 3:** Implement. Use one `random.Random(seed)`; rename synonyms are a hand-written `dict[Concept, str]`.
-- [ ] **Step 4:** Run tests and ruff; commit.
+- [ ] **Step 4:** Run tests and ruff; report and stop.
 - [ ] **Step 5:** Draft all 50 cases in `authored.json` from the FinanceBench evidence (ADR 0006): labels verbatim, values as printed with sign, every Formula input, plus 2-4 other rows from the same statement.
 - [ ] **Step 6:** Run `uv run python scripts/prepare_financebench.py`. Expected: 25 clean, 25 dirty, problems listed per case. Never bend a value to pass; list unresolved cases at the top of `docs/gold-review.md` with the reason.
-- [ ] **Step 7: STOP for human review** of `docs/gold-review.md` (per case: question, answer, computed, pass/fail, rows). Apply corrections, rebuild, commit.
+- [ ] **Step 7: STOP for human review** of `docs/gold-review.md` (per case: question, answer, computed, pass/fail, rows). Apply corrections, rebuild, report and stop.
 
 ### Task 5: LLM wrapper (replay, pacing, backoff)
 
@@ -245,7 +245,7 @@ Plus, one test each:
 
 - [ ] **Step 2:** Run; expected FAIL.
 - [ ] **Step 3:** Implement. Delay is `min(60, 2 * 2**attempt) + jitter()`, or `Retry-After` seconds when numeric. `wait_s` covers semaphore, pacing and backoff; `latency_s` covers only the successful request. Live modes read `MAX_CONCURRENT_LLM_CALLS`, `LLM_MIN_INTERVAL_SEC`, `PLANNER_MODEL`, `WORKER_MODEL`.
-- [ ] **Step 4:** Run tests and ruff; commit.
+- [ ] **Step 4:** Run tests and ruff; report and stop.
 
 ### Task 6: Planner, worker, dispatcher
 
@@ -268,7 +268,7 @@ Plus, one test each:
   - dispatch writes `<tmp>/<run_id>/worker_<source_id>.json` for each source and leaves no `.tmp`
 - [ ] **Step 2:** Run; expected FAIL.
 - [ ] **Step 3:** Implement. The planner system prompt lists the `Concept` values, the key format, the units, and asks for a percent formula to include `* 100`. The worker prompt asks for one claim per key, label and value as printed, a verbatim quote, and null when absent. Prompts carry no timestamps or IDs, so replay keys stay stable.
-- [ ] **Step 4:** Run tests and ruff; commit.
+- [ ] **Step 4:** Run tests and ruff; report and stop.
 
 ### Task 7: Pipeline, audit trail and HITL queue
 
@@ -291,7 +291,7 @@ Plus, one test each:
   - zero division: `answer is None`, `error` set, no exception
 - [ ] **Step 2:** Run; expected FAIL.
 - [ ] **Step 3:** Implement with stdlib `sqlite3`; results are stored as `model_dump_json()`. `resolve` updates the item value and reruns `compute`.
-- [ ] **Step 4:** Run tests and ruff; commit.
+- [ ] **Step 4:** Run tests and ruff; report and stop.
 
 ### Task 8: Metrics and benchmark runner
 
@@ -313,7 +313,7 @@ Plus, one test each:
   - the Markdown contains `synthetic`, `model-assisted`, `8-9`, `computed from recorded latencies` and the printed-rounding note (`0.01` accepts `0.005`-`0.015`)
 - [ ] **Step 2:** Run; expected FAIL.
 - [ ] **Step 3:** Implement. Report P/R/F1 pooled over 50 cases and, separately, on `dirty_split` alone. Percentiles use `statistics.quantiles`. A case that raises is recorded as failed and the run continues, except quota exhaustion, which stops with a message to use `--resume`.
-- [ ] **Step 4:** Run tests and ruff; commit.
+- [ ] **Step 4:** Run tests and ruff; report and stop.
 
 ### Task 9: Live recording
 
@@ -325,7 +325,7 @@ Needs the real key. About 150 calls, so at least 11 minutes of pacing.
 - [ ] **Step 2:** `uv run python -m evals.run --live --case <one id>`. Expected: one result, valid structured output, recordings written. Fix any schema Gemini rejects before continuing.
 - [ ] **Step 3:** `uv run python -m evals.run --resume`. Expected: 50 cases. If quota stops it, rerun the next day.
 - [ ] **Step 4:** Unset the key and run `uv run python -m evals.run`. Expected: identical metrics, no `ReplayMiss`.
-- [ ] **Step 5:** Confirm no recording contains the key; commit recordings and report.
+- [ ] **Step 5:** Confirm no recording contains the key; list recordings and report for the user to commit.
 
 ### Task 10: API, UI and README
 
@@ -339,4 +339,4 @@ Needs the real key. About 150 calls, so at least 11 minutes of pacing.
 - [ ] **Step 2:** Run; expected FAIL.
 - [ ] **Step 3:** Implement. The UI calls `Store` and `run_case` directly in replay mode: pick a case, see claims with quotes, divergences and answer, resolve a review and watch the answer change; a second tab plots the report with Plotly.
 - [ ] **Step 4:** README: what it does, run commands, the synthetic-ledger and model-assisted-gold disclosures, FinanceBench attribution. Check the dataset licence on its Hugging Face page before publishing the repository.
-- [ ] **Step 5:** `uv run streamlit run ui/app.py`, resolve one conflict by hand, then run tests and ruff; commit.
+- [ ] **Step 5:** `uv run streamlit run ui/app.py`, resolve one conflict by hand, then run tests and ruff; report and stop.

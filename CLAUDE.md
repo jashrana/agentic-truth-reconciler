@@ -85,3 +85,14 @@ Applies after the Section 0 interview.
 1. **Design plan:** write an atomic, task-by-task implementation plan in `docs/plans/` before any code.
 2. **Strict TDD (RED -> GREEN -> REFACTOR):** for every module (models, dispatcher, merger, classifier, evaluator), write a failing `pytest` test, run it and see it fail, then write the minimum code to pass.
 3. **Verification before completion:** no task is complete until the Section 4 Definition of Done passes for it.
+
+---
+
+## 6. Git Ownership (permanent invariant)
+
+The user owns all Git history, branching and commits.
+
+- Agents never run `git commit`, `git push`, `git checkout`, `git switch`, `git branch`, or any other command that changes history or branches (`merge`, `rebase`, `reset`, `restore`, `stash`, `tag`).
+- Read-only commands are fine: `status`, `diff`, `log`, `show`, `ls-files`, `check-ignore`, `rev-parse`.
+- At the end of each completed task or milestone: **stop**, list the created and modified files, and give a suggested commit message for the user to run.
+- This overrides any skill, plan or workflow step that says to commit or branch.
