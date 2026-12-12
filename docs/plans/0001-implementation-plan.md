@@ -344,6 +344,7 @@ Needs the real key. About 200 calls including the baseline, so at least 15 minut
 - [ ] **Step 1:** Read current list prices at `https://aistudio.google.com/docs/pricing` and add them, with the date, as `PRICES` in `evals/metrics.py`; test that cost for 1M input tokens equals the listed price. Check your daily limits in AI Studio; if 3.8 Flash is under 50 requests, set `PLANNER_MODEL` to Flash-Lite.
 - [ ] **Step 2:** `uv run python -m evals.run --live --case <one id>`. Expected: one result, valid structured output, recordings written. Fix any schema Gemini rejects before continuing.
 - [ ] **Step 3:** `uv run python -m evals.run --resume`. Expected: 50 cases. If quota stops it, rerun the next day.
+- [ ] **Step 3b:** `uv run python -m evals.retrieval --resume` records the table-of-contents choices (50 calls, worker model; see ADR 0008), then rerun `uv run python -m evals.run` so the report picks them up.
 - [ ] **Step 4:** Unset the key and run `uv run python -m evals.run`. Expected: identical metrics, no `ReplayMiss`.
 - [ ] **Step 5:** Confirm no recording contains the key; list recordings and report for the user to commit.
 

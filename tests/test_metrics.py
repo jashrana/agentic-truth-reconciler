@@ -246,5 +246,17 @@ def test_markdown_states_the_caveats():
     ):
         assert needed in text
     assert "Retrieval" not in text
-    report = scored() | {"retrieval": {"cases": 50, "mrr_at_5": 0.5, "ndcg_at_5": 0.25}}
-    assert "measured on its own" in metrics.render_markdown(report)
+    method = {"mrr_at_5": 0.5, "ndcg_at_5": 0.25, "recall_at_5": 0.75}
+    methods = {"flat_bm25": method, "helix_dense": method, "helix_hybrid": method, "stair_toc": None}
+    retrieval = {"cases": 50, "embedding_model": "bge", "methods": methods}
+    text = metrics.render_markdown(scored() | {"retrieval": retrieval})
+    for needed in (
+        "measured on its own",
+        "| Flat BM25, raw question | 0.500 | 0.250 | 0.750 |",
+        "HelixDB dense",
+        "HelixDB hybrid",
+        "STAIR-inspired",
+        "not recorded",
+        "not a reimplementation",
+    ):
+        assert needed in text

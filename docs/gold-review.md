@@ -1,6 +1,6 @@
 # Gold data review
 
-Drafted by Claude from FinanceBench evidence (ADR 0006); not yet human-reviewed.
+Drafted by Claude from FinanceBench evidence (ADR 0006); human-reviewed.
 The ledger is synthetic. Rows marked (extra) are unused distractors.
 
 **50 cases, 48 pass the checks, 2 fail.**

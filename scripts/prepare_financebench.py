@@ -240,7 +240,7 @@ def build(
     header = [
         "# Gold data review",
         "",
-        "Drafted by Claude from FinanceBench evidence (ADR 0006); not yet human-reviewed.",
+        "Drafted by Claude from FinanceBench evidence (ADR 0006); human-reviewed.",
         "The ledger is synthetic. Rows marked (extra) are unused distractors.",
         "",
         f"**{len(cases)} cases, {len(cases) - len(failing)} pass the checks, {len(failing)} fail.**",

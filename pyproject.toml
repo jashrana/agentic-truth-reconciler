@@ -10,8 +10,11 @@ requires-python = ">=3.12"
 dependencies = [
     "datasets>=5.2.0",
     "fastapi>=0.168.0",
+    "fastembed>=0.9.1",
+    "helix-db>=0.5",
+    "helix-db-embedded>=0.4",
     "httpx>=0.29.0",
-    "huggingface-hub>=2.7.0",
+    "huggingface-hub>=1.31.0",
     "numpy>=2.5.5",
     "openai>=3.68.0",
     "pandas>=3.1.2",

@@ -11,6 +11,12 @@ from agentic_truth_reconciler.models import DivergenceType, Unit, to_base
 # model ID -> (input, output) list price in USD per 1M tokens. Filled with the live recording.
 PRICES: dict[str, tuple[Decimal, Decimal]] = {}
 STAGES = ("EXTRACTION_ERROR", "RECONCILIATION_ERROR", "FORMULA_ERROR")
+RETRIEVERS = {
+    "flat_bm25": "Flat BM25, raw question",
+    "helix_dense": "HelixDB dense vector",
+    "helix_hybrid": "HelixDB hybrid (vector + BM25)",
+    "stair_toc": "STAIR-inspired table-of-contents selection",
+}
 
 
 def _ratio(part: int, whole: int) -> float | None:
@@ -263,6 +269,12 @@ def _prf_table(scores: dict) -> str:
     )
 
 
+def _retriever_row(key: str, scores: dict | None) -> list:
+    if scores is None:
+        return [RETRIEVERS[key], "not recorded", "-", "-"]
+    return [RETRIEVERS[key], *(f"{scores[m]:.3f}" for m in ("mrr_at_5", "ndcg_at_5", "recall_at_5"))]
+
+
 def render_markdown(report: dict) -> str:
     perf, base = report["performance"], report["baseline"]
     pipeline, single = report["detection"], base["detection"]
@@ -332,10 +344,18 @@ def render_markdown(report: dict) -> str:
     if retrieval := report.get("retrieval"):
         sections += [
             "## Retrieval",
-            ("BM25 ranking of every page of each filing against its question. The ranker is "
-            "measured on its own: the pipeline is handed the gold pages."),
-            (f"- MRR@5 {_number(retrieval['mrr_at_5'], '.3f')}, NDCG@5 "
-            f"{_number(retrieval['ndcg_at_5'], '.3f')} over {retrieval['cases']} cases"),
+            (f"Ranking every page of each filing against its question, {retrieval['cases']} cases. "
+            "Retrieval is measured on its own: the pipeline is handed the gold pages. "
+            f"Embeddings are local ({retrieval['embedding_model']})."),
+            _table(
+                ["Method", "MRR@5", "NDCG@5", "Recall@5"],
+                [_retriever_row(key, scores) for key, scores in retrieval["methods"].items()],
+            ),
+            ("The table-of-contents method is inspired by STAIR (Kumar et al., arXiv:2609.03874) "
+            "and is not a reimplementation: STAIR is a fine-tuned model that holds a document's "
+            "structure in its parameters, while here a general LLM reads a table of contents "
+            "that code extracted. It is also the only method that calls an LLM. "
+            "Its heading rules were developed against these same filings, with no holdout."),
         ]
     wrong = [c for c in report["per_case"] if not c["correct"] or c["attribution"]]
     if wrong:

@@ -83,6 +83,11 @@ def main(argv: list[str] | None = None) -> None:
     mode.add_argument("--live", action="store_const", dest="mode", const="live")
     mode.add_argument("--resume", action="store_const", dest="mode", const="resume")
     parser.add_argument("--case", help="run one case and print its report without writing files")
+    parser.add_argument(
+        "--reset-db",
+        action=argparse.BooleanOptionalAction,
+        help="replace data/reconciler.db (default: yes for a full run, no with --case)",
+    )
     parser.set_defaults(mode="replay")
     args = parser.parse_args(argv)
 
@@ -100,13 +105,24 @@ def main(argv: list[str] | None = None) -> None:
             parser.error(f"no case {args.case}")
 
     llm = LLM(args.mode, ROOT / "evals" / "recorded_responses")
-    store = Store(ROOT / "data" / "reconciler.db")
+    # A reset builds a new database beside the old one, which is replaced only if the run
+    # finishes, so a stopped run does not cost the existing reviews and audit trail.
+    reset = args.case is None if args.reset_db is None else args.reset_db
+    database = ROOT / "data" / "reconciler.db"
+    target = database.with_name(database.name + ".new") if reset else database
+    if reset:
+        target.unlink(missing_ok=True)
+    store = Store(target)
     try:
         results, baselines, failures = asyncio.run(
             run_benchmark(cases, llm, load_models(), store, ROOT / ".scratch")
         )
     except StopRun as exc:
+        if reset:
+            target.unlink(missing_ok=True)
         sys.exit(f"stopped: {exc}")
+    if reset:
+        os.replace(target, database)
 
     report = score(results, _read(dataset / "gold_labels.json"), failures, baselines)
     if (retrieval := REPORTS / "retrieval.json").exists():

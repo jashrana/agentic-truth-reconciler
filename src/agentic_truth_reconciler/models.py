@@ -146,7 +146,7 @@ class ItemResult(BaseModel):
 
 
 class CallTelemetry(BaseModel):
-    role: Literal["planner", "worker", "baseline"]
+    role: Literal["planner", "worker", "baseline", "retriever"]
     model: str
     latency_s: float
     wait_s: float
