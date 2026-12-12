@@ -79,6 +79,15 @@ Cases whose Synthetic Ledger is unperturbed.
 **Dirty Split**:
 Cases whose Synthetic Ledger carries one Perturbation.
 
+**Citation Grounding Rate**:
+The share of claims whose evidence quote is found verbatim in the source, on the first attempt and after retry.
+
+**HITL Routing Precision**:
+The share of items sent to a human that carry a real Perturbation.
+
+**Baseline**:
+A single model call that sees the question and both sources at once, used as the comparison point.
+
 ## Error Attribution
 
 A wrong outcome is assigned to the first stage that failed.

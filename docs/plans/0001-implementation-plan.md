@@ -266,6 +266,8 @@ Plus, one test each:
   - `value=None` with no quote is valid
   - no worker prompt contains the question, the formula or the `run_id`
   - dispatch writes `<tmp>/<run_id>/worker_<source_id>.json` for each source and leaves no `.tmp`
+  - a claim that passed only on the retry has `attempts == 2`; the others have `attempts == 1` (add `attempts: int = 1` to `Claim` in `models.py`)
+  - a claim with a value but no unit ends `invalid=True`
 - [ ] **Step 2:** Run; expected FAIL.
 - [ ] **Step 3:** Implement. The planner system prompt lists the `Concept` values, the key format, the units, and asks for a percent formula to include `* 100`. The worker prompt asks for one claim per key, label and value as printed, a verbatim quote, and null when absent. Prompts carry no timestamps or IDs, so replay keys stay stable.
 - [ ] **Step 4:** Run tests and ruff; report and stop.
@@ -315,11 +317,29 @@ Plus, one test each:
 - [ ] **Step 3:** Implement. Report P/R/F1 pooled over 50 cases and, separately, on `dirty_split` alone. Percentiles use `statistics.quantiles`. A case that raises is recorded as failed and the run continues, except quota exhaustion, which stops with a message to use `--resume`.
 - [ ] **Step 4:** Run tests and ruff; report and stop.
 
+**Addition A: passage ranking.** Create `evals/retrieval.py`, `tests/test_retrieval.py`.
+**Produces:** `rank(query: str, pages: list[str]) -> list[int]` (BM25, stdlib only, deterministic ties), `mrr_at_5(ranked, gold: set[int]) -> float`, `ndcg_at_5(ranked, gold: set[int]) -> float`.
+
+- [ ] Failing tests on hand-computed values: the only relevant page ranked 2nd gives MRR 0.5 and NDCG `1 / log2(3)`; none in the top 5 gives 0; two relevant pages ranked 1st and 2nd give NDCG 1; equal scores keep page order.
+- [ ] Implement. Then a script step: download the source filings (44 PDFs) into `data/filings/` (git-ignored), extract page text with `pypdf`, rank all pages of each filing against the question, and write `evals/reports/retrieval.json` (committed, so the report needs no download). Confirm on 3 cases whether `evidence_page_num` is 0- or 1-based by matching page text before scoring.
+- [ ] The report states that the ranker is measured on its own: the pipeline is handed the gold pages.
+
+**Addition B: grounding and routing metrics.** In `evals/metrics.py`.
+
+- [ ] **Citation Grounding Rate:** share of claims with a value that pass the quote check on the first attempt, and the share that pass after retry.
+- [ ] **HITL Routing Precision:** share of `requires_hitl` items whose gold `expected_divergence` is not `CONFIRMED_MATCH`. Test both with hand-built results, including the empty case (reported as n/a, not 0).
+
+**Addition C: naive baseline.** Create `evals/baseline.py`, `tests/test_baseline.py`.
+**Produces:** `await run_baseline(case: Case, llm, model) -> BaselineOutput(answer: Decimal | None, divergences: list[DivergenceType])`: one call with the question and both sources, on the planner model, through the same record/replay wrapper.
+
+- [ ] Failing tests: the prompt holds both sources; answers are scored with `answer_matches`.
+- [ ] The report compares pipeline and baseline on answer accuracy and on conflict detection **per case** (the baseline has no line-item keys): a dirty case counts as detected if the right type is raised; a clean case raising anything is a false alarm. Report the numbers as measured, including if the baseline wins.
+
 ### Task 9: Live recording
 
 **Files:** Generate `evals/recorded_responses/`, `evals/reports/`; modify `evals/metrics.py` (price table).
 
-Needs the real key. About 150 calls, so at least 11 minutes of pacing.
+Needs the real key. About 200 calls including the baseline, so at least 15 minutes of pacing; about 100 of them go to the planner model, so check its daily quota.
 
 - [ ] **Step 1:** Read current list prices at `https://aistudio.google.com/docs/pricing` and add them, with the date, as `PRICES` in `evals/metrics.py`; test that cost for 1M input tokens equals the listed price. Check your daily limits in AI Studio; if 3.8 Flash is under 50 requests, set `PLANNER_MODEL` to Flash-Lite.
 - [ ] **Step 2:** `uv run python -m evals.run --live --case <one id>`. Expected: one result, valid structured output, recordings written. Fix any schema Gemini rejects before continuing.
@@ -340,3 +360,10 @@ Needs the real key. About 150 calls, so at least 11 minutes of pacing.
 - [ ] **Step 3:** Implement. The UI calls `Store` and `run_case` directly in replay mode: pick a case, see claims with quotes, divergences and answer, resolve a review and watch the answer change; a second tab plots the report with Plotly.
 - [ ] **Step 4:** README: what it does, run commands, the synthetic-ledger and model-assisted-gold disclosures, FinanceBench attribution. Check the dataset licence on its Hugging Face page before publishing the repository.
 - [ ] **Step 5:** `uv run streamlit run ui/app.py`, resolve one conflict by hand, then run tests and ruff; report and stop.
+
+**Addition D: interview walkthrough.** Create `notebooks/architecture_and_eval_walkthrough.ipynb`.
+
+- [ ] `uv add --dev ipykernel nbconvert kaleido`.
+- [ ] Contents: architecture flow diagram, a step-by-step trace of one conflict case, benchmark charts, error-attribution breakdown, pipeline vs. baseline table. Everything runs in replay, with no key.
+- [ ] GitHub strips notebook JavaScript, so save Plotly charts as static PNG output (kaleido needs a local Chrome). Keep the Mermaid diagram in `README.md` too, in case GitHub does not render it inside the notebook.
+- [ ] Verify: `uv run jupyter nbconvert --to notebook --execute --inplace notebooks/architecture_and_eval_walkthrough.ipynb` exits 0, and the pushed notebook is checked on GitHub by the user.

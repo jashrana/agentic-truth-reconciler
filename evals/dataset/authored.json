@@ -1,0 +1,357 @@
+[
+  {"case_id": "financebench_id_02608", "answer_unit": "PERCENT", "formula": "(net_income_FY2015/revenue_FY2015 + net_income_FY2016/revenue_FY2016 + net_income_FY2017/revenue_FY2017)/3*100", "rows": [
+    {"concept": "net_income", "fiscal_period": "FY2017", "label": "Net earnings attributable to Best Buy Co., Inc. shareholders", "value": "1228", "unit": "USD_MILLIONS", "page": 55},
+    {"concept": "net_income", "fiscal_period": "FY2016", "label": "Net earnings attributable to Best Buy Co., Inc. shareholders", "value": "897", "unit": "USD_MILLIONS", "page": 55},
+    {"concept": "net_income", "fiscal_period": "FY2015", "label": "Net earnings attributable to Best Buy Co., Inc. shareholders", "value": "1233", "unit": "USD_MILLIONS", "page": 55},
+    {"concept": "revenue", "fiscal_period": "FY2017", "label": "Revenue", "value": "39403", "unit": "USD_MILLIONS", "page": 55},
+    {"concept": "revenue", "fiscal_period": "FY2016", "label": "Revenue", "value": "39528", "unit": "USD_MILLIONS", "page": 55},
+    {"concept": "revenue", "fiscal_period": "FY2015", "label": "Revenue", "value": "40339", "unit": "USD_MILLIONS", "page": 55},
+    {"concept": null, "fiscal_period": "FY2017", "label": "Operating income", "value": "1854", "unit": "USD_MILLIONS", "page": 55},
+    {"concept": null, "fiscal_period": "FY2017", "label": "Gross profit", "value": "9440", "unit": "USD_MILLIONS", "page": 55},
+    {"concept": null, "fiscal_period": "FY2017", "label": "Net earnings from continuing operations", "value": "1207", "unit": "USD_MILLIONS", "page": 55}
+  ]},
+  {"case_id": "financebench_id_02981", "answer_unit": "PERCENT", "formula": "(operating_income_FY2019/revenue_FY2019 + operating_income_FY2020/revenue_FY2020 + operating_income_FY2021/revenue_FY2021)/3*100", "rows": [
+    {"concept": "operating_income", "fiscal_period": "FY2021", "label": "Operating income", "value": "2112", "unit": "USD_MILLIONS", "page": 64},
+    {"concept": "operating_income", "fiscal_period": "FY2020", "label": "Operating income", "value": "509", "unit": "USD_MILLIONS", "page": 64},
+    {"concept": "operating_income", "fiscal_period": "FY2019", "label": "Operating income", "value": "1306", "unit": "USD_MILLIONS", "page": 64},
+    {"concept": "revenue", "fiscal_period": "FY2021", "label": "Net sales", "value": "14082", "unit": "USD_MILLIONS", "page": 64},
+    {"concept": "revenue", "fiscal_period": "FY2020", "label": "Net sales", "value": "11303", "unit": "USD_MILLIONS", "page": 64},
+    {"concept": "revenue", "fiscal_period": "FY2019", "label": "Net sales", "value": "11503", "unit": "USD_MILLIONS", "page": 64},
+    {"concept": null, "fiscal_period": "FY2021", "label": "Gross margin", "value": "5063", "unit": "USD_MILLIONS", "page": 64},
+    {"concept": null, "fiscal_period": "FY2021", "label": "Cost of sales", "value": "9019", "unit": "USD_MILLIONS", "page": 64},
+    {"concept": null, "fiscal_period": "FY2021", "label": "Income before income taxes", "value": "2397", "unit": "USD_MILLIONS", "page": 64}
+  ]},
+  {"case_id": "financebench_id_02987", "answer_unit": "RATIO", "formula": "revenue_FY2019/((net_ppe_FY2018 + net_ppe_FY2019)/2)", "rows": [
+    {"concept": "net_ppe", "fiscal_period": "FY2019", "label": "Property and equipment, net", "value": "253", "unit": "USD_MILLIONS", "page": 68},
+    {"concept": "net_ppe", "fiscal_period": "FY2018", "label": "Property and equipment, net", "value": "282", "unit": "USD_MILLIONS", "page": 68},
+    {"concept": null, "fiscal_period": "FY2019", "label": "Total assets", "value": "19845", "unit": "USD_MILLIONS", "page": 68},
+    {"concept": null, "fiscal_period": "FY2019", "label": "Total current assets", "value": "7292", "unit": "USD_MILLIONS", "page": 68},
+    {"concept": "revenue", "fiscal_period": "FY2019", "label": "Total net revenues", "value": "6489", "unit": "USD_MILLIONS", "page": 69},
+    {"concept": null, "fiscal_period": "FY2019", "label": "Product sales", "value": "1975", "unit": "USD_MILLIONS", "page": 69}
+  ]},
+  {"case_id": "financebench_id_03029", "answer_unit": "USD_MILLIONS", "formula": "capex_FY2018", "rows": [
+    {"concept": "capex", "fiscal_period": "FY2018", "label": "Purchases of property, plant and equipment (PP&E)", "value": "-1577", "unit": "USD_MILLIONS", "page": 59},
+    {"concept": null, "fiscal_period": "FY2018", "label": "Depreciation and amortization", "value": "1488", "unit": "USD_MILLIONS", "page": 59},
+    {"concept": null, "fiscal_period": "FY2018", "label": "Net cash provided by (used in) operating activities", "value": "6439", "unit": "USD_MILLIONS", "page": 59},
+    {"concept": null, "fiscal_period": "FY2018", "label": "Proceeds from sale of PP&E and other assets", "value": "262", "unit": "USD_MILLIONS", "page": 59}
+  ]},
+  {"case_id": "financebench_id_03031", "answer_unit": "USD_MILLIONS", "formula": "total_current_assets_FY2021 - total_current_liabilities_FY2021", "rows": [
+    {"concept": "total_current_assets", "fiscal_period": "FY2021", "label": "Total current assets", "value": "19815", "unit": "USD_MILLIONS", "page": 67},
+    {"concept": "total_current_liabilities", "fiscal_period": "FY2021", "label": "Total current liabilities", "value": "13997", "unit": "USD_MILLIONS", "page": 67},
+    {"concept": null, "fiscal_period": "FY2021", "label": "Total assets", "value": "50873", "unit": "USD_MILLIONS", "page": 67},
+    {"concept": null, "fiscal_period": "FY2021", "label": "Inventories", "value": "2981", "unit": "USD_MILLIONS", "page": 67}
+  ]},
+  {"case_id": "financebench_id_03069", "answer_unit": "PERCENT", "formula": "depreciation_amortization_FY2015/revenue_FY2015*100", "rows": [
+    {"concept": "revenue", "fiscal_period": "FY2015", "label": "Net revenue", "value": "3991", "unit": "USD_MILLIONS", "page": 55},
+    {"concept": null, "fiscal_period": "FY2015", "label": "Gross margin", "value": "1080", "unit": "USD_MILLIONS", "page": 55},
+    {"concept": "depreciation_amortization", "fiscal_period": "FY2015", "label": "Depreciation and amortization", "value": "167", "unit": "USD_MILLIONS", "page": 59},
+    {"concept": null, "fiscal_period": "FY2015", "label": "Stock-based compensation expense", "value": "63", "unit": "USD_MILLIONS", "page": 59}
+  ]},
+  {"case_id": "financebench_id_03282", "answer_unit": "USD_MILLIONS", "formula": "total_current_liabilities_FY2017", "rows": [
+    {"concept": "total_current_liabilities", "fiscal_period": "FY2017", "label": "Total current liabilities", "value": "5466312", "unit": "USD_THOUSANDS", "page": 44},
+    {"concept": null, "fiscal_period": "FY2017", "label": "Total current assets", "value": "7669974", "unit": "USD_THOUSANDS", "page": 44},
+    {"concept": null, "fiscal_period": "FY2017", "label": "Total liabilities", "value": "15430786", "unit": "USD_THOUSANDS", "page": 44},
+    {"concept": null, "fiscal_period": "FY2017", "label": "Accounts payable", "value": "359555", "unit": "USD_THOUSANDS", "page": 44}
+  ]},
+  {"case_id": "financebench_id_03471", "answer_unit": "RATIO", "formula": "total_current_assets_FY2020/total_current_liabilities_FY2020", "rows": [
+    {"concept": "total_current_assets", "fiscal_period": "FY2020", "label": "Total current assets", "value": "5121.3", "unit": "USD_MILLIONS", "page": 49},
+    {"concept": "total_current_liabilities", "fiscal_period": "FY2020", "label": "Total current liabilities", "value": "7491.5", "unit": "USD_MILLIONS", "page": 49},
+    {"concept": null, "fiscal_period": "FY2020", "label": "Total assets", "value": "30806.7", "unit": "USD_MILLIONS", "page": 49},
+    {"concept": null, "fiscal_period": "FY2020", "label": "Inventories", "value": "1426.3", "unit": "USD_MILLIONS", "page": 49}
+  ]},
+  {"case_id": "financebench_id_03473", "answer_unit": "RATIO", "formula": "net_income_FY2017/((total_assets_FY2016 + total_assets_FY2017)/2)", "rows": [
+    {"concept": "net_income", "fiscal_period": "FY2017", "label": "Net income attributable to shareowners of The Coca-Cola Company", "value": "1248", "unit": "USD_MILLIONS", "page": 73},
+    {"concept": null, "fiscal_period": "FY2017", "label": "Consolidated net income", "value": "1283", "unit": "USD_MILLIONS", "page": 73},
+    {"concept": "total_assets", "fiscal_period": "FY2017", "label": "Total assets", "value": "87896", "unit": "USD_MILLIONS", "page": 75},
+    {"concept": "total_assets", "fiscal_period": "FY2016", "label": "Total assets", "value": "87270", "unit": "USD_MILLIONS", "page": 75},
+    {"concept": null, "fiscal_period": "FY2017", "label": "Total current assets", "value": "36545", "unit": "USD_MILLIONS", "page": 75}
+  ]},
+  {"case_id": "financebench_id_03531", "answer_unit": "USD_MILLIONS", "formula": "total_current_assets_FY2019", "rows": [
+    {"concept": "total_current_assets", "fiscal_period": "FY2019", "label": "Total current assets", "value": "16525", "unit": "USD_MILLIONS", "page": 53},
+    {"concept": null, "fiscal_period": "FY2019", "label": "Total assets", "value": "23717", "unit": "USD_MILLIONS", "page": 53},
+    {"concept": null, "fiscal_period": "FY2019", "label": "Inventories", "value": "5622", "unit": "USD_MILLIONS", "page": 53}
+  ]},
+  {"case_id": "financebench_id_03620", "answer_unit": "USD_MILLIONS", "formula": "operating_income_FY2022 + depreciation_amortization_FY2022 - capex_FY2022", "rows": [
+    {"concept": "operating_income", "fiscal_period": "FY2022", "label": "Operating Profit", "value": "11512", "unit": "USD_MILLIONS", "page": 61},
+    {"concept": null, "fiscal_period": "FY2022", "label": "Net Revenue", "value": "86392", "unit": "USD_MILLIONS", "page": 61},
+    {"concept": "depreciation_amortization", "fiscal_period": "FY2022", "label": "Depreciation and amortization", "value": "2763", "unit": "USD_MILLIONS", "page": 63},
+    {"concept": "capex", "fiscal_period": "FY2022", "label": "Capital spending", "value": "-5207", "unit": "USD_MILLIONS", "page": 63},
+    {"concept": null, "fiscal_period": "FY2022", "label": "Net Cash Provided by Operating Activities", "value": "10811", "unit": "USD_MILLIONS", "page": 63}
+  ]},
+  {"case_id": "financebench_id_03718", "answer_unit": "PERCENT", "formula": "((revenue_FY2022/revenue_FY2020)**0.5 - 1)*100", "rows": [
+    {"concept": "revenue", "fiscal_period": "FY2022", "label": "Total net sales", "value": "65984", "unit": "USD_MILLIONS", "page": 62},
+    {"concept": "revenue", "fiscal_period": "FY2020", "label": "Total net sales", "value": "65398", "unit": "USD_MILLIONS", "page": 62},
+    {"concept": null, "fiscal_period": "FY2022", "label": "Operating profit", "value": "8348", "unit": "USD_MILLIONS", "page": 62},
+    {"concept": null, "fiscal_period": "FY2022", "label": "Gross profit", "value": "8287", "unit": "USD_MILLIONS", "page": 62}
+  ]},
+  {"case_id": "financebench_id_03838", "answer_unit": "PERCENT", "formula": "(revenue_FY2020 - revenue_FY2019)/revenue_FY2019*100", "rows": [
+    {"concept": "revenue", "fiscal_period": "FY2020", "label": "Total net revenue", "value": "9497578", "unit": "USD_THOUSANDS", "page": 85},
+    {"concept": "revenue", "fiscal_period": "FY2019", "label": "Total net revenue", "value": "4713500", "unit": "USD_THOUSANDS", "page": 85},
+    {"concept": null, "fiscal_period": "FY2020", "label": "Gross profit", "value": "2733409", "unit": "USD_THOUSANDS", "page": 85},
+    {"concept": null, "fiscal_period": "FY2020", "label": "Bitcoin revenue", "value": "4571543", "unit": "USD_THOUSANDS", "page": 85}
+  ]},
+  {"case_id": "financebench_id_03849", "answer_unit": "PERCENT", "formula": "(capex_FY2018/revenue_FY2018 + capex_FY2019/revenue_FY2019 + capex_FY2020/revenue_FY2020)/3*100", "rows": [
+    {"concept": "revenue", "fiscal_period": "FY2020", "label": "Revenues", "value": "5162082", "unit": "USD_THOUSANDS", "page": 64},
+    {"concept": "revenue", "fiscal_period": "FY2019", "label": "Revenues", "value": "12899672", "unit": "USD_THOUSANDS", "page": 64},
+    {"concept": "revenue", "fiscal_period": "FY2018", "label": "Revenues", "value": "11763096", "unit": "USD_THOUSANDS", "page": 64},
+    {"concept": null, "fiscal_period": "FY2020", "label": "Casino", "value": "2871720", "unit": "USD_THOUSANDS", "page": 64},
+    {"concept": null, "fiscal_period": "FY2020", "label": "Operating income (loss)", "value": "-642434", "unit": "USD_THOUSANDS", "page": 64},
+    {"concept": "capex", "fiscal_period": "FY2020", "label": "Capital expenditures, net of construction payable", "value": "-270579", "unit": "USD_THOUSANDS", "page": 66},
+    {"concept": "capex", "fiscal_period": "FY2019", "label": "Capital expenditures, net of construction payable", "value": "-739006", "unit": "USD_THOUSANDS", "page": 66},
+    {"concept": "capex", "fiscal_period": "FY2018", "label": "Capital expenditures, net of construction payable", "value": "-1486843", "unit": "USD_THOUSANDS", "page": 66},
+    {"concept": null, "fiscal_period": "FY2020", "label": "Depreciation and amortization", "value": "1210556", "unit": "USD_THOUSANDS", "page": 66}
+  ]},
+  {"case_id": "financebench_id_03856", "answer_unit": "RATIO", "formula": "cash_from_operations_FY2017/total_current_liabilities_FY2017", "rows": [
+    {"concept": "total_current_liabilities", "fiscal_period": "FY2017", "label": "Total current liabilities", "value": "3527457", "unit": "USD_THOUSANDS", "page": 56},
+    {"concept": null, "fiscal_period": "FY2017", "label": "Total current assets", "value": "7247813", "unit": "USD_THOUSANDS", "page": 56},
+    {"concept": "cash_from_operations", "fiscal_period": "FY2017", "label": "Net cash provided by operating activities", "value": "2912853", "unit": "USD_THOUSANDS", "page": 60},
+    {"concept": null, "fiscal_period": "FY2017", "label": "Net income", "value": "1693954", "unit": "USD_THOUSANDS", "page": 60}
+  ]},
+  {"case_id": "financebench_id_03882", "answer_unit": "USD_MILLIONS", "formula": "accounts_receivable_FY2020", "rows": [
+    {"concept": "accounts_receivable", "fiscal_period": "FY2020", "label": "Trade receivables, net", "value": "1615.9", "unit": "USD_MILLIONS", "page": 49},
+    {"concept": null, "fiscal_period": "FY2020", "label": "Inventories, net", "value": "1831.9", "unit": "USD_MILLIONS", "page": 49},
+    {"concept": null, "fiscal_period": "FY2020", "label": "Trade payables", "value": "2170.8", "unit": "USD_MILLIONS", "page": 49},
+    {"concept": null, "fiscal_period": "FY2020", "label": "Total current assets", "value": "4534.7", "unit": "USD_MILLIONS", "page": 49}
+  ]},
+  {"case_id": "financebench_id_04080", "answer_unit": "RATIO", "formula": "cogs_FY2021/((inventory_FY2020 + inventory_FY2021)/2)", "rows": [
+    {"concept": "cogs", "fiscal_period": "FY2021", "label": "Cost of sales", "value": "24576", "unit": "USD_MILLIONS", "page": 58},
+    {"concept": null, "fiscal_period": "FY2021", "label": "Revenues", "value": "44538", "unit": "USD_MILLIONS", "page": 58},
+    {"concept": "inventory", "fiscal_period": "FY2021", "label": "Inventories", "value": "6854", "unit": "USD_MILLIONS", "page": 60},
+    {"concept": "inventory", "fiscal_period": "FY2020", "label": "Inventories", "value": "7367", "unit": "USD_MILLIONS", "page": 60},
+    {"concept": null, "fiscal_period": "FY2021", "label": "Accounts receivable, net", "value": "4463", "unit": "USD_MILLIONS", "page": 60}
+  ]},
+  {"case_id": "financebench_id_04103", "answer_unit": "RATIO", "formula": "365*((inventory_FY2018 + inventory_FY2019)/2)/cogs_FY2019 + 365*((accounts_receivable_FY2018 + accounts_receivable_FY2019)/2)/revenue_FY2019 - 365*((accounts_payable_FY2018 + accounts_payable_FY2019)/2)/(cogs_FY2019 + (inventory_FY2019 - inventory_FY2018))", "rows": [
+    {"concept": "revenue", "fiscal_period": "FY2019", "label": "Net sales", "value": "16865.2", "unit": "USD_MILLIONS", "page": 52},
+    {"concept": "cogs", "fiscal_period": "FY2019", "label": "Cost of sales", "value": "11108.4", "unit": "USD_MILLIONS", "page": 52},
+    {"concept": null, "fiscal_period": "FY2019", "label": "Operating profit", "value": "2515.9", "unit": "USD_MILLIONS", "page": 52},
+    {"concept": "inventory", "fiscal_period": "FY2019", "label": "Inventories", "value": "1559.3", "unit": "USD_MILLIONS", "page": 54},
+    {"concept": "inventory", "fiscal_period": "FY2018", "label": "Inventories", "value": "1642.2", "unit": "USD_MILLIONS", "page": 54},
+    {"concept": "accounts_receivable", "fiscal_period": "FY2019", "label": "Receivables", "value": "1679.7", "unit": "USD_MILLIONS", "page": 54},
+    {"concept": "accounts_receivable", "fiscal_period": "FY2018", "label": "Receivables", "value": "1684.2", "unit": "USD_MILLIONS", "page": 54},
+    {"concept": "accounts_payable", "fiscal_period": "FY2019", "label": "Accounts payable", "value": "2854.1", "unit": "USD_MILLIONS", "page": 54},
+    {"concept": "accounts_payable", "fiscal_period": "FY2018", "label": "Accounts payable", "value": "2746.2", "unit": "USD_MILLIONS", "page": 54},
+    {"concept": null, "fiscal_period": "FY2019", "label": "Total current assets", "value": "4186.5", "unit": "USD_MILLIONS", "page": 54}
+  ]},
+  {"case_id": "financebench_id_04171", "answer_unit": "USD_MILLIONS", "formula": "accounts_payable_FY2018", "rows": [
+    {"concept": "accounts_payable", "fiscal_period": "FY2018", "label": "Accounts payable", "value": "302578", "unit": "USD_THOUSANDS", "page": 56},
+    {"concept": null, "fiscal_period": "FY2018", "label": "Construction payable", "value": "311793", "unit": "USD_THOUSANDS", "page": 56},
+    {"concept": null, "fiscal_period": "FY2018", "label": "Total current liabilities", "value": "2948882", "unit": "USD_THOUSANDS", "page": 56},
+    {"concept": null, "fiscal_period": "FY2018", "label": "Accounts receivable, net", "value": "657206", "unit": "USD_THOUSANDS", "page": 56}
+  ]},
+  {"case_id": "financebench_id_04209", "answer_unit": "USD_MILLIONS", "formula": "total_assets_FY2021", "rows": [
+    {"concept": "total_assets", "fiscal_period": "FY2021", "label": "Total assets", "value": "59268", "unit": "USD_MILLIONS", "page": 37},
+    {"concept": null, "fiscal_period": "FY2021", "label": "Total current assets", "value": "29505", "unit": "USD_MILLIONS", "page": 37},
+    {"concept": null, "fiscal_period": "FY2021", "label": "Total liabilities", "value": "41190", "unit": "USD_MILLIONS", "page": 37}
+  ]},
+  {"case_id": "financebench_id_04254", "answer_unit": "USD_MILLIONS", "formula": "operating_income_FY2021 + depreciation_amortization_FY2021", "rows": [
+    {"concept": "operating_income", "fiscal_period": "FY2021", "label": "Operating income", "value": "1196", "unit": "USD_MILLIONS", "page": 85},
+    {"concept": null, "fiscal_period": "FY2021", "label": "Operating revenues", "value": "3930", "unit": "USD_MILLIONS", "page": 85},
+    {"concept": "depreciation_amortization", "fiscal_period": "FY2021", "label": "Depreciation and amortization", "value": "636", "unit": "USD_MILLIONS", "page": 87},
+    {"concept": null, "fiscal_period": "FY2021", "label": "Net cash provided by operating activities", "value": "1441", "unit": "USD_MILLIONS", "page": 87}
+  ]},
+  {"case_id": "financebench_id_04302", "answer_unit": "PERCENT", "formula": "(cogs_FY2016/revenue_FY2016 + cogs_FY2017/revenue_FY2017 + cogs_FY2018/revenue_FY2018)/3*100", "rows": [
+    {"concept": "cogs", "fiscal_period": "FY2018", "label": "Cost of sales", "value": "20441", "unit": "USD_MILLIONS", "page": 45},
+    {"concept": "cogs", "fiscal_period": "FY2017", "label": "Cost of sales", "value": "19038", "unit": "USD_MILLIONS", "page": 45},
+    {"concept": "cogs", "fiscal_period": "FY2016", "label": "Cost of sales", "value": "17405", "unit": "USD_MILLIONS", "page": 45},
+    {"concept": "revenue", "fiscal_period": "FY2018", "label": "Revenues", "value": "36397", "unit": "USD_MILLIONS", "page": 45},
+    {"concept": "revenue", "fiscal_period": "FY2017", "label": "Revenues", "value": "34350", "unit": "USD_MILLIONS", "page": 45},
+    {"concept": "revenue", "fiscal_period": "FY2016", "label": "Revenues", "value": "32376", "unit": "USD_MILLIONS", "page": 45},
+    {"concept": null, "fiscal_period": "FY2018", "label": "Gross profit", "value": "15956", "unit": "USD_MILLIONS", "page": 45},
+    {"concept": null, "fiscal_period": "FY2018", "label": "Demand creation expense", "value": "3577", "unit": "USD_MILLIONS", "page": 45}
+  ]},
+  {"case_id": "financebench_id_04412", "answer_unit": "RATIO", "formula": "revenue_FY2020/((total_assets_FY2019 + total_assets_FY2020)/2)", "rows": [
+    {"concept": "revenue", "fiscal_period": "FY2020", "label": "Total net sales", "value": "65398", "unit": "USD_MILLIONS", "page": 66},
+    {"concept": null, "fiscal_period": "FY2020", "label": "Operating profit", "value": "8644", "unit": "USD_MILLIONS", "page": 66},
+    {"concept": "total_assets", "fiscal_period": "FY2020", "label": "Total assets", "value": "50710", "unit": "USD_MILLIONS", "page": 68},
+    {"concept": "total_assets", "fiscal_period": "FY2019", "label": "Total assets", "value": "47528", "unit": "USD_MILLIONS", "page": 68},
+    {"concept": null, "fiscal_period": "FY2020", "label": "Total current assets", "value": "19378", "unit": "USD_MILLIONS", "page": 68}
+  ]},
+  {"case_id": "financebench_id_04417", "answer_unit": "USD_MILLIONS", "formula": "inventory_FY2019", "rows": [
+    {"concept": "inventory", "fiscal_period": "FY2019", "label": "Merchandise inventories", "value": "5409", "unit": "USD_MILLIONS", "page": 51},
+    {"concept": null, "fiscal_period": "FY2019", "label": "Total current assets", "value": "8870", "unit": "USD_MILLIONS", "page": 51},
+    {"concept": null, "fiscal_period": "FY2019", "label": "Total assets", "value": "12901", "unit": "USD_MILLIONS", "page": 51},
+    {"concept": null, "fiscal_period": "FY2019", "label": "Receivables, net", "value": "1015", "unit": "USD_MILLIONS", "page": 51}
+  ]},
+  {"case_id": "financebench_id_04458", "answer_unit": "PERCENT", "formula": "(operating_income_FY2015 + depreciation_amortization_FY2015)/revenue_FY2015*100", "rows": [
+    {"concept": "revenue", "fiscal_period": "FY2015", "label": "Revenues", "value": "6779511", "unit": "USD_THOUSANDS", "page": 39},
+    {"concept": "operating_income", "fiscal_period": "FY2015", "label": "Operating income", "value": "305826", "unit": "USD_THOUSANDS", "page": 39},
+    {"concept": null, "fiscal_period": "FY2015", "label": "Net income", "value": "122641", "unit": "USD_THOUSANDS", "page": 39},
+    {"concept": "depreciation_amortization", "fiscal_period": "FY2015", "label": "Depreciation and amortization of property, equipment and intangibles", "value": "62283", "unit": "USD_THOUSANDS", "page": 41},
+    {"concept": null, "fiscal_period": "FY2015", "label": "Amortization of streaming content assets", "value": "3405382", "unit": "USD_THOUSANDS", "page": 41}
+  ]},
+  {"case_id": "financebench_id_04481", "answer_unit": "PERCENT", "formula": "(operating_income_FY2022 + depreciation_amortization_FY2022)/revenue_FY2022*100", "rows": [
+    {"concept": "revenue", "fiscal_period": "FY2022", "label": "Net Revenue", "value": "86392", "unit": "USD_MILLIONS", "page": 61},
+    {"concept": "operating_income", "fiscal_period": "FY2022", "label": "Operating Profit", "value": "11512", "unit": "USD_MILLIONS", "page": 61},
+    {"concept": null, "fiscal_period": "FY2022", "label": "Gross profit", "value": "45816", "unit": "USD_MILLIONS", "page": 61},
+    {"concept": "depreciation_amortization", "fiscal_period": "FY2022", "label": "Depreciation and amortization", "value": "2763", "unit": "USD_MILLIONS", "page": 63},
+    {"concept": null, "fiscal_period": "FY2022", "label": "Operating lease right-of-use asset amortization", "value": "517", "unit": "USD_MILLIONS", "page": 63}
+  ]},
+  {"case_id": "financebench_id_04660", "answer_unit": "RATIO", "formula": "total_current_assets_FY2016/total_current_liabilities_FY2016", "rows": [
+    {"concept": "total_current_assets", "fiscal_period": "FY2016", "label": "Total current assets", "value": "1001425", "unit": "USD_THOUSANDS", "page": 67},
+    {"concept": "total_current_liabilities", "fiscal_period": "FY2016", "label": "Total current liabilities", "value": "577464", "unit": "USD_THOUSANDS", "page": 67},
+    {"concept": null, "fiscal_period": "FY2016", "label": "Total assets", "value": "1211362", "unit": "USD_THOUSANDS", "page": 67},
+    {"concept": null, "fiscal_period": "FY2016", "label": "Total liabilities", "value": "635209", "unit": "USD_THOUSANDS", "page": 67}
+  ]},
+  {"case_id": "financebench_id_04672", "answer_unit": "USD_BILLIONS", "formula": "net_ppe_FY2018", "rows": [
+    {"concept": "net_ppe", "fiscal_period": "FY2018", "label": "Property, plant and equipment net", "value": "8738", "unit": "USD_MILLIONS", "page": 57},
+    {"concept": null, "fiscal_period": "FY2018", "label": "Property, plant and equipment", "value": "24873", "unit": "USD_MILLIONS", "page": 57},
+    {"concept": null, "fiscal_period": "FY2018", "label": "Total assets", "value": "36500", "unit": "USD_MILLIONS", "page": 57}
+  ]},
+  {"case_id": "financebench_id_04700", "answer_unit": "USD_MILLIONS", "formula": "cogs_FY2016", "rows": [
+    {"concept": "cogs", "fiscal_period": "FY2016", "label": "Total cost of revenue", "value": "32780", "unit": "USD_MILLIONS", "page": 51},
+    {"concept": null, "fiscal_period": "FY2016", "label": "Total revenue", "value": "85320", "unit": "USD_MILLIONS", "page": 51},
+    {"concept": null, "fiscal_period": "FY2016", "label": "Gross margin", "value": "52540", "unit": "USD_MILLIONS", "page": 51},
+    {"concept": null, "fiscal_period": "FY2016", "label": "Operating income", "value": "20182", "unit": "USD_MILLIONS", "page": 51}
+  ]},
+  {"case_id": "financebench_id_04735", "answer_unit": "RATIO", "formula": "cash_from_operations_FY2015/total_current_liabilities_FY2015", "rows": [
+    {"concept": "total_current_liabilities", "fiscal_period": "FY2015", "label": "Total current liabilities", "value": "2213556", "unit": "USD_THOUSANDS", "page": 58},
+    {"concept": null, "fiscal_period": "FY2015", "label": "Total current assets", "value": "4821892", "unit": "USD_THOUSANDS", "page": 58},
+    {"concept": "cash_from_operations", "fiscal_period": "FY2015", "label": "Net cash provided by operating activities", "value": "1469502", "unit": "USD_THOUSANDS", "page": 62},
+    {"concept": null, "fiscal_period": "FY2015", "label": "Net income", "value": "629551", "unit": "USD_THOUSANDS", "page": 62}
+  ]},
+  {"case_id": "financebench_id_04784", "answer_unit": "PERCENT", "formula": "(operating_income_FY2019/revenue_FY2019 - operating_income_FY2018/revenue_FY2018)*100", "rows": [
+    {"concept": "operating_income", "fiscal_period": "FY2019", "label": "Operating income", "value": "21957", "unit": "USD_MILLIONS", "page": 47},
+    {"concept": "operating_income", "fiscal_period": "FY2018", "label": "Operating income", "value": "20437", "unit": "USD_MILLIONS", "page": 47},
+    {"concept": "revenue", "fiscal_period": "FY2019", "label": "Total revenues", "value": "514405", "unit": "USD_MILLIONS", "page": 47},
+    {"concept": "revenue", "fiscal_period": "FY2018", "label": "Total revenues", "value": "500343", "unit": "USD_MILLIONS", "page": 47},
+    {"concept": null, "fiscal_period": "FY2019", "label": "Net sales", "value": "510329", "unit": "USD_MILLIONS", "page": 47},
+    {"concept": null, "fiscal_period": "FY2019", "label": "Cost of sales", "value": "385301", "unit": "USD_MILLIONS", "page": 47}
+  ]},
+  {"case_id": "financebench_id_04854", "answer_unit": "USD_MILLIONS", "formula": "cash_from_operations_FY2020 - capex_FY2020", "rows": [
+    {"concept": "cash_from_operations", "fiscal_period": "FY2020", "label": "Net cash provided by operating activities", "value": "3676.2", "unit": "USD_MILLIONS", "page": 51},
+    {"concept": "capex", "fiscal_period": "FY2020", "label": "Purchases of land, buildings, and equipment", "value": "-460.8", "unit": "USD_MILLIONS", "page": 51},
+    {"concept": null, "fiscal_period": "FY2020", "label": "Depreciation and amortization", "value": "594.7", "unit": "USD_MILLIONS", "page": 51},
+    {"concept": null, "fiscal_period": "FY2020", "label": "Dividends paid", "value": "-1195.8", "unit": "USD_MILLIONS", "page": 51}
+  ]},
+  {"case_id": "financebench_id_04980", "answer_unit": "USD_BILLIONS", "formula": "capex_FY2021", "rows": [
+    {"concept": "capex", "fiscal_period": "FY2021", "label": "Capital spending", "value": "-4625", "unit": "USD_MILLIONS", "page": 62},
+    {"concept": null, "fiscal_period": "FY2021", "label": "Net Cash Provided by Operating Activities", "value": "11616", "unit": "USD_MILLIONS", "page": 62},
+    {"concept": null, "fiscal_period": "FY2021", "label": "Depreciation and amortization", "value": "2710", "unit": "USD_MILLIONS", "page": 62}
+  ]},
+  {"case_id": "financebench_id_05718", "answer_unit": "USD_BILLIONS", "formula": "dividends_paid_FY2020", "rows": [
+    {"concept": "dividends_paid", "fiscal_period": "FY2020", "label": "Dividends paid", "value": "-389", "unit": "USD_MILLIONS", "page": 85},
+    {"concept": null, "fiscal_period": "FY2020", "label": "Capital expenditures", "value": "-1822", "unit": "USD_MILLIONS", "page": 85},
+    {"concept": null, "fiscal_period": "FY2020", "label": "Net cash provided by operating activities", "value": "1426", "unit": "USD_MILLIONS", "page": 85}
+  ]},
+  {"case_id": "financebench_id_05915", "answer_unit": "RATIO", "formula": "revenue_FY2018/((net_ppe_FY2017 + net_ppe_FY2018)/2)", "rows": [
+    {"concept": "revenue", "fiscal_period": "FY2018", "label": "Total revenues", "value": "194579", "unit": "USD_MILLIONS", "page": 301},
+    {"concept": null, "fiscal_period": "FY2018", "label": "Operating income", "value": "4021", "unit": "USD_MILLIONS", "page": 301},
+    {"concept": "net_ppe", "fiscal_period": "FY2018", "label": "Property and equipment, net", "value": "11349", "unit": "USD_MILLIONS", "page": 303},
+    {"concept": "net_ppe", "fiscal_period": "FY2017", "label": "Property and equipment, net", "value": "10292", "unit": "USD_MILLIONS", "page": 303},
+    {"concept": null, "fiscal_period": "FY2018", "label": "Total assets", "value": "196456", "unit": "USD_MILLIONS", "page": 303}
+  ]},
+  {"case_id": "financebench_id_06247", "answer_unit": "RATIO", "formula": "365*((accounts_payable_FY2017 + accounts_payable_FY2018)/2)/(cogs_FY2018 + (inventory_FY2018 - inventory_FY2017))", "rows": [
+    {"concept": "cogs", "fiscal_period": "FY2018", "label": "Cost of sales", "value": "373396", "unit": "USD_MILLIONS", "page": 56},
+    {"concept": null, "fiscal_period": "FY2018", "label": "Total revenues", "value": "500343", "unit": "USD_MILLIONS", "page": 56},
+    {"concept": "inventory", "fiscal_period": "FY2018", "label": "Inventories", "value": "43783", "unit": "USD_MILLIONS", "page": 58},
+    {"concept": "inventory", "fiscal_period": "FY2017", "label": "Inventories", "value": "43046", "unit": "USD_MILLIONS", "page": 58},
+    {"concept": "accounts_payable", "fiscal_period": "FY2018", "label": "Accounts payable", "value": "46092", "unit": "USD_MILLIONS", "page": 58},
+    {"concept": "accounts_payable", "fiscal_period": "FY2017", "label": "Accounts payable", "value": "41433", "unit": "USD_MILLIONS", "page": 58},
+    {"concept": null, "fiscal_period": "FY2018", "label": "Receivables, net", "value": "5614", "unit": "USD_MILLIONS", "page": 58}
+  ]},
+  {"case_id": "financebench_id_06272", "answer_unit": "RATIO", "formula": "dividends_paid_FY2022/net_income_FY2022", "rows": [
+    {"concept": "net_income", "fiscal_period": "FY2022", "label": "Net Income Attributable to Shareowners of The Coca-Cola Company", "value": "9542", "unit": "USD_MILLIONS", "page": 62},
+    {"concept": null, "fiscal_period": "FY2022", "label": "Consolidated Net Income", "value": "9571", "unit": "USD_MILLIONS", "page": 62},
+    {"concept": "dividends_paid", "fiscal_period": "FY2022", "label": "Dividends", "value": "-7616", "unit": "USD_MILLIONS", "page": 65},
+    {"concept": null, "fiscal_period": "FY2022", "label": "Net Cash Provided by Operating Activities", "value": "11018", "unit": "USD_MILLIONS", "page": 65}
+  ]},
+  {"case_id": "financebench_id_06655", "answer_unit": "RATIO", "formula": "365*((accounts_payable_FY2016 + accounts_payable_FY2017)/2)/(cogs_FY2017 + (inventory_FY2017 - inventory_FY2016))", "rows": [
+    {"concept": "cogs", "fiscal_period": "FY2017", "label": "Cost of sales", "value": "111934", "unit": "USD_MILLIONS", "page": 37},
+    {"concept": null, "fiscal_period": "FY2017", "label": "Total net sales", "value": "177866", "unit": "USD_MILLIONS", "page": 37},
+    {"concept": "inventory", "fiscal_period": "FY2016", "label": "Inventories", "value": "11461", "unit": "USD_MILLIONS", "page": 39},
+    {"concept": "inventory", "fiscal_period": "FY2017", "label": "Inventories", "value": "16047", "unit": "USD_MILLIONS", "page": 39},
+    {"concept": "accounts_payable", "fiscal_period": "FY2016", "label": "Accounts payable", "value": "25309", "unit": "USD_MILLIONS", "page": 39},
+    {"concept": "accounts_payable", "fiscal_period": "FY2017", "label": "Accounts payable", "value": "34616", "unit": "USD_MILLIONS", "page": 39},
+    {"concept": null, "fiscal_period": "FY2016", "label": "Accounts receivable, net and other", "value": "8339", "unit": "USD_MILLIONS", "page": 39}
+  ]},
+  {"case_id": "financebench_id_06741", "answer_unit": "PERCENT", "formula": "((operating_income_FY2018 + depreciation_amortization_FY2018)/revenue_FY2018 + (operating_income_FY2019 + depreciation_amortization_FY2019)/revenue_FY2019 + (operating_income_FY2020 + depreciation_amortization_FY2020)/revenue_FY2020)/3*100", "rows": [
+    {"concept": "operating_income", "fiscal_period": "FY2020", "label": "Operating income", "value": "20568", "unit": "USD_MILLIONS", "page": 50},
+    {"concept": "operating_income", "fiscal_period": "FY2019", "label": "Operating income", "value": "21957", "unit": "USD_MILLIONS", "page": 50},
+    {"concept": "operating_income", "fiscal_period": "FY2018", "label": "Operating income", "value": "20437", "unit": "USD_MILLIONS", "page": 50},
+    {"concept": "revenue", "fiscal_period": "FY2020", "label": "Total revenues", "value": "523964", "unit": "USD_MILLIONS", "page": 50},
+    {"concept": "revenue", "fiscal_period": "FY2019", "label": "Total revenues", "value": "514405", "unit": "USD_MILLIONS", "page": 50},
+    {"concept": "revenue", "fiscal_period": "FY2018", "label": "Total revenues", "value": "500343", "unit": "USD_MILLIONS", "page": 50},
+    {"concept": null, "fiscal_period": "FY2020", "label": "Net sales", "value": "519926", "unit": "USD_MILLIONS", "page": 50},
+    {"concept": null, "fiscal_period": "FY2020", "label": "Cost of sales", "value": "394605", "unit": "USD_MILLIONS", "page": 50},
+    {"concept": "depreciation_amortization", "fiscal_period": "FY2020", "label": "Depreciation and amortization", "value": "10987", "unit": "USD_MILLIONS", "page": 55},
+    {"concept": "depreciation_amortization", "fiscal_period": "FY2019", "label": "Depreciation and amortization", "value": "10678", "unit": "USD_MILLIONS", "page": 55},
+    {"concept": "depreciation_amortization", "fiscal_period": "FY2018", "label": "Depreciation and amortization", "value": "10529", "unit": "USD_MILLIONS", "page": 55},
+    {"concept": null, "fiscal_period": "FY2020", "label": "Net cash provided by operating activities", "value": "25255", "unit": "USD_MILLIONS", "page": 55}
+  ]},
+  {"case_id": "financebench_id_07507", "answer_unit": "PERCENT", "formula": "(operating_income_FY2016 - operating_income_FY2015)/operating_income_FY2015*100", "rows": [
+    {"concept": "operating_income", "fiscal_period": "FY2016", "label": "Operating income", "value": "1493602", "unit": "USD_THOUSANDS", "page": 61},
+    {"concept": "operating_income", "fiscal_period": "FY2015", "label": "Operating income", "value": "903095", "unit": "USD_THOUSANDS", "page": 61},
+    {"concept": null, "fiscal_period": "FY2016", "label": "Total revenue", "value": "5854430", "unit": "USD_THOUSANDS", "page": 61},
+    {"concept": null, "fiscal_period": "FY2016", "label": "Gross profit", "value": "5034522", "unit": "USD_THOUSANDS", "page": 61},
+    {"concept": null, "fiscal_period": "FY2016", "label": "Net income", "value": "1168782", "unit": "USD_THOUSANDS", "page": 61}
+  ]},
+  {"case_id": "financebench_id_07661", "answer_unit": "USD_MILLIONS", "formula": "cash_from_operations_FY2020", "rows": [
+    {"concept": "cash_from_operations", "fiscal_period": "FY2020", "label": "Net cash provided by operating activities", "value": "381603", "unit": "USD_THOUSANDS", "page": 89},
+    {"concept": null, "fiscal_period": "FY2020", "label": "Depreciation and amortization", "value": "84212", "unit": "USD_THOUSANDS", "page": 89},
+    {"concept": null, "fiscal_period": "FY2020", "label": "Net income (loss)", "value": "213105", "unit": "USD_THOUSANDS", "page": 89}
+  ]},
+  {"case_id": "financebench_id_07966", "answer_unit": "PERCENT", "formula": "(capex_FY2017/revenue_FY2017 + capex_FY2018/revenue_FY2018 + capex_FY2019/revenue_FY2019)/3*100", "rows": [
+    {"concept": "revenue", "fiscal_period": "FY2019", "label": "Total net revenues", "value": "6489", "unit": "USD_MILLIONS", "page": 69},
+    {"concept": "revenue", "fiscal_period": "FY2018", "label": "Total net revenues", "value": "7500", "unit": "USD_MILLIONS", "page": 69},
+    {"concept": "revenue", "fiscal_period": "FY2017", "label": "Total net revenues", "value": "7017", "unit": "USD_MILLIONS", "page": 69},
+    {"concept": null, "fiscal_period": "FY2019", "label": "Operating income", "value": "1607", "unit": "USD_MILLIONS", "page": 69},
+    {"concept": "capex", "fiscal_period": "FY2019", "label": "Capital expenditures", "value": "-116", "unit": "USD_MILLIONS", "page": 72},
+    {"concept": "capex", "fiscal_period": "FY2018", "label": "Capital expenditures", "value": "-131", "unit": "USD_MILLIONS", "page": 72},
+    {"concept": "capex", "fiscal_period": "FY2017", "label": "Capital expenditures", "value": "-155", "unit": "USD_MILLIONS", "page": 72},
+    {"concept": null, "fiscal_period": "FY2019", "label": "Depreciation and amortization", "value": "328", "unit": "USD_MILLIONS", "page": 72},
+    {"concept": null, "fiscal_period": "FY2019", "label": "Net cash provided by operating activities", "value": "1831", "unit": "USD_MILLIONS", "page": 72}
+  ]},
+  {"case_id": "financebench_id_08135", "answer_unit": "PERCENT", "formula": "(revenue_FY2017 - revenue_FY2016)/revenue_FY2016*100", "rows": [
+    {"concept": "revenue", "fiscal_period": "FY2016", "label": "Total net sales", "value": "135987", "unit": "USD_MILLIONS", "page": 37},
+    {"concept": "revenue", "fiscal_period": "FY2017", "label": "Total net sales", "value": "177866", "unit": "USD_MILLIONS", "page": 37},
+    {"concept": null, "fiscal_period": "FY2017", "label": "Net product sales", "value": "118573", "unit": "USD_MILLIONS", "page": 37},
+    {"concept": null, "fiscal_period": "FY2017", "label": "Operating income", "value": "4106", "unit": "USD_MILLIONS", "page": 37}
+  ]},
+  {"case_id": "financebench_id_08286", "answer_unit": "USD_MILLIONS", "formula": "net_income_FY2019", "rows": [
+    {"concept": "net_income", "fiscal_period": "FY2019", "label": "Net income", "value": "11588", "unit": "USD_MILLIONS", "page": 37},
+    {"concept": null, "fiscal_period": "FY2019", "label": "Operating income", "value": "14541", "unit": "USD_MILLIONS", "page": 37},
+    {"concept": null, "fiscal_period": "FY2019", "label": "Total net sales", "value": "280522", "unit": "USD_MILLIONS", "page": 37},
+    {"concept": null, "fiscal_period": "FY2019", "label": "Income before income taxes", "value": "13976", "unit": "USD_MILLIONS", "page": 37}
+  ]},
+  {"case_id": "financebench_id_09724", "answer_unit": "PERCENT", "formula": "cogs_FY2021/revenue_FY2021*100", "rows": [
+    {"concept": "cogs", "fiscal_period": "FY2021", "label": "Cost of goods sold", "value": "15357", "unit": "USD_MILLIONS", "page": 61},
+    {"concept": "revenue", "fiscal_period": "FY2021", "label": "Net Operating Revenues", "value": "38655", "unit": "USD_MILLIONS", "page": 61},
+    {"concept": null, "fiscal_period": "FY2021", "label": "Gross Profit", "value": "23298", "unit": "USD_MILLIONS", "page": 61},
+    {"concept": null, "fiscal_period": "FY2021", "label": "Operating Income", "value": "10308", "unit": "USD_MILLIONS", "page": 61}
+  ]},
+  {"case_id": "financebench_id_10130", "answer_unit": "RATIO", "formula": "365*((accounts_payable_FY2019 + accounts_payable_FY2020)/2)/(cogs_FY2020 + (inventory_FY2020 - inventory_FY2019))", "rows": [
+    {"concept": "cogs", "fiscal_period": "FY2020", "label": "Cost of sales", "value": "7772", "unit": "USD_MILLIONS", "page": 69},
+    {"concept": null, "fiscal_period": "FY2020", "label": "Net sales", "value": "11303", "unit": "USD_MILLIONS", "page": 69},
+    {"concept": "inventory", "fiscal_period": "FY2020", "label": "Inventories, net", "value": "2438", "unit": "USD_MILLIONS", "page": 71},
+    {"concept": "inventory", "fiscal_period": "FY2019", "label": "Inventories, net", "value": "2320", "unit": "USD_MILLIONS", "page": 71},
+    {"concept": "accounts_payable", "fiscal_period": "FY2020", "label": "Accounts payable", "value": "1174", "unit": "USD_MILLIONS", "page": 71},
+    {"concept": "accounts_payable", "fiscal_period": "FY2019", "label": "Accounts payable", "value": "1587", "unit": "USD_MILLIONS", "page": 71},
+    {"concept": null, "fiscal_period": "FY2020", "label": "Total current assets", "value": "8004", "unit": "USD_MILLIONS", "page": 71}
+  ]},
+  {"case_id": "financebench_id_10136", "answer_unit": "RATIO", "formula": "1 - dividends_paid_FY2022/net_income_FY2022", "rows": [
+    {"concept": "net_income", "fiscal_period": "FY2022", "label": "Net earnings attributable to General Mills", "value": "2707.3", "unit": "USD_MILLIONS", "page": 44},
+    {"concept": null, "fiscal_period": "FY2022", "label": "Net sales", "value": "18992.8", "unit": "USD_MILLIONS", "page": 44},
+    {"concept": "dividends_paid", "fiscal_period": "FY2022", "label": "Dividends paid", "value": "-1244.5", "unit": "USD_MILLIONS", "page": 48},
+    {"concept": null, "fiscal_period": "FY2022", "label": "Net cash provided by operating activities", "value": "3316.1", "unit": "USD_MILLIONS", "page": 48}
+  ]},
+  {"case_id": "financebench_id_10285", "answer_unit": "USD_MILLIONS", "formula": "net_ppe_FY2018", "rows": [
+    {"concept": "net_ppe", "fiscal_period": "FY2018", "label": "Property, plant and equipment, net", "value": "12645", "unit": "USD_MILLIONS", "page": 51},
+    {"concept": null, "fiscal_period": "FY2018", "label": "Total current assets", "value": "87830", "unit": "USD_MILLIONS", "page": 51},
+    {"concept": null, "fiscal_period": "FY2018", "label": "Inventories", "value": "62567", "unit": "USD_MILLIONS", "page": 51},
+    {"concept": null, "fiscal_period": "FY2018", "label": "Total assets", "value": "117359", "unit": "USD_MILLIONS", "page": 51}
+  ]},
+  {"case_id": "financebench_id_10420", "answer_unit": "RATIO", "formula": "net_income_FY2022/((total_assets_FY2021 + total_assets_FY2022)/2)", "rows": [
+    {"concept": "total_assets", "fiscal_period": "FY2022", "label": "Total assets", "value": "38363", "unit": "USD_MILLIONS", "page": 129},
+    {"concept": "total_assets", "fiscal_period": "FY2021", "label": "Total assets", "value": "32963", "unit": "USD_MILLIONS", "page": 129},
+    {"concept": null, "fiscal_period": "FY2022", "label": "Total current assets", "value": "7643", "unit": "USD_MILLIONS", "page": 129},
+    {"concept": "net_income", "fiscal_period": "FY2022", "label": "Net income (loss) attributable to The AES Corporation", "value": "-546", "unit": "USD_MILLIONS", "page": 131},
+    {"concept": null, "fiscal_period": "FY2022", "label": "Total revenue", "value": "12617", "unit": "USD_MILLIONS", "page": 131}
+  ]},
+  {"case_id": "financebench_id_10499", "answer_unit": "RATIO", "formula": "cogs_FY2019/((inventory_FY2018 + inventory_FY2019)/2)", "rows": [
+    {"concept": "cogs", "fiscal_period": "FY2019", "label": "Cost of products sold", "value": "16830", "unit": "USD_MILLIONS", "page": 49},
+    {"concept": null, "fiscal_period": "FY2019", "label": "Net sales", "value": "24977", "unit": "USD_MILLIONS", "page": 49},
+    {"concept": "inventory", "fiscal_period": "FY2019", "label": "Inventories", "value": "2721", "unit": "USD_MILLIONS", "page": 51},
+    {"concept": "inventory", "fiscal_period": "FY2018", "label": "Inventories", "value": "2667", "unit": "USD_MILLIONS", "page": 51},
+    {"concept": null, "fiscal_period": "FY2019", "label": "Trade payables", "value": "4003", "unit": "USD_MILLIONS", "page": 51}
+  ]}
+]

@@ -20,6 +20,8 @@ Open vocabulary with fuzzy alignment was rejected because errors could not be at
 
 The report states that each divergence class has only 8-9 perturbed cases, so one miss moves recall by more than 10 points. It also states that printed-rounding tolerance is loose for small ratios: a `0.01` return on assets accepts 0.005 to 0.015.
 
+Added later the same day: BM25 passage ranking scored by MRR@5 and NDCG@5 (standalone: the pipeline is handed the gold pages), Citation Grounding Rate, HITL Routing Precision, and a single-prompt baseline.
+
 ## Layout
 
 ```text

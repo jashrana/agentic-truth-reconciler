@@ -1,0 +1,2462 @@
+{
+  "financebench_id_02608": {
+    "split": "clean",
+    "answer": "2.8%",
+    "answer_unit": "PERCENT",
+    "formula": "(net_income_FY2015/revenue_FY2015 + net_income_FY2016/revenue_FY2016 + net_income_FY2017/revenue_FY2017)/3*100",
+    "items": {
+      "net_income_FY2015": {
+        "A": {
+          "value": "1233",
+          "unit": "USD_MILLIONS",
+          "label": "Net earnings attributable to Best Buy Co., Inc. shareholders",
+          "fiscal_period": "FY2015"
+        },
+        "B": {
+          "value": "1233",
+          "unit": "USD_MILLIONS",
+          "label": "Net earnings attributable to Best Buy Co., Inc. shareholders",
+          "fiscal_period": "FY2015"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "net_income_FY2016": {
+        "A": {
+          "value": "897",
+          "unit": "USD_MILLIONS",
+          "label": "Net earnings attributable to Best Buy Co., Inc. shareholders",
+          "fiscal_period": "FY2016"
+        },
+        "B": {
+          "value": "897",
+          "unit": "USD_MILLIONS",
+          "label": "Net earnings attributable to Best Buy Co., Inc. shareholders",
+          "fiscal_period": "FY2016"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "net_income_FY2017": {
+        "A": {
+          "value": "1228",
+          "unit": "USD_MILLIONS",
+          "label": "Net earnings attributable to Best Buy Co., Inc. shareholders",
+          "fiscal_period": "FY2017"
+        },
+        "B": {
+          "value": "1228",
+          "unit": "USD_MILLIONS",
+          "label": "Net earnings attributable to Best Buy Co., Inc. shareholders",
+          "fiscal_period": "FY2017"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "revenue_FY2015": {
+        "A": {
+          "value": "40339",
+          "unit": "USD_MILLIONS",
+          "label": "Revenue",
+          "fiscal_period": "FY2015"
+        },
+        "B": {
+          "value": "40339",
+          "unit": "USD_MILLIONS",
+          "label": "Revenue",
+          "fiscal_period": "FY2015"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "revenue_FY2016": {
+        "A": {
+          "value": "39528",
+          "unit": "USD_MILLIONS",
+          "label": "Revenue",
+          "fiscal_period": "FY2016"
+        },
+        "B": {
+          "value": "39528",
+          "unit": "USD_MILLIONS",
+          "label": "Revenue",
+          "fiscal_period": "FY2016"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "revenue_FY2017": {
+        "A": {
+          "value": "39403",
+          "unit": "USD_MILLIONS",
+          "label": "Revenue",
+          "fiscal_period": "FY2017"
+        },
+        "B": {
+          "value": "39403",
+          "unit": "USD_MILLIONS",
+          "label": "Revenue",
+          "fiscal_period": "FY2017"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      }
+    }
+  },
+  "financebench_id_02981": {
+    "split": "dirty",
+    "answer": "10.3%",
+    "answer_unit": "PERCENT",
+    "formula": "(operating_income_FY2019/revenue_FY2019 + operating_income_FY2020/revenue_FY2020 + operating_income_FY2021/revenue_FY2021)/3*100",
+    "items": {
+      "operating_income_FY2019": {
+        "A": {
+          "value": "1306",
+          "unit": "USD_MILLIONS",
+          "label": "Operating income",
+          "fiscal_period": "FY2019"
+        },
+        "B": {
+          "value": "1306",
+          "unit": "USD_MILLIONS",
+          "label": "Operating income",
+          "fiscal_period": "FY2019"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "operating_income_FY2020": {
+        "A": {
+          "value": "509",
+          "unit": "USD_MILLIONS",
+          "label": "Operating income",
+          "fiscal_period": "FY2020"
+        },
+        "B": {
+          "value": "509",
+          "unit": "USD_MILLIONS",
+          "label": "Operating income",
+          "fiscal_period": "FY2020"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "operating_income_FY2021": {
+        "A": {
+          "value": "2112",
+          "unit": "USD_MILLIONS",
+          "label": "Operating income",
+          "fiscal_period": "FY2021"
+        },
+        "B": {
+          "value": "2112",
+          "unit": "USD_MILLIONS",
+          "label": "Operating income",
+          "fiscal_period": "FY2021"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "revenue_FY2019": {
+        "A": {
+          "value": "11503",
+          "unit": "USD_MILLIONS",
+          "label": "Net sales",
+          "fiscal_period": "FY2019"
+        },
+        "B": {
+          "value": "11503",
+          "unit": "USD_MILLIONS",
+          "label": "Net sales",
+          "fiscal_period": "FY2019"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "revenue_FY2020": {
+        "A": {
+          "value": "11303",
+          "unit": "USD_MILLIONS",
+          "label": "Net sales",
+          "fiscal_period": "FY2020"
+        },
+        "B": null,
+        "expected_divergence": "SILENT_OMISSION"
+      },
+      "revenue_FY2021": {
+        "A": {
+          "value": "14082",
+          "unit": "USD_MILLIONS",
+          "label": "Net sales",
+          "fiscal_period": "FY2021"
+        },
+        "B": {
+          "value": "14082",
+          "unit": "USD_MILLIONS",
+          "label": "Net sales",
+          "fiscal_period": "FY2021"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      }
+    }
+  },
+  "financebench_id_02987": {
+    "split": "dirty",
+    "answer": "24.26",
+    "answer_unit": "RATIO",
+    "formula": "revenue_FY2019/((net_ppe_FY2018 + net_ppe_FY2019)/2)",
+    "items": {
+      "net_ppe_FY2018": {
+        "A": {
+          "value": "282",
+          "unit": "USD_MILLIONS",
+          "label": "Property and equipment, net",
+          "fiscal_period": "FY2018"
+        },
+        "B": {
+          "value": "282",
+          "unit": "USD_MILLIONS",
+          "label": "Property and equipment, net",
+          "fiscal_period": "FY2018"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "net_ppe_FY2019": {
+        "A": {
+          "value": "253",
+          "unit": "USD_MILLIONS",
+          "label": "Property and equipment, net",
+          "fiscal_period": "FY2019"
+        },
+        "B": {
+          "value": "262",
+          "unit": "USD_MILLIONS",
+          "label": "Property and equipment, net",
+          "fiscal_period": "FY2019"
+        },
+        "expected_divergence": "SOURCE_CONFLICT"
+      },
+      "revenue_FY2019": {
+        "A": {
+          "value": "6489",
+          "unit": "USD_MILLIONS",
+          "label": "Total net revenues",
+          "fiscal_period": "FY2019"
+        },
+        "B": {
+          "value": "6489",
+          "unit": "USD_MILLIONS",
+          "label": "Total net revenues",
+          "fiscal_period": "FY2019"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      }
+    }
+  },
+  "financebench_id_03029": {
+    "split": "clean",
+    "answer": "$1577.00",
+    "answer_unit": "USD_MILLIONS",
+    "formula": "capex_FY2018",
+    "items": {
+      "capex_FY2018": {
+        "A": {
+          "value": "-1577",
+          "unit": "USD_MILLIONS",
+          "label": "Purchases of property, plant and equipment (PP&E)",
+          "fiscal_period": "FY2018"
+        },
+        "B": {
+          "value": "-1577",
+          "unit": "USD_MILLIONS",
+          "label": "Purchases of property, plant and equipment (PP&E)",
+          "fiscal_period": "FY2018"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      }
+    }
+  },
+  "financebench_id_03031": {
+    "split": "clean",
+    "answer": "$5818.00",
+    "answer_unit": "USD_MILLIONS",
+    "formula": "total_current_assets_FY2021 - total_current_liabilities_FY2021",
+    "items": {
+      "total_current_assets_FY2021": {
+        "A": {
+          "value": "19815",
+          "unit": "USD_MILLIONS",
+          "label": "Total current assets",
+          "fiscal_period": "FY2021"
+        },
+        "B": {
+          "value": "19815",
+          "unit": "USD_MILLIONS",
+          "label": "Total current assets",
+          "fiscal_period": "FY2021"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "total_current_liabilities_FY2021": {
+        "A": {
+          "value": "13997",
+          "unit": "USD_MILLIONS",
+          "label": "Total current liabilities",
+          "fiscal_period": "FY2021"
+        },
+        "B": {
+          "value": "13997",
+          "unit": "USD_MILLIONS",
+          "label": "Total current liabilities",
+          "fiscal_period": "FY2021"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      }
+    }
+  },
+  "financebench_id_03069": {
+    "split": "dirty",
+    "answer": "4.2%",
+    "answer_unit": "PERCENT",
+    "formula": "depreciation_amortization_FY2015/revenue_FY2015*100",
+    "items": {
+      "depreciation_amortization_FY2015": {
+        "A": {
+          "value": "167",
+          "unit": "USD_MILLIONS",
+          "label": "Depreciation and amortization",
+          "fiscal_period": "FY2015"
+        },
+        "B": {
+          "value": "176",
+          "unit": "USD_MILLIONS",
+          "label": "Depreciation and amortization",
+          "fiscal_period": "FY2015"
+        },
+        "expected_divergence": "SOURCE_CONFLICT"
+      },
+      "revenue_FY2015": {
+        "A": {
+          "value": "3991",
+          "unit": "USD_MILLIONS",
+          "label": "Net revenue",
+          "fiscal_period": "FY2015"
+        },
+        "B": {
+          "value": "3991",
+          "unit": "USD_MILLIONS",
+          "label": "Net revenue",
+          "fiscal_period": "FY2015"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      }
+    }
+  },
+  "financebench_id_03282": {
+    "split": "dirty",
+    "answer": "$5466.00",
+    "answer_unit": "USD_MILLIONS",
+    "formula": "total_current_liabilities_FY2017",
+    "items": {
+      "total_current_liabilities_FY2017": {
+        "A": {
+          "value": "5466312",
+          "unit": "USD_THOUSANDS",
+          "label": "Total current liabilities",
+          "fiscal_period": "FY2017"
+        },
+        "B": {
+          "value": "5466312",
+          "unit": "USD_THOUSANDS",
+          "label": "Current liabilities subtotal",
+          "fiscal_period": "FY2017"
+        },
+        "expected_divergence": "SCHEMA_DRIFT"
+      }
+    }
+  },
+  "financebench_id_03471": {
+    "split": "dirty",
+    "answer": "0.68",
+    "answer_unit": "RATIO",
+    "formula": "total_current_assets_FY2020/total_current_liabilities_FY2020",
+    "items": {
+      "total_current_assets_FY2020": {
+        "A": {
+          "value": "5121.3",
+          "unit": "USD_MILLIONS",
+          "label": "Total current assets",
+          "fiscal_period": "FY2020"
+        },
+        "B": {
+          "value": "5121.3",
+          "unit": "USD_MILLIONS",
+          "label": "Current assets subtotal",
+          "fiscal_period": "FY2020"
+        },
+        "expected_divergence": "SCHEMA_DRIFT"
+      },
+      "total_current_liabilities_FY2020": {
+        "A": {
+          "value": "7491.5",
+          "unit": "USD_MILLIONS",
+          "label": "Total current liabilities",
+          "fiscal_period": "FY2020"
+        },
+        "B": {
+          "value": "7491.5",
+          "unit": "USD_MILLIONS",
+          "label": "Total current liabilities",
+          "fiscal_period": "FY2020"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      }
+    }
+  },
+  "financebench_id_03473": {
+    "split": "dirty",
+    "answer": "0.01",
+    "answer_unit": "RATIO",
+    "formula": "net_income_FY2017/((total_assets_FY2016 + total_assets_FY2017)/2)",
+    "items": {
+      "net_income_FY2017": {
+        "A": {
+          "value": "1248",
+          "unit": "USD_MILLIONS",
+          "label": "Net income attributable to shareowners of The Coca-Cola Company",
+          "fiscal_period": "FY2017"
+        },
+        "B": {
+          "value": "1248",
+          "unit": "USD_MILLIONS",
+          "label": "Net income attributable to shareowners of The Coca-Cola Company",
+          "fiscal_period": "FY2017"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "total_assets_FY2016": {
+        "A": {
+          "value": "87270",
+          "unit": "USD_MILLIONS",
+          "label": "Total assets",
+          "fiscal_period": "FY2016"
+        },
+        "B": {
+          "value": "87270",
+          "unit": "USD_MILLIONS",
+          "label": "Total assets",
+          "fiscal_period": "FY2016"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "total_assets_FY2017": {
+        "A": {
+          "value": "87896",
+          "unit": "USD_MILLIONS",
+          "label": "Total assets",
+          "fiscal_period": "FY2017"
+        },
+        "B": {
+          "value": "82561",
+          "unit": "USD_MILLIONS",
+          "label": "Total assets",
+          "fiscal_period": "FY2017"
+        },
+        "expected_divergence": "SOURCE_CONFLICT"
+      }
+    }
+  },
+  "financebench_id_03531": {
+    "split": "clean",
+    "answer": "$16525.00",
+    "answer_unit": "USD_MILLIONS",
+    "formula": "total_current_assets_FY2019",
+    "items": {
+      "total_current_assets_FY2019": {
+        "A": {
+          "value": "16525",
+          "unit": "USD_MILLIONS",
+          "label": "Total current assets",
+          "fiscal_period": "FY2019"
+        },
+        "B": {
+          "value": "16525",
+          "unit": "USD_MILLIONS",
+          "label": "Total current assets",
+          "fiscal_period": "FY2019"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      }
+    }
+  },
+  "financebench_id_03620": {
+    "split": "clean",
+    "answer": "$9068.00",
+    "answer_unit": "USD_MILLIONS",
+    "formula": "operating_income_FY2022 + depreciation_amortization_FY2022 - capex_FY2022",
+    "items": {
+      "capex_FY2022": {
+        "A": {
+          "value": "-5207",
+          "unit": "USD_MILLIONS",
+          "label": "Capital spending",
+          "fiscal_period": "FY2022"
+        },
+        "B": {
+          "value": "-5207",
+          "unit": "USD_MILLIONS",
+          "label": "Capital spending",
+          "fiscal_period": "FY2022"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "depreciation_amortization_FY2022": {
+        "A": {
+          "value": "2763",
+          "unit": "USD_MILLIONS",
+          "label": "Depreciation and amortization",
+          "fiscal_period": "FY2022"
+        },
+        "B": {
+          "value": "2763",
+          "unit": "USD_MILLIONS",
+          "label": "Depreciation and amortization",
+          "fiscal_period": "FY2022"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "operating_income_FY2022": {
+        "A": {
+          "value": "11512",
+          "unit": "USD_MILLIONS",
+          "label": "Operating Profit",
+          "fiscal_period": "FY2022"
+        },
+        "B": {
+          "value": "11512",
+          "unit": "USD_MILLIONS",
+          "label": "Operating Profit",
+          "fiscal_period": "FY2022"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      }
+    }
+  },
+  "financebench_id_03718": {
+    "split": "clean",
+    "answer": "0.4%",
+    "answer_unit": "PERCENT",
+    "formula": "((revenue_FY2022/revenue_FY2020)**0.5 - 1)*100",
+    "items": {
+      "revenue_FY2020": {
+        "A": {
+          "value": "65398",
+          "unit": "USD_MILLIONS",
+          "label": "Total net sales",
+          "fiscal_period": "FY2020"
+        },
+        "B": {
+          "value": "65398",
+          "unit": "USD_MILLIONS",
+          "label": "Total net sales",
+          "fiscal_period": "FY2020"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "revenue_FY2022": {
+        "A": {
+          "value": "65984",
+          "unit": "USD_MILLIONS",
+          "label": "Total net sales",
+          "fiscal_period": "FY2022"
+        },
+        "B": {
+          "value": "65984",
+          "unit": "USD_MILLIONS",
+          "label": "Total net sales",
+          "fiscal_period": "FY2022"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      }
+    }
+  },
+  "financebench_id_03838": {
+    "split": "clean",
+    "answer": "101.5%",
+    "answer_unit": "PERCENT",
+    "formula": "(revenue_FY2020 - revenue_FY2019)/revenue_FY2019*100",
+    "items": {
+      "revenue_FY2019": {
+        "A": {
+          "value": "4713500",
+          "unit": "USD_THOUSANDS",
+          "label": "Total net revenue",
+          "fiscal_period": "FY2019"
+        },
+        "B": {
+          "value": "4713500",
+          "unit": "USD_THOUSANDS",
+          "label": "Total net revenue",
+          "fiscal_period": "FY2019"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "revenue_FY2020": {
+        "A": {
+          "value": "9497578",
+          "unit": "USD_THOUSANDS",
+          "label": "Total net revenue",
+          "fiscal_period": "FY2020"
+        },
+        "B": {
+          "value": "9497578",
+          "unit": "USD_THOUSANDS",
+          "label": "Total net revenue",
+          "fiscal_period": "FY2020"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      }
+    }
+  },
+  "financebench_id_03849": {
+    "split": "dirty",
+    "answer": "7.9%",
+    "answer_unit": "PERCENT",
+    "formula": "(capex_FY2018/revenue_FY2018 + capex_FY2019/revenue_FY2019 + capex_FY2020/revenue_FY2020)/3*100",
+    "items": {
+      "capex_FY2018": {
+        "A": {
+          "value": "-1486843",
+          "unit": "USD_THOUSANDS",
+          "label": "Capital expenditures, net of construction payable",
+          "fiscal_period": "FY2018"
+        },
+        "B": {
+          "value": "-1486843",
+          "unit": "USD_THOUSANDS",
+          "label": "Capital expenditures, net of construction payable",
+          "fiscal_period": "FY2018"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "capex_FY2019": {
+        "A": {
+          "value": "-739006",
+          "unit": "USD_THOUSANDS",
+          "label": "Capital expenditures, net of construction payable",
+          "fiscal_period": "FY2019"
+        },
+        "B": {
+          "value": "-739006",
+          "unit": "USD_THOUSANDS",
+          "label": "Capital expenditures, net of construction payable",
+          "fiscal_period": "FY2019"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "capex_FY2020": {
+        "A": {
+          "value": "-270579",
+          "unit": "USD_THOUSANDS",
+          "label": "Capital expenditures, net of construction payable",
+          "fiscal_period": "FY2020"
+        },
+        "B": {
+          "value": "-270579",
+          "unit": "USD_THOUSANDS",
+          "label": "Capital expenditures, net of construction payable",
+          "fiscal_period": "FY2020"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "revenue_FY2018": {
+        "A": {
+          "value": "11763096",
+          "unit": "USD_THOUSANDS",
+          "label": "Revenues",
+          "fiscal_period": "FY2018"
+        },
+        "B": {
+          "value": "11763096",
+          "unit": "USD_THOUSANDS",
+          "label": "Revenues",
+          "fiscal_period": "FY2018"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "revenue_FY2019": {
+        "A": {
+          "value": "12899672",
+          "unit": "USD_THOUSANDS",
+          "label": "Revenues",
+          "fiscal_period": "FY2019"
+        },
+        "B": {
+          "value": "12899672",
+          "unit": "USD_THOUSANDS",
+          "label": "Revenues",
+          "fiscal_period": "FY2019"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "revenue_FY2020": {
+        "A": {
+          "value": "5162082",
+          "unit": "USD_THOUSANDS",
+          "label": "Revenues",
+          "fiscal_period": "FY2020"
+        },
+        "B": {
+          "value": "5385600",
+          "unit": "USD_THOUSANDS",
+          "label": "Revenues",
+          "fiscal_period": "FY2020"
+        },
+        "expected_divergence": "SOURCE_CONFLICT"
+      }
+    }
+  },
+  "financebench_id_03856": {
+    "split": "dirty",
+    "answer": "0.83",
+    "answer_unit": "RATIO",
+    "formula": "cash_from_operations_FY2017/total_current_liabilities_FY2017",
+    "items": {
+      "cash_from_operations_FY2017": {
+        "A": {
+          "value": "2912853",
+          "unit": "USD_THOUSANDS",
+          "label": "Net cash provided by operating activities",
+          "fiscal_period": "FY2017"
+        },
+        "B": null,
+        "expected_divergence": "SILENT_OMISSION"
+      },
+      "total_current_liabilities_FY2017": {
+        "A": {
+          "value": "3527457",
+          "unit": "USD_THOUSANDS",
+          "label": "Total current liabilities",
+          "fiscal_period": "FY2017"
+        },
+        "B": {
+          "value": "3527457",
+          "unit": "USD_THOUSANDS",
+          "label": "Total current liabilities",
+          "fiscal_period": "FY2017"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      }
+    }
+  },
+  "financebench_id_03882": {
+    "split": "dirty",
+    "answer": "$1616.00",
+    "answer_unit": "USD_MILLIONS",
+    "formula": "accounts_receivable_FY2020",
+    "items": {
+      "accounts_receivable_FY2020": {
+        "A": {
+          "value": "1615.9",
+          "unit": "USD_MILLIONS",
+          "label": "Trade receivables, net",
+          "fiscal_period": "FY2020"
+        },
+        "B": {
+          "value": "1615.9",
+          "unit": "USD_THOUSANDS",
+          "label": "Trade receivables, net",
+          "fiscal_period": "FY2020"
+        },
+        "expected_divergence": "SCHEMA_DRIFT"
+      }
+    }
+  },
+  "financebench_id_04080": {
+    "split": "clean",
+    "answer": "3.46",
+    "answer_unit": "RATIO",
+    "formula": "cogs_FY2021/((inventory_FY2020 + inventory_FY2021)/2)",
+    "items": {
+      "cogs_FY2021": {
+        "A": {
+          "value": "24576",
+          "unit": "USD_MILLIONS",
+          "label": "Cost of sales",
+          "fiscal_period": "FY2021"
+        },
+        "B": {
+          "value": "24576",
+          "unit": "USD_MILLIONS",
+          "label": "Cost of sales",
+          "fiscal_period": "FY2021"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "inventory_FY2020": {
+        "A": {
+          "value": "7367",
+          "unit": "USD_MILLIONS",
+          "label": "Inventories",
+          "fiscal_period": "FY2020"
+        },
+        "B": {
+          "value": "7367",
+          "unit": "USD_MILLIONS",
+          "label": "Inventories",
+          "fiscal_period": "FY2020"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "inventory_FY2021": {
+        "A": {
+          "value": "6854",
+          "unit": "USD_MILLIONS",
+          "label": "Inventories",
+          "fiscal_period": "FY2021"
+        },
+        "B": {
+          "value": "6854",
+          "unit": "USD_MILLIONS",
+          "label": "Inventories",
+          "fiscal_period": "FY2021"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      }
+    }
+  },
+  "financebench_id_04103": {
+    "split": "dirty",
+    "answer": "-3.7",
+    "answer_unit": "RATIO",
+    "formula": "365*((inventory_FY2018 + inventory_FY2019)/2)/cogs_FY2019 + 365*((accounts_receivable_FY2018 + accounts_receivable_FY2019)/2)/revenue_FY2019 - 365*((accounts_payable_FY2018 + accounts_payable_FY2019)/2)/(cogs_FY2019 + (inventory_FY2019 - inventory_FY2018))",
+    "items": {
+      "accounts_payable_FY2018": {
+        "A": {
+          "value": "2746.2",
+          "unit": "USD_MILLIONS",
+          "label": "Accounts payable",
+          "fiscal_period": "FY2018"
+        },
+        "B": {
+          "value": "2746.2",
+          "unit": "USD_MILLIONS",
+          "label": "Accounts payable",
+          "fiscal_period": "FY2018"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "accounts_payable_FY2019": {
+        "A": {
+          "value": "2854.1",
+          "unit": "USD_MILLIONS",
+          "label": "Accounts payable",
+          "fiscal_period": "FY2019"
+        },
+        "B": {
+          "value": "2854.1",
+          "unit": "USD_MILLIONS",
+          "label": "Accounts payable",
+          "fiscal_period": "FY2019"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "accounts_receivable_FY2018": {
+        "A": {
+          "value": "1684.2",
+          "unit": "USD_MILLIONS",
+          "label": "Receivables",
+          "fiscal_period": "FY2018"
+        },
+        "B": {
+          "value": "1684.2",
+          "unit": "USD_MILLIONS",
+          "label": "Receivables",
+          "fiscal_period": "FY2018"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "accounts_receivable_FY2019": {
+        "A": {
+          "value": "1679.7",
+          "unit": "USD_MILLIONS",
+          "label": "Receivables",
+          "fiscal_period": "FY2019"
+        },
+        "B": {
+          "value": "1679.7",
+          "unit": "USD_MILLIONS",
+          "label": "Receivables",
+          "fiscal_period": "FY2019"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "cogs_FY2019": {
+        "A": {
+          "value": "11108.4",
+          "unit": "USD_MILLIONS",
+          "label": "Cost of sales",
+          "fiscal_period": "FY2019"
+        },
+        "B": {
+          "value": "11108.4",
+          "unit": "USD_MILLIONS",
+          "label": "Cost of sales",
+          "fiscal_period": "FY2019"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "inventory_FY2018": {
+        "A": {
+          "value": "1642.2",
+          "unit": "USD_MILLIONS",
+          "label": "Inventories",
+          "fiscal_period": "FY2018"
+        },
+        "B": {
+          "value": "1734.3",
+          "unit": "USD_MILLIONS",
+          "label": "Inventories",
+          "fiscal_period": "FY2018"
+        },
+        "expected_divergence": "SOURCE_CONFLICT"
+      },
+      "inventory_FY2019": {
+        "A": {
+          "value": "1559.3",
+          "unit": "USD_MILLIONS",
+          "label": "Inventories",
+          "fiscal_period": "FY2019"
+        },
+        "B": {
+          "value": "1559.3",
+          "unit": "USD_MILLIONS",
+          "label": "Inventories",
+          "fiscal_period": "FY2019"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "revenue_FY2019": {
+        "A": {
+          "value": "16865.2",
+          "unit": "USD_MILLIONS",
+          "label": "Net sales",
+          "fiscal_period": "FY2019"
+        },
+        "B": {
+          "value": "16865.2",
+          "unit": "USD_MILLIONS",
+          "label": "Net sales",
+          "fiscal_period": "FY2019"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      }
+    }
+  },
+  "financebench_id_04171": {
+    "split": "clean",
+    "answer": "$303.00",
+    "answer_unit": "USD_MILLIONS",
+    "formula": "accounts_payable_FY2018",
+    "items": {
+      "accounts_payable_FY2018": {
+        "A": {
+          "value": "302578",
+          "unit": "USD_THOUSANDS",
+          "label": "Accounts payable",
+          "fiscal_period": "FY2018"
+        },
+        "B": {
+          "value": "302578",
+          "unit": "USD_THOUSANDS",
+          "label": "Accounts payable",
+          "fiscal_period": "FY2018"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      }
+    }
+  },
+  "financebench_id_04209": {
+    "split": "clean",
+    "answer": "$59268.00",
+    "answer_unit": "USD_MILLIONS",
+    "formula": "total_assets_FY2021",
+    "items": {
+      "total_assets_FY2021": {
+        "A": {
+          "value": "59268",
+          "unit": "USD_MILLIONS",
+          "label": "Total assets",
+          "fiscal_period": "FY2021"
+        },
+        "B": {
+          "value": "59268",
+          "unit": "USD_MILLIONS",
+          "label": "Total assets",
+          "fiscal_period": "FY2021"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      }
+    }
+  },
+  "financebench_id_04254": {
+    "split": "dirty",
+    "answer": "$1832.00",
+    "answer_unit": "USD_MILLIONS",
+    "formula": "operating_income_FY2021 + depreciation_amortization_FY2021",
+    "items": {
+      "depreciation_amortization_FY2021": {
+        "A": {
+          "value": "636",
+          "unit": "USD_MILLIONS",
+          "label": "Depreciation and amortization",
+          "fiscal_period": "FY2021"
+        },
+        "B": {
+          "value": "636",
+          "unit": "USD_MILLIONS",
+          "label": "Depreciation and amortization",
+          "fiscal_period": "FY2021"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "operating_income_FY2021": {
+        "A": {
+          "value": "1196",
+          "unit": "USD_MILLIONS",
+          "label": "Operating income",
+          "fiscal_period": "FY2021"
+        },
+        "B": {
+          "value": "1196",
+          "unit": "USD_MILLIONS",
+          "label": "Income from operations",
+          "fiscal_period": "FY2021"
+        },
+        "expected_divergence": "SCHEMA_DRIFT"
+      }
+    }
+  },
+  "financebench_id_04302": {
+    "split": "clean",
+    "answer": "55.1%",
+    "answer_unit": "PERCENT",
+    "formula": "(cogs_FY2016/revenue_FY2016 + cogs_FY2017/revenue_FY2017 + cogs_FY2018/revenue_FY2018)/3*100",
+    "items": {
+      "cogs_FY2016": {
+        "A": {
+          "value": "17405",
+          "unit": "USD_MILLIONS",
+          "label": "Cost of sales",
+          "fiscal_period": "FY2016"
+        },
+        "B": {
+          "value": "17405",
+          "unit": "USD_MILLIONS",
+          "label": "Cost of sales",
+          "fiscal_period": "FY2016"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "cogs_FY2017": {
+        "A": {
+          "value": "19038",
+          "unit": "USD_MILLIONS",
+          "label": "Cost of sales",
+          "fiscal_period": "FY2017"
+        },
+        "B": {
+          "value": "19038",
+          "unit": "USD_MILLIONS",
+          "label": "Cost of sales",
+          "fiscal_period": "FY2017"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "cogs_FY2018": {
+        "A": {
+          "value": "20441",
+          "unit": "USD_MILLIONS",
+          "label": "Cost of sales",
+          "fiscal_period": "FY2018"
+        },
+        "B": {
+          "value": "20441",
+          "unit": "USD_MILLIONS",
+          "label": "Cost of sales",
+          "fiscal_period": "FY2018"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "revenue_FY2016": {
+        "A": {
+          "value": "32376",
+          "unit": "USD_MILLIONS",
+          "label": "Revenues",
+          "fiscal_period": "FY2016"
+        },
+        "B": {
+          "value": "32376",
+          "unit": "USD_MILLIONS",
+          "label": "Revenues",
+          "fiscal_period": "FY2016"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "revenue_FY2017": {
+        "A": {
+          "value": "34350",
+          "unit": "USD_MILLIONS",
+          "label": "Revenues",
+          "fiscal_period": "FY2017"
+        },
+        "B": {
+          "value": "34350",
+          "unit": "USD_MILLIONS",
+          "label": "Revenues",
+          "fiscal_period": "FY2017"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "revenue_FY2018": {
+        "A": {
+          "value": "36397",
+          "unit": "USD_MILLIONS",
+          "label": "Revenues",
+          "fiscal_period": "FY2018"
+        },
+        "B": {
+          "value": "36397",
+          "unit": "USD_MILLIONS",
+          "label": "Revenues",
+          "fiscal_period": "FY2018"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      }
+    }
+  },
+  "financebench_id_04412": {
+    "split": "dirty",
+    "answer": "1.33",
+    "answer_unit": "RATIO",
+    "formula": "revenue_FY2020/((total_assets_FY2019 + total_assets_FY2020)/2)",
+    "items": {
+      "revenue_FY2020": {
+        "A": {
+          "value": "65398",
+          "unit": "USD_MILLIONS",
+          "label": "Total net sales",
+          "fiscal_period": "FY2020"
+        },
+        "B": {
+          "value": "62789",
+          "unit": "USD_MILLIONS",
+          "label": "Total net sales",
+          "fiscal_period": "FY2020"
+        },
+        "expected_divergence": "SOURCE_CONFLICT"
+      },
+      "total_assets_FY2019": {
+        "A": {
+          "value": "47528",
+          "unit": "USD_MILLIONS",
+          "label": "Total assets",
+          "fiscal_period": "FY2019"
+        },
+        "B": {
+          "value": "47528",
+          "unit": "USD_MILLIONS",
+          "label": "Total assets",
+          "fiscal_period": "FY2019"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "total_assets_FY2020": {
+        "A": {
+          "value": "50710",
+          "unit": "USD_MILLIONS",
+          "label": "Total assets",
+          "fiscal_period": "FY2020"
+        },
+        "B": {
+          "value": "50710",
+          "unit": "USD_MILLIONS",
+          "label": "Total assets",
+          "fiscal_period": "FY2020"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      }
+    }
+  },
+  "financebench_id_04417": {
+    "split": "clean",
+    "answer": "$5409.00",
+    "answer_unit": "USD_MILLIONS",
+    "formula": "inventory_FY2019",
+    "items": {
+      "inventory_FY2019": {
+        "A": {
+          "value": "5409",
+          "unit": "USD_MILLIONS",
+          "label": "Merchandise inventories",
+          "fiscal_period": "FY2019"
+        },
+        "B": {
+          "value": "5409",
+          "unit": "USD_MILLIONS",
+          "label": "Merchandise inventories",
+          "fiscal_period": "FY2019"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      }
+    }
+  },
+  "financebench_id_04458": {
+    "split": "clean",
+    "answer": "5.4%",
+    "answer_unit": "PERCENT",
+    "formula": "(operating_income_FY2015 + depreciation_amortization_FY2015)/revenue_FY2015*100",
+    "items": {
+      "depreciation_amortization_FY2015": {
+        "A": {
+          "value": "62283",
+          "unit": "USD_THOUSANDS",
+          "label": "Depreciation and amortization of property, equipment and intangibles",
+          "fiscal_period": "FY2015"
+        },
+        "B": {
+          "value": "62283",
+          "unit": "USD_THOUSANDS",
+          "label": "Depreciation and amortization of property, equipment and intangibles",
+          "fiscal_period": "FY2015"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "operating_income_FY2015": {
+        "A": {
+          "value": "305826",
+          "unit": "USD_THOUSANDS",
+          "label": "Operating income",
+          "fiscal_period": "FY2015"
+        },
+        "B": {
+          "value": "305826",
+          "unit": "USD_THOUSANDS",
+          "label": "Operating income",
+          "fiscal_period": "FY2015"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "revenue_FY2015": {
+        "A": {
+          "value": "6779511",
+          "unit": "USD_THOUSANDS",
+          "label": "Revenues",
+          "fiscal_period": "FY2015"
+        },
+        "B": {
+          "value": "6779511",
+          "unit": "USD_THOUSANDS",
+          "label": "Revenues",
+          "fiscal_period": "FY2015"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      }
+    }
+  },
+  "financebench_id_04481": {
+    "split": "clean",
+    "answer": "16.5%",
+    "answer_unit": "PERCENT",
+    "formula": "(operating_income_FY2022 + depreciation_amortization_FY2022)/revenue_FY2022*100",
+    "items": {
+      "depreciation_amortization_FY2022": {
+        "A": {
+          "value": "2763",
+          "unit": "USD_MILLIONS",
+          "label": "Depreciation and amortization",
+          "fiscal_period": "FY2022"
+        },
+        "B": {
+          "value": "2763",
+          "unit": "USD_MILLIONS",
+          "label": "Depreciation and amortization",
+          "fiscal_period": "FY2022"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "operating_income_FY2022": {
+        "A": {
+          "value": "11512",
+          "unit": "USD_MILLIONS",
+          "label": "Operating Profit",
+          "fiscal_period": "FY2022"
+        },
+        "B": {
+          "value": "11512",
+          "unit": "USD_MILLIONS",
+          "label": "Operating Profit",
+          "fiscal_period": "FY2022"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "revenue_FY2022": {
+        "A": {
+          "value": "86392",
+          "unit": "USD_MILLIONS",
+          "label": "Net Revenue",
+          "fiscal_period": "FY2022"
+        },
+        "B": {
+          "value": "86392",
+          "unit": "USD_MILLIONS",
+          "label": "Net Revenue",
+          "fiscal_period": "FY2022"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      }
+    }
+  },
+  "financebench_id_04660": {
+    "split": "clean",
+    "answer": "1.73",
+    "answer_unit": "RATIO",
+    "formula": "total_current_assets_FY2016/total_current_liabilities_FY2016",
+    "items": {
+      "total_current_assets_FY2016": {
+        "A": {
+          "value": "1001425",
+          "unit": "USD_THOUSANDS",
+          "label": "Total current assets",
+          "fiscal_period": "FY2016"
+        },
+        "B": {
+          "value": "1001425",
+          "unit": "USD_THOUSANDS",
+          "label": "Total current assets",
+          "fiscal_period": "FY2016"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "total_current_liabilities_FY2016": {
+        "A": {
+          "value": "577464",
+          "unit": "USD_THOUSANDS",
+          "label": "Total current liabilities",
+          "fiscal_period": "FY2016"
+        },
+        "B": {
+          "value": "577464",
+          "unit": "USD_THOUSANDS",
+          "label": "Total current liabilities",
+          "fiscal_period": "FY2016"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      }
+    }
+  },
+  "financebench_id_04672": {
+    "split": "dirty",
+    "answer": "$8.70",
+    "answer_unit": "USD_BILLIONS",
+    "formula": "net_ppe_FY2018",
+    "items": {
+      "net_ppe_FY2018": {
+        "A": {
+          "value": "8738",
+          "unit": "USD_MILLIONS",
+          "label": "Property, plant and equipment net",
+          "fiscal_period": "FY2018"
+        },
+        "B": null,
+        "expected_divergence": "SILENT_OMISSION"
+      }
+    }
+  },
+  "financebench_id_04700": {
+    "split": "dirty",
+    "answer": "$32780.00",
+    "answer_unit": "USD_MILLIONS",
+    "formula": "cogs_FY2016",
+    "items": {
+      "cogs_FY2016": {
+        "A": {
+          "value": "32780",
+          "unit": "USD_MILLIONS",
+          "label": "Total cost of revenue",
+          "fiscal_period": "FY2016"
+        },
+        "B": null,
+        "expected_divergence": "SILENT_OMISSION"
+      }
+    }
+  },
+  "financebench_id_04735": {
+    "split": "clean",
+    "answer": "0.66",
+    "answer_unit": "RATIO",
+    "formula": "cash_from_operations_FY2015/total_current_liabilities_FY2015",
+    "items": {
+      "cash_from_operations_FY2015": {
+        "A": {
+          "value": "1469502",
+          "unit": "USD_THOUSANDS",
+          "label": "Net cash provided by operating activities",
+          "fiscal_period": "FY2015"
+        },
+        "B": {
+          "value": "1469502",
+          "unit": "USD_THOUSANDS",
+          "label": "Net cash provided by operating activities",
+          "fiscal_period": "FY2015"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "total_current_liabilities_FY2015": {
+        "A": {
+          "value": "2213556",
+          "unit": "USD_THOUSANDS",
+          "label": "Total current liabilities",
+          "fiscal_period": "FY2015"
+        },
+        "B": {
+          "value": "2213556",
+          "unit": "USD_THOUSANDS",
+          "label": "Total current liabilities",
+          "fiscal_period": "FY2015"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      }
+    }
+  },
+  "financebench_id_04784": {
+    "split": "dirty",
+    "answer": "0.2%",
+    "answer_unit": "PERCENT",
+    "formula": "(operating_income_FY2019/revenue_FY2019 - operating_income_FY2018/revenue_FY2018)*100",
+    "items": {
+      "operating_income_FY2018": {
+        "A": {
+          "value": "20437",
+          "unit": "USD_MILLIONS",
+          "label": "Operating income",
+          "fiscal_period": "FY2018"
+        },
+        "B": {
+          "value": "21669",
+          "unit": "USD_MILLIONS",
+          "label": "Operating income",
+          "fiscal_period": "FY2018"
+        },
+        "expected_divergence": "SOURCE_CONFLICT"
+      },
+      "operating_income_FY2019": {
+        "A": {
+          "value": "21957",
+          "unit": "USD_MILLIONS",
+          "label": "Operating income",
+          "fiscal_period": "FY2019"
+        },
+        "B": {
+          "value": "21957",
+          "unit": "USD_MILLIONS",
+          "label": "Operating income",
+          "fiscal_period": "FY2019"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "revenue_FY2018": {
+        "A": {
+          "value": "500343",
+          "unit": "USD_MILLIONS",
+          "label": "Total revenues",
+          "fiscal_period": "FY2018"
+        },
+        "B": {
+          "value": "500343",
+          "unit": "USD_MILLIONS",
+          "label": "Total revenues",
+          "fiscal_period": "FY2018"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "revenue_FY2019": {
+        "A": {
+          "value": "514405",
+          "unit": "USD_MILLIONS",
+          "label": "Total revenues",
+          "fiscal_period": "FY2019"
+        },
+        "B": {
+          "value": "514405",
+          "unit": "USD_MILLIONS",
+          "label": "Total revenues",
+          "fiscal_period": "FY2019"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      }
+    }
+  },
+  "financebench_id_04854": {
+    "split": "clean",
+    "answer": "$3215.00",
+    "answer_unit": "USD_MILLIONS",
+    "formula": "cash_from_operations_FY2020 - capex_FY2020",
+    "items": {
+      "capex_FY2020": {
+        "A": {
+          "value": "-460.8",
+          "unit": "USD_MILLIONS",
+          "label": "Purchases of land, buildings, and equipment",
+          "fiscal_period": "FY2020"
+        },
+        "B": {
+          "value": "-460.8",
+          "unit": "USD_MILLIONS",
+          "label": "Purchases of land, buildings, and equipment",
+          "fiscal_period": "FY2020"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "cash_from_operations_FY2020": {
+        "A": {
+          "value": "3676.2",
+          "unit": "USD_MILLIONS",
+          "label": "Net cash provided by operating activities",
+          "fiscal_period": "FY2020"
+        },
+        "B": {
+          "value": "3676.2",
+          "unit": "USD_MILLIONS",
+          "label": "Net cash provided by operating activities",
+          "fiscal_period": "FY2020"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      }
+    }
+  },
+  "financebench_id_04980": {
+    "split": "dirty",
+    "answer": "$4.60",
+    "answer_unit": "USD_BILLIONS",
+    "formula": "capex_FY2021",
+    "items": {
+      "capex_FY2021": {
+        "A": {
+          "value": "-4625",
+          "unit": "USD_MILLIONS",
+          "label": "Capital spending",
+          "fiscal_period": "FY2021"
+        },
+        "B": null,
+        "expected_divergence": "SILENT_OMISSION"
+      }
+    }
+  },
+  "financebench_id_05718": {
+    "split": "clean",
+    "answer": "$0.40",
+    "answer_unit": "USD_BILLIONS",
+    "formula": "dividends_paid_FY2020",
+    "items": {
+      "dividends_paid_FY2020": {
+        "A": {
+          "value": "-389",
+          "unit": "USD_MILLIONS",
+          "label": "Dividends paid",
+          "fiscal_period": "FY2020"
+        },
+        "B": {
+          "value": "-389",
+          "unit": "USD_MILLIONS",
+          "label": "Dividends paid",
+          "fiscal_period": "FY2020"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      }
+    }
+  },
+  "financebench_id_05915": {
+    "split": "dirty",
+    "answer": "17.98",
+    "answer_unit": "RATIO",
+    "formula": "revenue_FY2018/((net_ppe_FY2017 + net_ppe_FY2018)/2)",
+    "items": {
+      "net_ppe_FY2017": {
+        "A": {
+          "value": "10292",
+          "unit": "USD_MILLIONS",
+          "label": "Property and equipment, net",
+          "fiscal_period": "FY2017"
+        },
+        "B": {
+          "value": "10292",
+          "unit": "USD_MILLIONS",
+          "label": "Property and equipment, net",
+          "fiscal_period": "FY2017"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "net_ppe_FY2018": {
+        "A": {
+          "value": "11349",
+          "unit": "USD_MILLIONS",
+          "label": "Property and equipment, net",
+          "fiscal_period": "FY2018"
+        },
+        "B": {
+          "value": "11349",
+          "unit": "USD_MILLIONS",
+          "label": "Property and equipment, net",
+          "fiscal_period": "FY2018"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "revenue_FY2018": {
+        "A": {
+          "value": "194579",
+          "unit": "USD_MILLIONS",
+          "label": "Total revenues",
+          "fiscal_period": "FY2018"
+        },
+        "B": null,
+        "expected_divergence": "SILENT_OMISSION"
+      }
+    }
+  },
+  "financebench_id_06247": {
+    "split": "clean",
+    "answer": "42.69",
+    "answer_unit": "RATIO",
+    "formula": "365*((accounts_payable_FY2017 + accounts_payable_FY2018)/2)/(cogs_FY2018 + (inventory_FY2018 - inventory_FY2017))",
+    "items": {
+      "accounts_payable_FY2017": {
+        "A": {
+          "value": "41433",
+          "unit": "USD_MILLIONS",
+          "label": "Accounts payable",
+          "fiscal_period": "FY2017"
+        },
+        "B": {
+          "value": "41433",
+          "unit": "USD_MILLIONS",
+          "label": "Accounts payable",
+          "fiscal_period": "FY2017"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "accounts_payable_FY2018": {
+        "A": {
+          "value": "46092",
+          "unit": "USD_MILLIONS",
+          "label": "Accounts payable",
+          "fiscal_period": "FY2018"
+        },
+        "B": {
+          "value": "46092",
+          "unit": "USD_MILLIONS",
+          "label": "Accounts payable",
+          "fiscal_period": "FY2018"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "cogs_FY2018": {
+        "A": {
+          "value": "373396",
+          "unit": "USD_MILLIONS",
+          "label": "Cost of sales",
+          "fiscal_period": "FY2018"
+        },
+        "B": {
+          "value": "373396",
+          "unit": "USD_MILLIONS",
+          "label": "Cost of sales",
+          "fiscal_period": "FY2018"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "inventory_FY2017": {
+        "A": {
+          "value": "43046",
+          "unit": "USD_MILLIONS",
+          "label": "Inventories",
+          "fiscal_period": "FY2017"
+        },
+        "B": {
+          "value": "43046",
+          "unit": "USD_MILLIONS",
+          "label": "Inventories",
+          "fiscal_period": "FY2017"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "inventory_FY2018": {
+        "A": {
+          "value": "43783",
+          "unit": "USD_MILLIONS",
+          "label": "Inventories",
+          "fiscal_period": "FY2018"
+        },
+        "B": {
+          "value": "43783",
+          "unit": "USD_MILLIONS",
+          "label": "Inventories",
+          "fiscal_period": "FY2018"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      }
+    }
+  },
+  "financebench_id_06272": {
+    "split": "dirty",
+    "answer": "0.8",
+    "answer_unit": "RATIO",
+    "formula": "dividends_paid_FY2022/net_income_FY2022",
+    "items": {
+      "dividends_paid_FY2022": {
+        "A": {
+          "value": "-7616",
+          "unit": "USD_MILLIONS",
+          "label": "Dividends",
+          "fiscal_period": "FY2022"
+        },
+        "B": {
+          "value": "-7616",
+          "unit": "USD_MILLIONS",
+          "label": "Dividends",
+          "fiscal_period": "FY2022"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "net_income_FY2022": {
+        "A": {
+          "value": "9542",
+          "unit": "USD_MILLIONS",
+          "label": "Net Income Attributable to Shareowners of The Coca-Cola Company",
+          "fiscal_period": "FY2022"
+        },
+        "B": {
+          "value": "9990",
+          "unit": "USD_MILLIONS",
+          "label": "Net Income Attributable to Shareowners of The Coca-Cola Company",
+          "fiscal_period": "FY2022"
+        },
+        "expected_divergence": "SOURCE_CONFLICT"
+      }
+    }
+  },
+  "financebench_id_06655": {
+    "split": "dirty",
+    "answer": "93.86",
+    "answer_unit": "RATIO",
+    "formula": "365*((accounts_payable_FY2016 + accounts_payable_FY2017)/2)/(cogs_FY2017 + (inventory_FY2017 - inventory_FY2016))",
+    "items": {
+      "accounts_payable_FY2016": {
+        "A": {
+          "value": "25309",
+          "unit": "USD_MILLIONS",
+          "label": "Accounts payable",
+          "fiscal_period": "FY2016"
+        },
+        "B": {
+          "value": "25309",
+          "unit": "USD_MILLIONS",
+          "label": "Accounts payable",
+          "fiscal_period": "FY2016"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "accounts_payable_FY2017": {
+        "A": {
+          "value": "34616",
+          "unit": "USD_MILLIONS",
+          "label": "Accounts payable",
+          "fiscal_period": "FY2017"
+        },
+        "B": {
+          "value": "34616",
+          "unit": "USD_MILLIONS",
+          "label": "Accounts payable",
+          "fiscal_period": "FY2017"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "cogs_FY2017": {
+        "A": {
+          "value": "111934",
+          "unit": "USD_MILLIONS",
+          "label": "Cost of sales",
+          "fiscal_period": "FY2017"
+        },
+        "B": {
+          "value": "111934",
+          "unit": "USD_THOUSANDS",
+          "label": "Cost of sales",
+          "fiscal_period": "FY2017"
+        },
+        "expected_divergence": "SCHEMA_DRIFT"
+      },
+      "inventory_FY2016": {
+        "A": {
+          "value": "11461",
+          "unit": "USD_MILLIONS",
+          "label": "Inventories",
+          "fiscal_period": "FY2016"
+        },
+        "B": {
+          "value": "11461",
+          "unit": "USD_MILLIONS",
+          "label": "Inventories",
+          "fiscal_period": "FY2016"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "inventory_FY2017": {
+        "A": {
+          "value": "16047",
+          "unit": "USD_MILLIONS",
+          "label": "Inventories",
+          "fiscal_period": "FY2017"
+        },
+        "B": {
+          "value": "16047",
+          "unit": "USD_MILLIONS",
+          "label": "Inventories",
+          "fiscal_period": "FY2017"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      }
+    }
+  },
+  "financebench_id_06741": {
+    "split": "clean",
+    "answer": "6.2%",
+    "answer_unit": "PERCENT",
+    "formula": "((operating_income_FY2018 + depreciation_amortization_FY2018)/revenue_FY2018 + (operating_income_FY2019 + depreciation_amortization_FY2019)/revenue_FY2019 + (operating_income_FY2020 + depreciation_amortization_FY2020)/revenue_FY2020)/3*100",
+    "items": {
+      "depreciation_amortization_FY2018": {
+        "A": {
+          "value": "10529",
+          "unit": "USD_MILLIONS",
+          "label": "Depreciation and amortization",
+          "fiscal_period": "FY2018"
+        },
+        "B": {
+          "value": "10529",
+          "unit": "USD_MILLIONS",
+          "label": "Depreciation and amortization",
+          "fiscal_period": "FY2018"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "depreciation_amortization_FY2019": {
+        "A": {
+          "value": "10678",
+          "unit": "USD_MILLIONS",
+          "label": "Depreciation and amortization",
+          "fiscal_period": "FY2019"
+        },
+        "B": {
+          "value": "10678",
+          "unit": "USD_MILLIONS",
+          "label": "Depreciation and amortization",
+          "fiscal_period": "FY2019"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "depreciation_amortization_FY2020": {
+        "A": {
+          "value": "10987",
+          "unit": "USD_MILLIONS",
+          "label": "Depreciation and amortization",
+          "fiscal_period": "FY2020"
+        },
+        "B": {
+          "value": "10987",
+          "unit": "USD_MILLIONS",
+          "label": "Depreciation and amortization",
+          "fiscal_period": "FY2020"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "operating_income_FY2018": {
+        "A": {
+          "value": "20437",
+          "unit": "USD_MILLIONS",
+          "label": "Operating income",
+          "fiscal_period": "FY2018"
+        },
+        "B": {
+          "value": "20437",
+          "unit": "USD_MILLIONS",
+          "label": "Operating income",
+          "fiscal_period": "FY2018"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "operating_income_FY2019": {
+        "A": {
+          "value": "21957",
+          "unit": "USD_MILLIONS",
+          "label": "Operating income",
+          "fiscal_period": "FY2019"
+        },
+        "B": {
+          "value": "21957",
+          "unit": "USD_MILLIONS",
+          "label": "Operating income",
+          "fiscal_period": "FY2019"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "operating_income_FY2020": {
+        "A": {
+          "value": "20568",
+          "unit": "USD_MILLIONS",
+          "label": "Operating income",
+          "fiscal_period": "FY2020"
+        },
+        "B": {
+          "value": "20568",
+          "unit": "USD_MILLIONS",
+          "label": "Operating income",
+          "fiscal_period": "FY2020"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "revenue_FY2018": {
+        "A": {
+          "value": "500343",
+          "unit": "USD_MILLIONS",
+          "label": "Total revenues",
+          "fiscal_period": "FY2018"
+        },
+        "B": {
+          "value": "500343",
+          "unit": "USD_MILLIONS",
+          "label": "Total revenues",
+          "fiscal_period": "FY2018"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "revenue_FY2019": {
+        "A": {
+          "value": "514405",
+          "unit": "USD_MILLIONS",
+          "label": "Total revenues",
+          "fiscal_period": "FY2019"
+        },
+        "B": {
+          "value": "514405",
+          "unit": "USD_MILLIONS",
+          "label": "Total revenues",
+          "fiscal_period": "FY2019"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "revenue_FY2020": {
+        "A": {
+          "value": "523964",
+          "unit": "USD_MILLIONS",
+          "label": "Total revenues",
+          "fiscal_period": "FY2020"
+        },
+        "B": {
+          "value": "523964",
+          "unit": "USD_MILLIONS",
+          "label": "Total revenues",
+          "fiscal_period": "FY2020"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      }
+    }
+  },
+  "financebench_id_07507": {
+    "split": "clean",
+    "answer": "65.4%",
+    "answer_unit": "PERCENT",
+    "formula": "(operating_income_FY2016 - operating_income_FY2015)/operating_income_FY2015*100",
+    "items": {
+      "operating_income_FY2015": {
+        "A": {
+          "value": "903095",
+          "unit": "USD_THOUSANDS",
+          "label": "Operating income",
+          "fiscal_period": "FY2015"
+        },
+        "B": {
+          "value": "903095",
+          "unit": "USD_THOUSANDS",
+          "label": "Operating income",
+          "fiscal_period": "FY2015"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "operating_income_FY2016": {
+        "A": {
+          "value": "1493602",
+          "unit": "USD_THOUSANDS",
+          "label": "Operating income",
+          "fiscal_period": "FY2016"
+        },
+        "B": {
+          "value": "1493602",
+          "unit": "USD_THOUSANDS",
+          "label": "Operating income",
+          "fiscal_period": "FY2016"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      }
+    }
+  },
+  "financebench_id_07661": {
+    "split": "dirty",
+    "answer": "$382.00",
+    "answer_unit": "USD_MILLIONS",
+    "formula": "cash_from_operations_FY2020",
+    "items": {
+      "cash_from_operations_FY2020": {
+        "A": {
+          "value": "381603",
+          "unit": "USD_THOUSANDS",
+          "label": "Net cash provided by operating activities",
+          "fiscal_period": "FY2020"
+        },
+        "B": {
+          "value": "360729",
+          "unit": "USD_THOUSANDS",
+          "label": "Net cash provided by operating activities",
+          "fiscal_period": "FY2020"
+        },
+        "expected_divergence": "SOURCE_CONFLICT"
+      }
+    }
+  },
+  "financebench_id_07966": {
+    "split": "clean",
+    "answer": "1.9%",
+    "answer_unit": "PERCENT",
+    "formula": "(capex_FY2017/revenue_FY2017 + capex_FY2018/revenue_FY2018 + capex_FY2019/revenue_FY2019)/3*100",
+    "items": {
+      "capex_FY2017": {
+        "A": {
+          "value": "-155",
+          "unit": "USD_MILLIONS",
+          "label": "Capital expenditures",
+          "fiscal_period": "FY2017"
+        },
+        "B": {
+          "value": "-155",
+          "unit": "USD_MILLIONS",
+          "label": "Capital expenditures",
+          "fiscal_period": "FY2017"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "capex_FY2018": {
+        "A": {
+          "value": "-131",
+          "unit": "USD_MILLIONS",
+          "label": "Capital expenditures",
+          "fiscal_period": "FY2018"
+        },
+        "B": {
+          "value": "-131",
+          "unit": "USD_MILLIONS",
+          "label": "Capital expenditures",
+          "fiscal_period": "FY2018"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "capex_FY2019": {
+        "A": {
+          "value": "-116",
+          "unit": "USD_MILLIONS",
+          "label": "Capital expenditures",
+          "fiscal_period": "FY2019"
+        },
+        "B": {
+          "value": "-116",
+          "unit": "USD_MILLIONS",
+          "label": "Capital expenditures",
+          "fiscal_period": "FY2019"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "revenue_FY2017": {
+        "A": {
+          "value": "7017",
+          "unit": "USD_MILLIONS",
+          "label": "Total net revenues",
+          "fiscal_period": "FY2017"
+        },
+        "B": {
+          "value": "7017",
+          "unit": "USD_MILLIONS",
+          "label": "Total net revenues",
+          "fiscal_period": "FY2017"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "revenue_FY2018": {
+        "A": {
+          "value": "7500",
+          "unit": "USD_MILLIONS",
+          "label": "Total net revenues",
+          "fiscal_period": "FY2018"
+        },
+        "B": {
+          "value": "7500",
+          "unit": "USD_MILLIONS",
+          "label": "Total net revenues",
+          "fiscal_period": "FY2018"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "revenue_FY2019": {
+        "A": {
+          "value": "6489",
+          "unit": "USD_MILLIONS",
+          "label": "Total net revenues",
+          "fiscal_period": "FY2019"
+        },
+        "B": {
+          "value": "6489",
+          "unit": "USD_MILLIONS",
+          "label": "Total net revenues",
+          "fiscal_period": "FY2019"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      }
+    }
+  },
+  "financebench_id_08135": {
+    "split": "dirty",
+    "answer": "30.8%",
+    "answer_unit": "PERCENT",
+    "formula": "(revenue_FY2017 - revenue_FY2016)/revenue_FY2016*100",
+    "items": {
+      "revenue_FY2016": {
+        "A": {
+          "value": "135987",
+          "unit": "USD_MILLIONS",
+          "label": "Total net sales",
+          "fiscal_period": "FY2016"
+        },
+        "B": {
+          "value": "135987",
+          "unit": "USD_MILLIONS",
+          "label": "Total net sales",
+          "fiscal_period": "FY2016"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "revenue_FY2017": {
+        "A": {
+          "value": "177866",
+          "unit": "USD_MILLIONS",
+          "label": "Total net sales",
+          "fiscal_period": "FY2017"
+        },
+        "B": null,
+        "expected_divergence": "SILENT_OMISSION"
+      }
+    }
+  },
+  "financebench_id_08286": {
+    "split": "clean",
+    "answer": "$11588.00",
+    "answer_unit": "USD_MILLIONS",
+    "formula": "net_income_FY2019",
+    "items": {
+      "net_income_FY2019": {
+        "A": {
+          "value": "11588",
+          "unit": "USD_MILLIONS",
+          "label": "Net income",
+          "fiscal_period": "FY2019"
+        },
+        "B": {
+          "value": "11588",
+          "unit": "USD_MILLIONS",
+          "label": "Net income",
+          "fiscal_period": "FY2019"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      }
+    }
+  },
+  "financebench_id_09724": {
+    "split": "dirty",
+    "answer": "39.7%",
+    "answer_unit": "PERCENT",
+    "formula": "cogs_FY2021/revenue_FY2021*100",
+    "items": {
+      "cogs_FY2021": {
+        "A": {
+          "value": "15357",
+          "unit": "USD_MILLIONS",
+          "label": "Cost of goods sold",
+          "fiscal_period": "FY2021"
+        },
+        "B": {
+          "value": "15357",
+          "unit": "USD_MILLIONS",
+          "label": "Cost of goods sold",
+          "fiscal_period": "FY2021"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "revenue_FY2021": {
+        "A": {
+          "value": "38655",
+          "unit": "USD_MILLIONS",
+          "label": "Net Operating Revenues",
+          "fiscal_period": "FY2021"
+        },
+        "B": {
+          "value": "38655",
+          "unit": "USD_THOUSANDS",
+          "label": "Net Operating Revenues",
+          "fiscal_period": "FY2021"
+        },
+        "expected_divergence": "SCHEMA_DRIFT"
+      }
+    }
+  },
+  "financebench_id_10130": {
+    "split": "clean",
+    "answer": "63.86",
+    "answer_unit": "RATIO",
+    "formula": "365*((accounts_payable_FY2019 + accounts_payable_FY2020)/2)/(cogs_FY2020 + (inventory_FY2020 - inventory_FY2019))",
+    "items": {
+      "accounts_payable_FY2019": {
+        "A": {
+          "value": "1587",
+          "unit": "USD_MILLIONS",
+          "label": "Accounts payable",
+          "fiscal_period": "FY2019"
+        },
+        "B": {
+          "value": "1587",
+          "unit": "USD_MILLIONS",
+          "label": "Accounts payable",
+          "fiscal_period": "FY2019"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "accounts_payable_FY2020": {
+        "A": {
+          "value": "1174",
+          "unit": "USD_MILLIONS",
+          "label": "Accounts payable",
+          "fiscal_period": "FY2020"
+        },
+        "B": {
+          "value": "1174",
+          "unit": "USD_MILLIONS",
+          "label": "Accounts payable",
+          "fiscal_period": "FY2020"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "cogs_FY2020": {
+        "A": {
+          "value": "7772",
+          "unit": "USD_MILLIONS",
+          "label": "Cost of sales",
+          "fiscal_period": "FY2020"
+        },
+        "B": {
+          "value": "7772",
+          "unit": "USD_MILLIONS",
+          "label": "Cost of sales",
+          "fiscal_period": "FY2020"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "inventory_FY2019": {
+        "A": {
+          "value": "2320",
+          "unit": "USD_MILLIONS",
+          "label": "Inventories, net",
+          "fiscal_period": "FY2019"
+        },
+        "B": {
+          "value": "2320",
+          "unit": "USD_MILLIONS",
+          "label": "Inventories, net",
+          "fiscal_period": "FY2019"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "inventory_FY2020": {
+        "A": {
+          "value": "2438",
+          "unit": "USD_MILLIONS",
+          "label": "Inventories, net",
+          "fiscal_period": "FY2020"
+        },
+        "B": {
+          "value": "2438",
+          "unit": "USD_MILLIONS",
+          "label": "Inventories, net",
+          "fiscal_period": "FY2020"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      }
+    }
+  },
+  "financebench_id_10136": {
+    "split": "dirty",
+    "answer": "0.54",
+    "answer_unit": "RATIO",
+    "formula": "1 - dividends_paid_FY2022/net_income_FY2022",
+    "items": {
+      "dividends_paid_FY2022": {
+        "A": {
+          "value": "-1244.5",
+          "unit": "USD_MILLIONS",
+          "label": "Dividends paid",
+          "fiscal_period": "FY2022"
+        },
+        "B": {
+          "value": "-1244.5",
+          "unit": "USD_MILLIONS",
+          "label": "Dividends paid",
+          "fiscal_period": "FY2022"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "net_income_FY2022": {
+        "A": {
+          "value": "2707.3",
+          "unit": "USD_MILLIONS",
+          "label": "Net earnings attributable to General Mills",
+          "fiscal_period": "FY2022"
+        },
+        "B": {
+          "value": "2707.3",
+          "unit": "USD_THOUSANDS",
+          "label": "Net earnings attributable to General Mills",
+          "fiscal_period": "FY2022"
+        },
+        "expected_divergence": "SCHEMA_DRIFT"
+      }
+    }
+  },
+  "financebench_id_10285": {
+    "split": "dirty",
+    "answer": "$12645.00",
+    "answer_unit": "USD_MILLIONS",
+    "formula": "net_ppe_FY2018",
+    "items": {
+      "net_ppe_FY2018": {
+        "A": {
+          "value": "12645",
+          "unit": "USD_MILLIONS",
+          "label": "Property, plant and equipment, net",
+          "fiscal_period": "FY2018"
+        },
+        "B": {
+          "value": "12645",
+          "unit": "USD_MILLIONS",
+          "label": "Net fixed assets",
+          "fiscal_period": "FY2018"
+        },
+        "expected_divergence": "SCHEMA_DRIFT"
+      }
+    }
+  },
+  "financebench_id_10420": {
+    "split": "clean",
+    "answer": "-0.02",
+    "answer_unit": "RATIO",
+    "formula": "net_income_FY2022/((total_assets_FY2021 + total_assets_FY2022)/2)",
+    "items": {
+      "net_income_FY2022": {
+        "A": {
+          "value": "-546",
+          "unit": "USD_MILLIONS",
+          "label": "Net income (loss) attributable to The AES Corporation",
+          "fiscal_period": "FY2022"
+        },
+        "B": {
+          "value": "-546",
+          "unit": "USD_MILLIONS",
+          "label": "Net income (loss) attributable to The AES Corporation",
+          "fiscal_period": "FY2022"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "total_assets_FY2021": {
+        "A": {
+          "value": "32963",
+          "unit": "USD_MILLIONS",
+          "label": "Total assets",
+          "fiscal_period": "FY2021"
+        },
+        "B": {
+          "value": "32963",
+          "unit": "USD_MILLIONS",
+          "label": "Total assets",
+          "fiscal_period": "FY2021"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "total_assets_FY2022": {
+        "A": {
+          "value": "38363",
+          "unit": "USD_MILLIONS",
+          "label": "Total assets",
+          "fiscal_period": "FY2022"
+        },
+        "B": {
+          "value": "38363",
+          "unit": "USD_MILLIONS",
+          "label": "Total assets",
+          "fiscal_period": "FY2022"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      }
+    }
+  },
+  "financebench_id_10499": {
+    "split": "dirty",
+    "answer": "6.25",
+    "answer_unit": "RATIO",
+    "formula": "cogs_FY2019/((inventory_FY2018 + inventory_FY2019)/2)",
+    "items": {
+      "cogs_FY2019": {
+        "A": {
+          "value": "16830",
+          "unit": "USD_MILLIONS",
+          "label": "Cost of products sold",
+          "fiscal_period": "FY2019"
+        },
+        "B": {
+          "value": "16830",
+          "unit": "USD_MILLIONS",
+          "label": "Cost of products sold",
+          "fiscal_period": "FY2019"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "inventory_FY2018": {
+        "A": {
+          "value": "2667",
+          "unit": "USD_MILLIONS",
+          "label": "Inventories",
+          "fiscal_period": "FY2018"
+        },
+        "B": {
+          "value": "2667",
+          "unit": "USD_MILLIONS",
+          "label": "Inventories",
+          "fiscal_period": "FY2018"
+        },
+        "expected_divergence": "CONFIRMED_MATCH"
+      },
+      "inventory_FY2019": {
+        "A": {
+          "value": "2721",
+          "unit": "USD_MILLIONS",
+          "label": "Inventories",
+          "fiscal_period": "FY2019"
+        },
+        "B": null,
+        "expected_divergence": "SILENT_OMISSION"
+      }
+    }
+  }
+}
