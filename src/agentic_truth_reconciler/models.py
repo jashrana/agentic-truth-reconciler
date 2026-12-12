@@ -158,8 +158,8 @@ class ReconciliationResult(BaseModel):
     run_id: str
     case_id: str
     items: list[ItemResult]
-    formula: str
-    answer_unit: Unit
+    formula: str = ""
+    answer_unit: Unit | None = None  # None when planning failed
     answer: Decimal | None
     is_provisional: bool
     error: str | None = None

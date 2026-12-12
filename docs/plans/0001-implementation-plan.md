@@ -274,7 +274,7 @@ Plus, one test each:
 
 ### Task 7: Pipeline, audit trail and HITL queue
 
-**Files:** Create `src/agentic_truth_reconciler/store.py`, `src/agentic_truth_reconciler/orchestrator/pipeline.py`, `tests/test_pipeline.py`.
+**Files:** Create `src/agentic_truth_reconciler/store.py`, `src/agentic_truth_reconciler/orchestrator/pipeline.py`, `src/agentic_truth_reconciler/api.py`, `tests/test_pipeline.py`.
 
 **Consumes:** `plan`, `dispatch`, `reconcile`, `solve`.
 
@@ -347,15 +347,15 @@ Needs the real key. About 200 calls including the baseline, so at least 15 minut
 - [ ] **Step 4:** Unset the key and run `uv run python -m evals.run`. Expected: identical metrics, no `ReplayMiss`.
 - [ ] **Step 5:** Confirm no recording contains the key; list recordings and report for the user to commit.
 
-### Task 10: API, UI and README
+### Task 10: UI and README
 
-**Files:** Create `src/agentic_truth_reconciler/api.py`, `ui/app.py`, `tests/test_api.py`, `tests/test_ui.py`; modify `README.md`.
+**Files:** Create `ui/app.py`, `tests/test_ui.py`; modify `README.md`.
 
 **Consumes:** `Store`, `run_case`, `LLM`, report JSON.
 
-**Produces:** `create_app(store: Store) -> FastAPI` with `GET /reviews`, `GET /results/{run_id}`, `POST /reviews/{id}/resolve` (`{value, unit}`); database at `data/reconciler.db`.
+**Built in Task 7:** `create_app(store: Store) -> FastAPI` with `GET /reviews`, `GET /results/{run_id}`, `POST /reviews/{id}/resolve` (`{value, unit}`); database at `data/reconciler.db`.
 
-- [ ] **Step 1: Failing tests:** resolve returns 200, again 409, unknown ID 404; `AppTest.from_file("ui/app.py").run()` raises no exception with no key set.
+- [ ] **Step 1: Failing tests:** `AppTest.from_file("ui/app.py").run()` raises no exception with no key set.
 - [ ] **Step 2:** Run; expected FAIL.
 - [ ] **Step 3:** Implement. The UI calls `Store` and `run_case` directly in replay mode: pick a case, see claims with quotes, divergences and answer, resolve a review and watch the answer change; a second tab plots the report with Plotly.
 - [ ] **Step 4:** README: what it does, run commands, the synthetic-ledger and model-assisted-gold disclosures, FinanceBench attribution. Check the dataset licence on its Hugging Face page before publishing the repository.
