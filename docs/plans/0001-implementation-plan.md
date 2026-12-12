@@ -312,7 +312,7 @@ Plus, one test each:
   - a planned item missing from a type counts as a false negative
   - `attribute` order: gold key not planned gives `FORMULA_ERROR`; wrong or invalid claim gives `EXTRACTION_ERROR`; wrong divergence or value gives `RECONCILIATION_ERROR`; wrong answer only gives `FORMULA_ERROR`; all correct gives `None`
   - planner 2 s and workers 3 s, 5 s give `speedup == (10, 7)`
-  - the Markdown contains `synthetic`, `model-assisted`, `8-9`, `computed from recorded latencies` and the printed-rounding note (`0.01` accepts `0.005`-`0.015`)
+  - the Markdown contains `synthetic`, `model-assisted`, `8-9`, `computed from recorded latencies` and the printed-rounding note (`0.01` accepts `0.005`-`0.015`); it names the two cases the strict rule cannot score, `financebench_id_04980` (`$4.60` vs 4.6250) and `financebench_id_05718` (`$0.40` vs 0.3890), for a 96% oracle ceiling
 - [ ] **Step 2:** Run; expected FAIL.
 - [ ] **Step 3:** Implement. Report P/R/F1 pooled over 50 cases and, separately, on `dirty_split` alone. Percentiles use `statistics.quantiles`. A case that raises is recorded as failed and the run continues, except quota exhaustion, which stops with a message to use `--resume`.
 - [ ] **Step 4:** Run tests and ruff; report and stop.
