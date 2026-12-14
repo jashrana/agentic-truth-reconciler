@@ -256,7 +256,20 @@ def test_markdown_states_the_caveats():
         "HelixDB dense",
         "HelixDB hybrid",
         "STAIR-inspired",
+        "names a financial statement",
         "not recorded",
         "not a reimplementation",
     ):
         assert needed in text
+
+
+@pytest.mark.parametrize(
+    ("model", "input_price", "output_price"),
+    [
+        ("google:gemini-3.8-flash", "0.75", "3.75"),
+        ("google:gemini-3.5-flash-lite", "0.30", "2.50"),
+    ],
+)
+def test_listed_price_of_each_default_model(model, input_price, output_price):
+    assert metrics.cost([call("planner", 1, model=model, tokens=(10**6, 0))]) == Decimal(input_price)
+    assert metrics.cost([call("planner", 1, model=model, tokens=(0, 10**6))]) == Decimal(output_price)

@@ -129,6 +129,12 @@ async def test_real_quote_with_wrong_number_is_rejected():
     assert claims[INCOME].invalid
 
 
+def test_double_escaped_whitespace_in_a_quote_is_restored():
+    # Gemini flash-lite returns a literal backslash-n where the source has a newline.
+    assert draft(INCOME, quote="(PP&E)\\n \\t(1,577)").evidence_quote == "(PP&E)\n \t(1,577)"
+    assert draft(INCOME, quote=None).evidence_quote is None
+
+
 async def test_good_claims_need_one_call():
     llm, claims, claim_set, telemetry = await extract(output(GOOD_REVENUE, GOOD_INCOME))
     assert len(llm.calls) == len(telemetry) == 1

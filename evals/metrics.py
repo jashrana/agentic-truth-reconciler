@@ -8,8 +8,13 @@ from agentic_truth_reconciler.agents.classifier import normalize_label, normaliz
 from agentic_truth_reconciler.formula import answer_matches
 from agentic_truth_reconciler.models import DivergenceType, Unit, to_base
 
-# model ID -> (input, output) list price in USD per 1M tokens. Filled with the live recording.
-PRICES: dict[str, tuple[Decimal, Decimal]] = {}
+# model ID -> (input, output) list price in USD per 1M tokens, paid tier, output including
+# thinking tokens. From https://ai.google.dev/gemini-api/docs/pricing on 2026-12-12; the
+# 3.8 Flash rates are listed as doubling on 2027-01-01.
+PRICES: dict[str, tuple[Decimal, Decimal]] = {
+    "google:gemini-3.8-flash": (Decimal("0.75"), Decimal("3.75")),
+    "google:gemini-3.5-flash-lite": (Decimal("0.30"), Decimal("2.50")),
+}
 STAGES = ("EXTRACTION_ERROR", "RECONCILIATION_ERROR", "FORMULA_ERROR")
 RETRIEVERS = {
     "flat_bm25": "Flat BM25, raw question",
@@ -355,7 +360,9 @@ def render_markdown(report: dict) -> str:
             "and is not a reimplementation: STAIR is a fine-tuned model that holds a document's "
             "structure in its parameters, while here a general LLM reads a table of contents "
             "that code extracted. It is also the only method that calls an LLM. "
-            "Its heading rules were developed against these same filings, with no holdout."),
+            "Its heading rules were developed against these same filings, with no holdout. "
+            "Each of these questions names a financial statement, which favors picking sections by title; "
+            "do not expect the same score on open-ended questions."),
         ]
     wrong = [c for c in report["per_case"] if not c["correct"] or c["attribution"]]
     if wrong:

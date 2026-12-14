@@ -79,16 +79,14 @@ def _write(path: Path, text: str) -> None:
 
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description="Run the reconciliation benchmark.")
-    mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--live", action="store_const", dest="mode", const="live")
-    mode.add_argument("--resume", action="store_const", dest="mode", const="resume")
+    parser.add_argument("--live", action="store_true", help="call the model and record")
+    parser.add_argument("--resume", action="store_true", help="call only what is not recorded")
     parser.add_argument("--case", help="run one case and print its report without writing files")
     parser.add_argument(
         "--reset-db",
         action=argparse.BooleanOptionalAction,
         help="replace data/reconciler.db (default: yes for a full run, no with --case)",
     )
-    parser.set_defaults(mode="replay")
     args = parser.parse_args(argv)
 
     load_dotenv(ROOT / ".env")
@@ -104,7 +102,8 @@ def main(argv: list[str] | None = None) -> None:
         if not cases:
             parser.error(f"no case {args.case}")
 
-    llm = LLM(args.mode, ROOT / "evals" / "recorded_responses")
+    mode = "resume" if args.resume else "live" if args.live else "replay"
+    llm = LLM(mode, ROOT / "evals" / "recorded_responses")
     # A reset builds a new database beside the old one, which is replaced only if the run
     # finishes, so a stopped run does not cost the existing reviews and audit trail.
     reset = args.case is None if args.reset_db is None else args.reset_db

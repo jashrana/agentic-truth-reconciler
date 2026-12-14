@@ -109,3 +109,16 @@ def test_a_stopped_run_keeps_the_old_database(monkeypatch, tmp_path):
         run.main([])
     assert events(database) == ["old-run"]
 
+
+
+@pytest.mark.parametrize(
+    ("argv", "expected"),
+    [([], "replay"), (["--live"], "live"), (["--resume"], "resume"),
+     (["--live", "--resume"], "resume")],
+)
+def test_live_with_resume_means_resume(monkeypatch, tmp_path, argv, expected):
+    fake_run(monkeypatch, tmp_path)
+    modes = []
+    monkeypatch.setattr(run, "LLM", lambda mode, record_dir: modes.append(mode))
+    run.main(argv)
+    assert modes == [expected]

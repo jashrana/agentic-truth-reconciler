@@ -5,7 +5,7 @@ from decimal import Decimal
 from enum import StrEnum
 from typing import Literal
 
-from pydantic import BaseModel, Field, computed_field, model_validator
+from pydantic import BaseModel, Field, computed_field, field_validator, model_validator
 
 
 class Unit(StrEnum):
@@ -105,6 +105,12 @@ class ClaimDraft(BaseModel):
     fiscal_period: str | None
     page_or_section: str | None
     evidence_quote: str | None
+
+    @field_validator("evidence_quote")
+    @classmethod
+    def _restore_whitespace(cls, quote: str | None) -> str | None:
+        """Some models double-escape, returning a literal backslash-n for a newline."""
+        return quote and quote.replace("\\n", "\n").replace("\\t", "\t")
 
 
 class Claim(ClaimDraft):
