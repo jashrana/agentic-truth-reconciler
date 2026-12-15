@@ -5,12 +5,14 @@ import re
 import subprocess
 import sys
 import tomllib
+from decimal import Decimal
 from pathlib import Path
 
 import pytest
 from streamlit.testing.v1 import AppTest
 from test_pipeline import CONFLICT, changed, margin, row, run
 
+from agentic_truth_reconciler.models import Unit
 from agentic_truth_reconciler.store import Store
 from evals import page
 
@@ -24,6 +26,7 @@ def db(tmp_path, monkeypatch):
     monkeypatch.setenv("RECONCILER_DB", str(path))
     monkeypatch.delenv("RECONCILER_DASHBOARD", raising=False)
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.delenv("RECONCILER_DEMO", raising=False)
     return path
 
 
@@ -121,6 +124,75 @@ async def test_resolving_a_pending_review_empties_the_queue_and_says_so(tmp_path
     assert not at.exception
     assert any("Resolved" in success.value for success in at.tabs[1].success)
     assert store.pending_reviews() == []
+
+
+NOTE = "Replayed example from the recorded run. In the demo, changes reset when the app restarts."
+
+
+def captions(at) -> list[str]:
+    return [c.value for c in at.tabs[1].caption]
+
+
+def test_a_demo_queue_holds_the_replayed_lockheed_conflict_with_the_recorded_values(db, monkeypatch):
+    monkeypatch.setenv("RECONCILER_DEMO", "1")
+    at = start()
+    assert not at.exception
+    (review,) = Store(db).pending_reviews()
+    assert (review.case_id, review.key) == ("financebench_id_04412", "revenue_FY2020")
+    a, b = next(i for i in Store(db).load_result(review.run_id).items if i.key == review.key).claims
+    assert (a.value, b.value) == (Decimal(65398), Decimal(62789))
+    assert a.unit == b.unit == Unit.USD_MILLIONS
+    assert "65,398" in markdown(at) and "62,789" in markdown(at)
+    assert "### revenue\\_FY2020 · financebench\\_id\\_04412" in markdown(at)
+
+
+def test_the_demo_label_shows_above_the_seeded_review(db, monkeypatch):
+    monkeypatch.setenv("RECONCILER_DEMO", "1")
+    assert captions(start()).count(NOTE) == 1
+
+
+@pytest.mark.parametrize("value", [None, "0", "", "true"])
+def test_without_the_demo_switch_nothing_is_seeded(db, monkeypatch, value):
+    if value is not None:
+        monkeypatch.setenv("RECONCILER_DEMO", value)
+    at = start()
+    assert Store(db).pending_reviews() == []
+    assert any("No reviews" in info.value for info in at.tabs[1].info)
+    assert NOTE not in captions(at)
+
+
+def test_the_demo_switch_is_also_read_from_streamlit_secrets(db):
+    at = AppTest.from_file(str(APP), default_timeout=60)
+    at.secrets["RECONCILER_DEMO"] = "1"
+    at.run()
+    assert not at.exception
+    assert len(Store(db).pending_reviews()) == 1
+
+
+def test_seeding_twice_makes_one_review(db, monkeypatch):
+    monkeypatch.setenv("RECONCILER_DEMO", "1")
+    start()
+    at = start()
+    assert len(Store(db).pending_reviews()) == 1
+    assert any(metric.value == "1" for metric in at.tabs[1].metric)
+
+
+def test_a_resolved_demo_review_is_not_seeded_again(db, monkeypatch):
+    monkeypatch.setenv("RECONCILER_DEMO", "1")
+    at = start()
+    at.button(key="approve-B-1").click().run()
+    assert Store(db).pending_reviews() == []
+    assert Store(db).load_result("demo_financebench_id_04412").answer is not None
+    start()
+    assert Store(db).pending_reviews() == []
+
+
+async def test_a_review_that_is_not_the_demo_has_no_demo_label(tmp_path, db, monkeypatch):
+    monkeypatch.setenv("RECONCILER_DEMO", "1")
+    Store(db).save_result(await run(tmp_path, ledger=CONFLICT))
+    at = start()
+    assert len(Store(db).pending_reviews()) == 1
+    assert NOTE not in captions(at)
 
 
 def markdown(at) -> str:

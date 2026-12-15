@@ -541,14 +541,19 @@ def conflict_trace(result, truth: str, question: str) -> dict:
     }
 
 
-def replay_trace(case_id: str, truth: str) -> dict:
-    """Replay one recorded dirty case offline and return its conflict."""
+def replay_result(case_id: str, run_id: str):
+    """Replay one recorded dirty case offline: its question and its full result."""
     cases = json.loads((ROOT / "evals" / "dataset" / "dirty_split.json").read_text(encoding="utf-8"))
     case = Case.model_validate(next(c for c in cases if c["case_id"] == case_id))
     llm = LLM("replay", ROOT / "evals" / "recorded_responses")
     with tempfile.TemporaryDirectory() as scratch:
-        result = asyncio.run(run_case(case, llm, load_models(), f"page_{case_id}", Path(scratch)))
-    return conflict_trace(result, truth, case.question)
+        return case.question, asyncio.run(run_case(case, llm, load_models(), run_id, Path(scratch)))
+
+
+def replay_trace(case_id: str, truth: str) -> dict:
+    """Replay one recorded dirty case offline and return its conflict."""
+    question, result = replay_result(case_id, f"page_{case_id}")
+    return conflict_trace(result, truth, question)
 
 
 def _read(name: str) -> str:

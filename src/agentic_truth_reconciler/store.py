@@ -84,6 +84,11 @@ class Store:
         with self._db() as db:
             return self._load(db, run_id)
 
+    def has_held_review(self) -> bool:
+        """True once any review was queued, resolved or not."""
+        with self._db() as db:
+            return db.execute("SELECT EXISTS (SELECT 1 FROM reviews)").fetchone()[0] == 1
+
     def pending_reviews(self) -> list[HITLReviewItem]:
         with self._db() as db:
             db.row_factory = sqlite3.Row

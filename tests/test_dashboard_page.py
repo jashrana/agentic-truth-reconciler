@@ -73,6 +73,12 @@ def test_the_page_is_one_file_with_no_external_requests(shown):
     assert "<noscript>" in shown
 
 
+def test_the_static_results_page_link_is_absolute_and_opens_outside_the_streamlit_frame(shown):
+    link = re.search(r"<a ([^>]*)>Static results page</a>", shown)[1]
+    assert 'href="https://jashrana.github.io/agentic-truth-reconciler/"' in link
+    assert 'target="_blank"' in link and 'rel="noopener"' in link
+
+
 def test_every_caveat_text_appears_once_in_the_whole_file(shown):
     for name, text in PAYLOAD["caveats"].items():
         assert shown.count(json.dumps(text, ensure_ascii=False)[1:-1]) == 1, name

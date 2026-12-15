@@ -491,7 +491,7 @@ def build(payload: dict) -> str:
 <h1>Agentic Truth Reconciler: results dashboard</h1>
 <p class="lead">Explore the recorded run. Every number sits beside the caveat that changes how to read it.</p>
 <p class="meta">Recorded run of {cases} FinanceBench cases. Replays offline with no API key.
-<a href="index.html">Static results page</a></p>
+<a href="https://jashrana.github.io/agentic-truth-reconciler/" target="_blank" rel="noopener">Static results page</a></p>
 <p class="frame" id="frame"></p>
 </header>
 <noscript><p class="frame">This dashboard needs JavaScript. The static results page, index.html, has the same results.</p></noscript>

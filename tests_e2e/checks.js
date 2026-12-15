@@ -108,6 +108,17 @@ async (page) => {
     await shot("review-queue");
   });
 
+  await check("the demo queue shows 1 seeded review with its label and both Approve buttons", async () => {
+    same((await page.locator("[data-testid=stMetricValue]").innerText()).trim(), "1", "reviews waiting");
+    const body = await page.locator("body").innerText();
+    need(body, "Replayed example from the recorded run. In the demo, changes reset when the app restarts.");
+    need(body, "65,398"); need(body, "62,789");
+    for (const name of ["Approve Source A", "Approve Source B"]) {
+      await page.getByRole("button", { name }).waitFor({ timeout: 5000 });
+      same(await page.getByRole("button", { name }).isEnabled(), true, `${name} enabled`);
+    }
+  });
+
   await check("1280px: the queue uses our verdict spans, the Provisional Ink span and two cards", async () => {
     const badge = await page.locator(".rq-badge").first().evaluate((e) => [getComputedStyle(e).color, getComputedStyle(e).backgroundColor]);
     same(badge.join(" | "), "rgb(164, 38, 44) | rgb(251, 234, 234)", "SOURCE_CONFLICT colours");

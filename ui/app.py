@@ -5,6 +5,7 @@ uv run streamlit run ui/app.py
 
 import os
 import re
+import sqlite3
 import sys
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
@@ -32,6 +33,28 @@ CSS = """
 font:400 14px var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
 """
 PROVISIONAL = f'<span class="rq-badge rq-provisional">{page.HOURGLASS}PROVISIONAL</span>'
+DEMO_RUN = f"demo_{page.TRACE_CASE}"
+DEMO_NOTE = "Replayed example from the recorded run. In the demo, changes reset when the app restarts."
+
+
+def demo_on() -> bool:
+    """RECONCILER_DEMO=1 in the environment, or the same key in Streamlit secrets."""
+    try:
+        value = os.getenv("RECONCILER_DEMO") or st.secrets.get("RECONCILER_DEMO")
+    except FileNotFoundError:  # no secrets file: the normal case on a laptop
+        return False
+    return str(value) == "1"
+
+
+def seed_demo(db: Store) -> None:
+    """Queue the recorded Lockheed conflict once, if this queue has never held a review."""
+    if not demo_on() or db.has_held_review():
+        return
+    _, result = page.replay_result(page.TRACE_CASE, DEMO_RUN)
+    try:
+        db.save_result(result)
+    except sqlite3.IntegrityError:  # another session seeded in the same moment
+        pass
 
 
 @st.cache_data
@@ -122,6 +145,8 @@ def review_queue(db: Store) -> None:
         a, b = item.claims
         with st.container():
             st.divider()
+            if review.run_id == DEMO_RUN:
+                st.caption(DEMO_NOTE)
             st.markdown(f"### {esc(review.key)} · {esc(review.case_id)}")
             st.markdown(f"{badge(item.divergence)} {PROVISIONAL if result.is_provisional else ''}", unsafe_allow_html=True)
             st.caption(page.VERDICTS[item.divergence])
@@ -156,4 +181,6 @@ dashboard_tab, queue_tab = st.tabs(["Dashboard", "Review queue"])
 with dashboard_tab:
     dashboard()
 with queue_tab:
-    review_queue(store())
+    queue = store()
+    seed_demo(queue)
+    review_queue(queue)

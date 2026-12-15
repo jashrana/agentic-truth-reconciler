@@ -2,12 +2,12 @@
 
 uv run python tests_e2e/run_e2e.py
 
-Needs playwright-cli on PATH (npm install -g @playwright/cli). It starts the app on port 8765 with a
-throwaway review database that holds one replayed conflict, runs tests_e2e/checks.js in a browser, saves
-screenshots to docs/img/, and stops the server and the browser even if a check fails.
+Needs playwright-cli on PATH (npm install -g @playwright/cli). It starts the app on port 8765 with an
+empty throwaway review database and RECONCILER_DEMO=1 (the app seeds the replayed conflict itself), runs
+tests_e2e/checks.js in a browser, saves screenshots to docs/img/, and stops the server and the browser
+even if a check fails.
 """
 
-import asyncio
 import json
 import os
 import shutil
@@ -18,25 +18,10 @@ import time
 import urllib.request
 from pathlib import Path
 
-from agentic_truth_reconciler.llm import LLM, load_models
-from agentic_truth_reconciler.models import Case
-from agentic_truth_reconciler.orchestrator.pipeline import run_case
-from agentic_truth_reconciler.store import Store
-
 ROOT = Path(__file__).resolve().parents[1]
 IMAGES = ROOT / "docs" / "img"
-PORT, SESSION, CONFLICT_CASE = 8765, "e2e", "financebench_id_04412"
+PORT, SESSION = 8765, "e2e"
 BASE = f"http://127.0.0.1:{PORT}"
-
-
-def seed(db: Path) -> None:
-    """One recorded conflict in the review queue, replayed offline."""
-    cases = json.loads((ROOT / "evals" / "dataset" / "dirty_split.json").read_text(encoding="utf-8"))
-    case = Case.model_validate(next(c for c in cases if c["case_id"] == CONFLICT_CASE))
-    llm = LLM("replay", ROOT / "evals" / "recorded_responses")
-    with tempfile.TemporaryDirectory() as scratch:
-        result = asyncio.run(run_case(case, llm, load_models(), "e2e", Path(scratch)))
-    Store(db).save_result(result)
 
 
 def wait_until_healthy(server: subprocess.Popen, seconds: int = 90) -> None:
@@ -97,8 +82,7 @@ def main() -> int:
     IMAGES.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as work:
         db = Path(work) / "e2e.db"
-        seed(db)
-        env = {k: v for k, v in os.environ.items() if k != "VIRTUAL_ENV"} | {"RECONCILER_DB": str(db)}
+        env = {k: v for k, v in os.environ.items() if k != "VIRTUAL_ENV"} | {"RECONCILER_DB": str(db), "RECONCILER_DEMO": "1"}
         server = subprocess.Popen(
             ["uv", "run", "streamlit", "run", "ui/app.py", "--server.headless", "true", "--server.port", str(PORT)],
             cwd=ROOT, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
