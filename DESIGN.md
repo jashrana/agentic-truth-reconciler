@@ -28,7 +28,13 @@ typography:
     fontSize: "3rem"
     fontWeight: 600
     lineHeight: 1.15
-    fontFeature: "'tnum', 'lnum'"
+    fontFeature: "'tnum'"
+  amount:
+    fontFamily: "Source Serif 4, Georgia, serif"
+    fontSize: "1.75rem"
+    fontWeight: 600
+    lineHeight: 1.15
+    fontFeature: "'tnum'"
   h1:
     fontFamily: "Source Serif 4, Georgia, serif"
     fontSize: "1.9375rem"
@@ -45,61 +51,82 @@ typography:
     fontWeight: 600
     lineHeight: 1.15
   body:
-    fontFamily: "Source Sans 3, Segoe UI, system-ui, sans-serif"
+    fontFamily: "Source Sans 3, system-ui, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.5
   caption:
-    fontFamily: "Source Sans 3, Segoe UI, system-ui, sans-serif"
+    fontFamily: "Source Sans 3, system-ui, sans-serif"
     fontSize: "0.8125rem"
     fontWeight: 400
     lineHeight: 1.5
   mono:
-    fontFamily: "Source Code Pro, Consolas, monospace"
+    fontFamily: "Source Code Pro, ui-monospace, monospace"
     fontSize: "0.875rem"
+    fontWeight: 400
+    lineHeight: 1.5
+  badge-code:
+    fontFamily: "Source Code Pro, ui-monospace, monospace"
+    fontSize: "0.6875rem"
     fontWeight: 400
     lineHeight: 1.5
 rounded:
   base: "4px"
+spacing:
+  xs: "4px"
+  sm: "8px"
+  md: "12px"
+  lg: "16px"
+  xl: "24px"
+  2xl: "48px"
 components:
   badge-conflict:
     backgroundColor: "{colors.conflict-tint}"
     textColor: "{colors.conflict}"
     rounded: "{rounded.base}"
-    padding: "2px 8px"
+    padding: "1px 8px"
   badge-omission:
     backgroundColor: "{colors.omission-tint}"
     textColor: "{colors.omission}"
     rounded: "{rounded.base}"
-    padding: "2px 8px"
+    padding: "1px 8px"
   badge-drift:
     backgroundColor: "{colors.drift-tint}"
     textColor: "{colors.drift}"
     rounded: "{rounded.base}"
-    padding: "2px 8px"
+    padding: "1px 8px"
   badge-match:
     backgroundColor: "{colors.match-tint}"
     textColor: "{colors.match}"
     rounded: "{rounded.base}"
-    padding: "2px 8px"
-  badge-unverified:
-    backgroundColor: "{colors.unverified-tint}"
-    textColor: "{colors.unverified}"
-    rounded: "{rounded.base}"
-    padding: "2px 8px"
+    padding: "1px 8px"
   badge-provisional:
     backgroundColor: "{colors.ground}"
     textColor: "{colors.ink}"
     rounded: "{rounded.base}"
-    padding: "2px 8px"
-  button-primary:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.ground}"
+    padding: "1px 8px"
+  button:
+    backgroundColor: "{colors.ground}"
+    textColor: "{colors.ink}"
     rounded: "{rounded.base}"
-    padding: "8px 16px"
+  input:
+    backgroundColor: "{colors.ground}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.base}"
+    padding: "8px 10px"
+    height: "44px"
+  source-panel:
+    backgroundColor: "{colors.ground}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.base}"
+    padding: "16px"
+  evidence-quote:
+    backgroundColor: "{colors.panel}"
+    textColor: "{colors.ink}"
+    typography: "{typography.mono}"
+    rounded: "{rounded.base}"
+    padding: "8px 12px"
 ---
-
-<!-- STATUS: the tokens above were decided in the 2026-12-15 shape pass and are NOT YET BUILT. Today's dashboard is still stock Streamlit with only Pipeline Steel and Baseline Ochre set (in charts.py). Re-run /impeccable document after .streamlit/config.toml and the static results page are built, to record what shipped. -->
 
 # Design System: Agentic Truth Reconciler
 
@@ -109,124 +136,147 @@ components:
 
 The system reads like a ledger: light, flat, ruled and quiet, with every value set beside the evidence it came from. Nothing is decorative. A figure is shown with its source id, page and verbatim quote, and a benchmark number is shown with its caveat. Colour is spent on verdicts, never on ornament.
 
-One system serves two surfaces: the Streamlit dashboard and a static results page. They share one palette, one type family and one set of rules, so the two cannot drift apart. The base is light because the viewer is a person at a laptop in daylight, skimming financial results, and because the page should print or save as a PDF cleanly.
+One system serves three surfaces: the static results page (`docs/index.html`), the interactive dashboard (`docs/dashboard.html`, also shown inside the Streamlit app) and the Streamlit review queue (`ui/app.py`). The tokens, verdict colours and display words come from `evals/page.py`; `.streamlit/config.toml` repeats the hex values for Streamlit's own controls. The base is light because the viewer is a person at a laptop in daylight, skimming financial results, and because the page should print or save as a PDF cleanly.
+
+The words are plain first. A recruiter with no machine-learning background reads the label; an engineer still finds the exact code name beside it.
 
 **Key Characteristics:**
-- Flat: no shadows. Depth comes from borders, ruled rows and expanders.
+- Flat: no shadows. Depth comes from borders and ruled rows.
 - Evidence beside value: source, page and quote travel with every number.
-- Colour means a verdict. Steel and ochre mean pipeline and baseline, and only those.
+- Colour means a verdict. Steel and ochre mean Our system and the One-prompt baseline, and only those.
 - No colour-only meaning: every verdict, series and state is also named in text.
 - One designer's type family in three voices: Source Serif for headings and headline figures, Source Sans for text, Source Code Pro for evidence.
 
 ## Colors
 
-A cool-neutral ledger ground with ink text, two fixed chart colours, and a closed set of five verdict pairs. Neutrals are tinted slightly toward the steel hue. Hex values live in the frontmatter and are not restated here.
+A cool-neutral ledger ground with ink text, two fixed chart colours, and four verdict pairs. Hex values live in the frontmatter and are not restated here.
 
 ### Primary
-- **Ink** (`ink`): body text, headings, the primary button fill and the provisional badge. White on ink is 15.8:1. It is also Streamlit's `primaryColor`. This deliberately replaces Streamlit's default red accent, which collides with the red conflict verdict.
+- **Ink** (`ink`): body text, headings, the 2px rule above a headline tile, bar outlines, the focus ring and the provisional badge. It is also Streamlit's `primaryColor`, which replaces Streamlit's default red accent because that red collides with the conflict verdict.
 
 ### Secondary
-- **Pipeline Steel** (`pipeline-steel`): the pipeline's bars in every chart. It always means "our pipeline" and is used for nothing else.
-- **Baseline Ochre** (`baseline-ochre`): the baseline's bars. It always means "the baseline". It is only 2.42:1 on white, so it never carries text: use **Ochre Text** (`ochre-text`, 6.1:1) when ochre-coloured text is needed.
+- **Pipeline Steel** (`pipeline-steel`): Our system's bars and legend swatches. It is used for nothing else.
+- **Baseline Ochre** (`baseline-ochre`): the One-prompt baseline's bars and swatches. It is only 2.42:1 on white, so it never carries text: use **Ochre Text** (`ochre-text`, 6.1:1) when ochre-coloured text is needed.
 
 ### Neutral
-- **Ground** (`ground`) and **Panel** (`panel`): page ground and quiet panels or code blocks.
+- **Ground** (`ground`) and **Panel** (`panel`): page ground, and the fill behind evidence quotes.
 - **Rule** (`rule`): hairline row dividers. Decorative only.
-- **Control Border** (`control-border`, about 3.1:1): the border of inputs, buttons and containers, dark enough to be seen as a boundary.
+- **Control Border** (`control-border`, about 3.1:1): the border of inputs and source panels, chart axis lines and the neutral retrieval bars.
 - **Muted** (`muted`, 6.3:1): captions and secondary text. **Link** (`link`, 7.3:1): links.
 
 ### Verdict colours
-Each is a text colour on its own tint, at least 5.7:1.
-- **Conflict (red)**: `SOURCE_CONFLICT`. The sources disagree beyond 0.5%. A person decides.
-- **Omission (brown-orange)**: `SILENT_OMISSION`. The ledger lacks a line the filing has.
-- **Drift (violet)**: `SCHEMA_DRIFT`. Same fact under another label, period or unit scale.
-- **Match (green)**: `CONFIRMED_MATCH`. The sources agree.
-- **Unverified (gray)**: a claim failed verification, so the line has no verdict.
+Each is a text colour on its own tint, at least 5.7:1. The plain label leads; the code name follows.
+- **Conflict (red)**: "Real disagreement", `SOURCE_CONFLICT`. The sources disagree by more than 0.5%. A person decides.
+- **Omission (brown-orange)**: "Missing from the ledger", `SILENT_OMISSION`. The ledger is missing a line the filing has.
+- **Drift (violet)**: "Same fact, different label", `SCHEMA_DRIFT`. Same fact under another label, period or unit scale.
+- **Match (green)**: "Sources agree", `CONFIRMED_MATCH`. Both sources give the same number, within 0.5%.
+- **Unverified (gray)**: set in the Streamlit theme but used by no badge today. A line that could not be verified reads "No verdict" in plain text.
 
 ### Named Rules
 **The Verdict Colour Rule.** Verdict colours mark a divergence verdict and nothing else. They never decorate, emphasise or brand.
 
-**The Fixed Pair Rule.** Steel is always the pipeline and ochre is always the baseline, in every chart and report. A chart that compares nothing uses steel alone.
+**The Fixed Pair Rule.** Steel is always Our system and ochre is always the One-prompt baseline, in every chart and report. A chart that compares nothing uses steel or a neutral.
 
-**The Provisional Ink Rule.** "Provisional" is a state, not a verdict, so it takes no status hue. It is ink text on the ground with a dashed ink outline and a hollow hourglass icon. It is the only dashed badge, which is how it stays distinct.
+**The Provisional Ink Rule.** "Provisional" is a state, not a verdict, so it takes no status hue. It is ink text with a dashed ink outline and a hollow hourglass icon. It is the only dashed badge, which is how it stays distinct.
 
-**The Two Surfaces Never Meet Rule.** Verdict colours appear only on badges and ochre only in chart bars. Orange-brown omission sits near ochre in hue, so they must not share a view.
+**The Two Surfaces Never Meet Rule.** Verdict colours appear only on badges, and ochre only in chart bars and their swatches. Orange-brown omission sits near ochre in hue, so the two never share a chart or table.
 
 ## Typography
 
 **Display Font:** Source Serif 4 (with Georgia, serif)
-**Body Font:** Source Sans 3 (with Segoe UI, system-ui, sans-serif)
-**Label/Mono Font:** Source Code Pro (with Consolas, monospace)
+**Body Font:** Source Sans 3 (with system-ui, sans-serif)
+**Label/Mono Font:** Source Code Pro (with ui-monospace, monospace)
 
-**Character:** One designer's family in three voices. The serif speaks in headings and in the big figures, the sans carries text, and the mono is reserved for what was copied from a source. Streamlit's `serif`, `sans-serif` and `monospace` keywords are expected to resolve to these faces and still need checking in a render. The static page embeds the same open-licence fonts, with no CDN.
+**Character:** One designer's family in three voices. The serif speaks in headings and in the big figures, the sans carries text and labels, and the mono is reserved for what was copied from a source or from the code. The results page and dashboard embed the fonts as data URIs, with no CDN. The Streamlit app takes its faces from Streamlit's `serif`, `sans-serif` and `monospace` theme keywords.
 
 ### Hierarchy
-Scale ratio 1.25 on a 16px base.
-- **Headline figure** (600, 3rem, 1.15, tabular lining numerals): the few headline numbers on the results page.
+Heading scale ratio 1.25 on a 16px base.
+- **Headline figure** (600, 3rem on the results page, 2.25rem on the dashboard, tabular numerals): the few headline numbers.
+- **Amount** (600, 1.75rem in the dashboard and review queue, 1.9375rem on the results page): a source's value.
 - **H1** (600, 1.9375rem) / **H2** (600, 1.5625rem) / **H3** (600, 1.25rem): headings, all serif, line height 1.15.
 - **Body** (400, 1rem, 1.5): text, in a measure of at most 68ch.
-- **Caption** (400, 0.8125rem, 1.5): the meaning of a verdict, normalized value, fiscal period, page or section.
-- **Mono** (400, 0.875rem, 1.5): verbatim evidence quotes and formulas.
+- **Caption** (400, 1.5): caveats, verdict meanings, page and period. 0.8125rem on the results page, 0.875rem in the dashboard and review queue.
+- **Mono** (400, 0.875rem, 1.5): verbatim evidence quotes, formulas, ids and line-item keys.
+- **Badge code** (400 mono, 0.6875rem): the code name beside a verdict's plain label.
 
 ### Named Rules
 **The Quote Is Mono Rule.** A verbatim evidence quote and a formula are always shown in mono, so they read as copied from a source and never as the system's own wording.
 
-**The Tabular Figures Rule.** Any column of numbers uses tabular lining numerals and right alignment, so digits line up like a ledger.
+**The Tabular Figures Rule.** Any column of numbers uses tabular numerals, so digits line up like a ledger. Columns are left-aligned with their headings.
 
 ## Layout
 
-A single reading column on the results page, with a wide measure and ruled rows. The dashboard keeps Streamlit's wide layout, three tabs and the fixed order Source A (SEC filing) left and Source B (internal ledger) right. Spacing is Streamlit's own in the dashboard. A project spacing scale has not been decided.
+A centred reading column: at most 1040px on the results page and 1120px on the dashboard, with 24px side padding (16px on a phone). Prose stops at 68ch; tables on the results page stop at 860px. Spacing steps are 4, 8, 12, 16, 24 and 48px.
 
-- Where a figure and its caveat belong together, they sit in the same row.
-- On narrow screens, side-by-side comparisons stack in a fixed order: Pipeline before Baseline, Source A before Source B.
+- **Results page order:** title, terms line, "Before the numbers", headline tiles, one conflict step by step, the comparison, verdict scores, finding the evidence page, models, limits.
+- **Dashboard views:** Overview, Our system vs one prompt, Cases, Retrieval, Limits. Overview tiles are a 2x2 grid with equal row heights.
+- **Streamlit app:** wide layout with two tabs, Dashboard and Review queue. The dashboard sits in a 1100px frame.
+- **Terms once:** "One-prompt baseline" and "Quote check" are defined in one "Terms" line under each page header.
+- **Source order:** Filing (Source A) left or first, Ledger (Source B) right or second. Our system comes before the baseline.
+- **Breakpoints:** below 700px the dashboard's tiles become one column. At 600px and below, source pairs stack and table rows become labelled cards, so nothing scrolls sideways.
+- Where a figure and its caveat belong together, they sit in the same tile or row.
 
 ## Elevation & Depth
 
-Flat. There are no shadows anywhere. Grouping is by a 1px border in `control-border`, by ruled rows in `rule`, and by expanders. A border or a verdict badge signals importance, never elevation.
+Flat. There are no shadows anywhere. Grouping is by a 2px ink rule above a headline tile, 1px `rule` dividers between rows, and a 1px `control-border` box around a source panel. The one note that must be read first is set off with an ink rule (left edge on the results page, top edge on the dashboard).
 
 ### Named Rules
-**The Flat-By-Default Rule.** Surfaces carry no shadow and no fill of their own. Panels use the quiet `panel` tone only for code and evidence blocks.
+**The Flat-By-Default Rule.** Surfaces carry no shadow and no fill of their own. The quiet `panel` tone is used only for code and evidence blocks.
 
 ## Shapes
 
-One radius: 4px, on controls, containers and badges. Chart bars are square and carry a 1px ink outline. The outline keeps steel and ochre apart (they are only 2.27:1 against each other) and gives the ochre bar a 6.5:1 edge against the ground.
+One radius: 4px, on controls, containers, badges, tags and quotes. Chart bars are square and carry a 1px ink outline. The outline keeps steel and ochre apart (they are only 2.27:1 against each other) and gives the ochre bar a 6.5:1 edge against the ground.
 
 ## Components
 
 Character: quiet controls, loud verdicts.
 
 ### Verdict badge
-- **Style:** tinted fill and text pair from the verdict list, 4px radius, name in text.
-- **Rule:** always paired with its plain-language meaning in a caption. Colour alone never carries a verdict.
+- **Style:** tinted fill, 1px border in the text colour, 4px radius. The plain label in sans 0.8125rem, then the code name in small mono.
+- **Rule:** a one-line meaning goes with it wherever a verdict is explained or judged. Colour alone never carries a verdict.
 
 ### Provisional badge
-- **Style:** ground fill, ink text, 1.5px dashed ink outline, hollow hourglass icon, text "provisional answer".
+- **Style:** ground fill, ink text, 1px dashed ink outline, hollow hourglass icon, text "Provisional (waiting for a person)".
+
+### Tag
+- **Style:** 1px ink outline, 4px radius, sans 0.8125rem. Used once, for "best case, not typical" on the top retrieval method.
 
 ### Buttons
-- **Primary:** ink fill, ground text, 4px radius. **Secondary:** ground fill, ink text, `control-border` outline. Approve actions are disabled when that source has no value.
+- **Style:** outlined buttons with a 4px radius. No filled primary button is used. "Approve the filing (Source A)" and "Approve the ledger (Source B)" are disabled when that source has no value.
+- **Link button:** retrieval method names are underlined link-coloured text; the selected one takes ink and a 2px ink outline.
 
 ### Inputs
-- **Style:** ground fill, `control-border` outline, 4px radius. Errors are plain sentences ("Enter a plain number, for example 1950.").
+- **Dashboard:** ground fill, `control-border` outline, 4px radius, at least 44px tall.
+- **Review queue:** Streamlit's own inputs, themed: `panel` fill, `control-border` outline.
+- **Errors:** plain sentences ("Enter a plain number, for example 1950.").
 
-### Review card
-- **Container:** a bordered container with no shadow. Contents in order: heading, verdict badge (plus provisional badge when needed), meaning caption, two source panels, action row.
+### Headline tile
+- **Contents in order:** a muted sans label, the figure for Our system and for the baseline at equal size, the count with its noun, then one caveat under a hairline.
 
 ### Source panel
-- **Contents in order:** bold title and source id, label and value with unit, a caption (normalized value, period, page or section), then the verbatim quote in a mono block on `panel`.
+- **Contents in order:** bold title, the value in serif with its unit, source id with page or section, label and period, then the verbatim quote in mono on `panel`. The dashboard adds whether the quote check passed.
+- A value or page the record lacks reads "not recorded".
+
+### Review item
+- **Contents in order:** divider, the demo note when seeded, heading (line item and case id), verdict and provisional badges, meaning, two source panels, the provisional sentence, then the action row: two approve buttons, custom value, unit, Override. The item itself has no box.
 
 ### Charts
-- **Template:** white ground, `rule` gridlines, ink text, Source Sans labels. Grouped bars, direct labels on every bar ("Pipeline", "Baseline"), a 1px ink outline on each bar, and a fixed left-to-right order.
+- **Style:** horizontal bars with direct labels ("Our system", "One-prompt baseline"), a value such as "88.0% (44 of 50)" after each bar, a `control-border` axis line and a 1px ink outline. No gridlines. The results page draws them in HTML, the dashboard in SVG.
+- Retrieval score bars are neutral gray, so steel and ochre keep their meaning.
+- `charts.py` (Plotly) draws the notebook's figures only; it keeps the colour pair but not the outline or the plain labels.
 
 ### Navigation
-- **Style:** Streamlit tabs. No sidebar.
+- **Dashboard:** text tabs, muted until selected, the selected one in ink with a 3px ink underline, at least 44px tall, arrow keys move between them.
+- **App:** Streamlit tabs. No sidebar.
 
 ## Do's and Don'ts
 
 ### Do:
 - **Do** show source id, page or section, and the verbatim quote next to every value a person is asked to judge.
-- **Do** pair every verdict colour with its name and a one-line meaning.
-- **Do** keep the pipeline in Pipeline Steel (`#2a6f97`) and the baseline in Baseline Ochre (`#c9a227`) in every chart, with direct labels and an ink outline.
-- **Do** put a caveat next to a headline number, in the same row.
+- **Do** lead with the plain label and set the code name small beside it, taking both from `LABELS` in `evals/page.py`.
+- **Do** state every number with its noun ("44 of 50 questions answered correctly").
+- **Do** keep Our system in Pipeline Steel (`#2a6f97`) and the One-prompt baseline in Baseline Ochre (`#c9a227`) in every chart, with direct labels and an ink outline.
+- **Do** put a caveat next to a headline number, in the same tile.
 - **Do** show model and dataset text as text, escaped before display.
 - **Do** keep the source order fixed: Source A left (or first), Source B right (or second).
 - **Do** use ochre-text (`#7a5f00`) for any ochre-coloured text.
@@ -235,7 +285,8 @@ Character: quiet controls, loud verdicts.
 - **Don't** use verdict colours for emphasis or decoration.
 - **Don't** give "provisional" a hue, and don't use a dashed outline on anything else.
 - **Don't** add shadows or fills to signal importance.
-- **Don't** invent divergence types for the UI. Only `CONFIRMED_MATCH`, `SOURCE_CONFLICT`, `SILENT_OMISSION` and `SCHEMA_DRIFT` exist, and an unverifiable line is gray, not a fifth verdict.
+- **Don't** invent divergence types for the UI. Only `CONFIRMED_MATCH`, `SOURCE_CONFLICT`, `SILENT_OMISSION` and `SCHEMA_DRIFT` exist, and an unverifiable line has no verdict, not a fifth one.
+- **Don't** show a code name as a label on its own.
 - **Don't** show a benchmark figure without its context.
 - **Don't** present the synthetic ledger as an independent source.
 - **Don't** leave Streamlit's default red `primaryColor`. It collides with the conflict verdict.

@@ -1,30 +1,127 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-15T00:00:00Z",
+  "generatedAt": "2026-12-16T00:00:00Z",
   "title": "Design System: Agentic Truth Reconciler",
   "extensions": {
-    "status": "Tokens decided in the shape pass and not yet built. Re-run document after the Streamlit theme and static results page ship.",
     "colorMeta": {
-      "ground": { "role": "neutral", "displayName": "Ground", "canonical": "#ffffff" },
-      "panel": { "role": "neutral", "displayName": "Panel", "canonical": "#f4f5f7" },
-      "rule": { "role": "neutral", "displayName": "Rule", "canonical": "#d5d9e0" },
-      "control-border": { "role": "neutral", "displayName": "Control Border", "canonical": "#8b93a1" },
-      "ink": { "role": "primary", "displayName": "Ink", "canonical": "#1b2330" },
-      "muted": { "role": "neutral", "displayName": "Muted", "canonical": "#566072" },
-      "link": { "role": "neutral", "displayName": "Link", "canonical": "#1f5b80" },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Ground",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.000 90)",
+          "oklch(25% 0.000 90)",
+          "oklch(35% 0.000 90)",
+          "oklch(45% 0.000 90)",
+          "oklch(60% 0.000 90)",
+          "oklch(72% 0.000 90)",
+          "oklch(85% 0.000 90)",
+          "oklch(95% 0.000 90)"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Panel",
+        "canonical": "#f4f5f7",
+        "tonalRamp": [
+          "oklch(15% 0.002 265)",
+          "oklch(25% 0.002 265)",
+          "oklch(35% 0.003 265)",
+          "oklch(45% 0.003 265)",
+          "oklch(60% 0.003 265)",
+          "oklch(72% 0.003 265)",
+          "oklch(85% 0.002 265)",
+          "oklch(95% 0.001 265)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "#d5d9e0",
+        "tonalRamp": [
+          "oklch(15% 0.006 262)",
+          "oklch(25% 0.008 262)",
+          "oklch(35% 0.011 262)",
+          "oklch(45% 0.011 262)",
+          "oklch(60% 0.011 262)",
+          "oklch(72% 0.009 262)",
+          "oklch(85% 0.006 262)",
+          "oklch(95% 0.003 262)"
+        ]
+      },
+      "control-border": {
+        "role": "neutral",
+        "displayName": "Control Border",
+        "canonical": "#8b93a1",
+        "tonalRamp": [
+          "oklch(15% 0.014 262)",
+          "oklch(25% 0.018 262)",
+          "oklch(35% 0.023 262)",
+          "oklch(45% 0.023 262)",
+          "oklch(60% 0.023 262)",
+          "oklch(72% 0.020 262)",
+          "oklch(85% 0.014 262)",
+          "oklch(95% 0.007 262)"
+        ]
+      },
+      "ink": {
+        "role": "primary",
+        "displayName": "Ink",
+        "canonical": "#1b2330",
+        "tonalRamp": [
+          "oklch(15% 0.016 260)",
+          "oklch(25% 0.022 260)",
+          "oklch(35% 0.027 260)",
+          "oklch(45% 0.027 260)",
+          "oklch(60% 0.027 260)",
+          "oklch(72% 0.025 260)",
+          "oklch(85% 0.016 260)",
+          "oklch(95% 0.008 260)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "#566072",
+        "tonalRamp": [
+          "oklch(15% 0.019 262)",
+          "oklch(25% 0.025 262)",
+          "oklch(35% 0.032 262)",
+          "oklch(45% 0.032 262)",
+          "oklch(60% 0.032 262)",
+          "oklch(72% 0.028 262)",
+          "oklch(85% 0.019 262)",
+          "oklch(95% 0.009 262)"
+        ]
+      },
+      "link": {
+        "role": "neutral",
+        "displayName": "Link",
+        "canonical": "#1f5b80",
+        "tonalRamp": [
+          "oklch(15% 0.051 240)",
+          "oklch(25% 0.069 240)",
+          "oklch(35% 0.086 240)",
+          "oklch(45% 0.086 240)",
+          "oklch(60% 0.086 240)",
+          "oklch(72% 0.077 240)",
+          "oklch(85% 0.051 240)",
+          "oklch(95% 0.026 240)"
+        ]
+      },
       "pipeline-steel": {
         "role": "secondary",
         "displayName": "Pipeline Steel",
         "canonical": "#2a6f97",
         "tonalRamp": [
-          "oklch(15% 0.093 238)",
-          "oklch(25% 0.093 238)",
+          "oklch(15% 0.056 238)",
+          "oklch(25% 0.074 238)",
           "oklch(35% 0.093 238)",
           "oklch(45% 0.093 238)",
           "oklch(60% 0.093 238)",
-          "oklch(72% 0.093 238)",
-          "oklch(85% 0.093 238)",
-          "oklch(95% 0.093 238)"
+          "oklch(72% 0.084 238)",
+          "oklch(85% 0.056 238)",
+          "oklch(95% 0.028 238)"
         ]
       },
       "baseline-ochre": {
@@ -32,127 +129,367 @@
         "displayName": "Baseline Ochre",
         "canonical": "#c9a227",
         "tonalRamp": [
-          "oklch(15% 0.138 90)",
-          "oklch(25% 0.138 90)",
+          "oklch(15% 0.083 90)",
+          "oklch(25% 0.110 90)",
           "oklch(35% 0.138 90)",
           "oklch(45% 0.138 90)",
           "oklch(60% 0.138 90)",
-          "oklch(72% 0.138 90)",
-          "oklch(85% 0.138 90)",
-          "oklch(95% 0.138 90)"
+          "oklch(72% 0.124 90)",
+          "oklch(85% 0.083 90)",
+          "oklch(95% 0.041 90)"
         ]
       },
-      "ochre-text": { "role": "neutral", "displayName": "Ochre Text", "canonical": "#7a5f00" },
-      "conflict": { "role": "tertiary", "displayName": "Conflict Red", "canonical": "#a4262c" },
-      "conflict-tint": { "role": "tertiary", "displayName": "Conflict Tint", "canonical": "#fbeaea" },
-      "omission": { "role": "tertiary", "displayName": "Omission Brown-Orange", "canonical": "#8a4b00" },
-      "omission-tint": { "role": "tertiary", "displayName": "Omission Tint", "canonical": "#fdf0dc" },
-      "drift": { "role": "tertiary", "displayName": "Drift Violet", "canonical": "#5b3aa6" },
-      "drift-tint": { "role": "tertiary", "displayName": "Drift Tint", "canonical": "#efeafa" },
-      "match": { "role": "tertiary", "displayName": "Match Green", "canonical": "#1c6b3a" },
-      "match-tint": { "role": "tertiary", "displayName": "Match Tint", "canonical": "#e6f4ec" },
-      "unverified": { "role": "tertiary", "displayName": "Unverified Gray", "canonical": "#475063" },
-      "unverified-tint": { "role": "tertiary", "displayName": "Unverified Tint", "canonical": "#eceef2" }
+      "ochre-text": {
+        "role": "neutral",
+        "displayName": "Ochre Text",
+        "canonical": "#7a5f00",
+        "tonalRamp": [
+          "oklch(15% 0.061 89)",
+          "oklch(25% 0.082 89)",
+          "oklch(35% 0.102 89)",
+          "oklch(45% 0.102 89)",
+          "oklch(60% 0.102 89)",
+          "oklch(72% 0.092 89)",
+          "oklch(85% 0.061 89)",
+          "oklch(95% 0.031 89)"
+        ]
+      },
+      "conflict": {
+        "role": "tertiary",
+        "displayName": "Conflict Red",
+        "canonical": "#a4262c",
+        "tonalRamp": [
+          "oklch(15% 0.097 24)",
+          "oklch(25% 0.129 24)",
+          "oklch(35% 0.162 24)",
+          "oklch(45% 0.162 24)",
+          "oklch(60% 0.162 24)",
+          "oklch(72% 0.146 24)",
+          "oklch(85% 0.097 24)",
+          "oklch(95% 0.049 24)"
+        ]
+      },
+      "conflict-tint": {
+        "role": "tertiary",
+        "displayName": "Conflict Tint",
+        "canonical": "#fbeaea",
+        "tonalRamp": [
+          "oklch(15% 0.011 17)",
+          "oklch(25% 0.015 17)",
+          "oklch(35% 0.019 17)",
+          "oklch(45% 0.019 17)",
+          "oklch(60% 0.019 17)",
+          "oklch(72% 0.017 17)",
+          "oklch(85% 0.011 17)",
+          "oklch(95% 0.006 17)"
+        ]
+      },
+      "omission": {
+        "role": "tertiary",
+        "displayName": "Omission Brown-Orange",
+        "canonical": "#8a4b00",
+        "tonalRamp": [
+          "oklch(15% 0.067 60)",
+          "oklch(25% 0.090 60)",
+          "oklch(35% 0.112 60)",
+          "oklch(45% 0.112 60)",
+          "oklch(60% 0.112 60)",
+          "oklch(72% 0.101 60)",
+          "oklch(85% 0.067 60)",
+          "oklch(95% 0.034 60)"
+        ]
+      },
+      "omission-tint": {
+        "role": "tertiary",
+        "displayName": "Omission Tint",
+        "canonical": "#fdf0dc",
+        "tonalRamp": [
+          "oklch(15% 0.018 79)",
+          "oklch(25% 0.024 79)",
+          "oklch(35% 0.030 79)",
+          "oklch(45% 0.030 79)",
+          "oklch(60% 0.030 79)",
+          "oklch(72% 0.027 79)",
+          "oklch(85% 0.018 79)",
+          "oklch(95% 0.009 79)"
+        ]
+      },
+      "drift": {
+        "role": "tertiary",
+        "displayName": "Drift Violet",
+        "canonical": "#5b3aa6",
+        "tonalRamp": [
+          "oklch(15% 0.099 293)",
+          "oklch(25% 0.132 293)",
+          "oklch(35% 0.165 293)",
+          "oklch(45% 0.165 293)",
+          "oklch(60% 0.165 293)",
+          "oklch(72% 0.148 293)",
+          "oklch(85% 0.099 293)",
+          "oklch(95% 0.049 293)"
+        ]
+      },
+      "drift-tint": {
+        "role": "tertiary",
+        "displayName": "Drift Tint",
+        "canonical": "#efeafa",
+        "tonalRamp": [
+          "oklch(15% 0.013 300)",
+          "oklch(25% 0.018 300)",
+          "oklch(35% 0.022 300)",
+          "oklch(45% 0.022 300)",
+          "oklch(60% 0.022 300)",
+          "oklch(72% 0.020 300)",
+          "oklch(85% 0.013 300)",
+          "oklch(95% 0.007 300)"
+        ]
+      },
+      "match": {
+        "role": "tertiary",
+        "displayName": "Match Green",
+        "canonical": "#1c6b3a",
+        "tonalRamp": [
+          "oklch(15% 0.065 152)",
+          "oklch(25% 0.087 152)",
+          "oklch(35% 0.109 152)",
+          "oklch(45% 0.109 152)",
+          "oklch(60% 0.109 152)",
+          "oklch(72% 0.098 152)",
+          "oklch(85% 0.065 152)",
+          "oklch(95% 0.033 152)"
+        ]
+      },
+      "match-tint": {
+        "role": "tertiary",
+        "displayName": "Match Tint",
+        "canonical": "#e6f4ec",
+        "tonalRamp": [
+          "oklch(15% 0.011 161)",
+          "oklch(25% 0.015 161)",
+          "oklch(35% 0.018 161)",
+          "oklch(45% 0.018 161)",
+          "oklch(60% 0.018 161)",
+          "oklch(72% 0.016 161)",
+          "oklch(85% 0.011 161)",
+          "oklch(95% 0.005 161)"
+        ]
+      },
+      "unverified": {
+        "role": "tertiary",
+        "displayName": "Unverified Gray",
+        "canonical": "#475063",
+        "tonalRamp": [
+          "oklch(15% 0.020 265)",
+          "oklch(25% 0.027 265)",
+          "oklch(35% 0.034 265)",
+          "oklch(45% 0.034 265)",
+          "oklch(60% 0.034 265)",
+          "oklch(72% 0.030 265)",
+          "oklch(85% 0.020 265)",
+          "oklch(95% 0.010 265)"
+        ]
+      },
+      "unverified-tint": {
+        "role": "tertiary",
+        "displayName": "Unverified Tint",
+        "canonical": "#eceef2",
+        "tonalRamp": [
+          "oklch(15% 0.003 265)",
+          "oklch(25% 0.005 265)",
+          "oklch(35% 0.006 265)",
+          "oklch(45% 0.006 265)",
+          "oklch(60% 0.006 265)",
+          "oklch(72% 0.005 265)",
+          "oklch(85% 0.003 265)",
+          "oklch(95% 0.002 265)"
+        ]
+      }
     },
     "typographyMeta": {
-      "headline-figure": { "displayName": "Headline Figure", "purpose": "The few headline numbers on the results page. Tabular lining numerals." },
-      "h1": { "displayName": "Heading 1", "purpose": "Page title." },
-      "h2": { "displayName": "Heading 2", "purpose": "Section heading." },
-      "h3": { "displayName": "Heading 3", "purpose": "Card or row heading." },
-      "body": { "displayName": "Body", "purpose": "Text, at most 68ch." },
-      "caption": { "displayName": "Caption", "purpose": "Verdict meaning, normalized value, period, page." },
-      "mono": { "displayName": "Mono", "purpose": "Verbatim evidence quotes and formulas." }
+      "headline-figure": {
+        "displayName": "Headline Figure",
+        "purpose": "The few headline numbers. Tabular numerals."
+      },
+      "amount": {
+        "displayName": "Amount",
+        "purpose": "A source's value beside its unit."
+      },
+      "h1": {
+        "displayName": "Heading 1",
+        "purpose": "Page title."
+      },
+      "h2": {
+        "displayName": "Heading 2",
+        "purpose": "Section heading."
+      },
+      "h3": {
+        "displayName": "Heading 3",
+        "purpose": "Item or card heading."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Text, at most 68ch."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Caveats, verdict meanings, period, page."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Verbatim evidence quotes, formulas, ids."
+      },
+      "badge-code": {
+        "displayName": "Badge Code",
+        "purpose": "The code name beside a verdict's plain label."
+      }
     },
     "shadows": [],
     "motion": [],
-    "breakpoints": []
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "600px",
+        "purpose": "Source pairs stack; table rows become labelled cards."
+      },
+      {
+        "name": "tiles",
+        "value": "699px",
+        "purpose": "Dashboard headline tiles become one column."
+      }
+    ]
   },
   "components": [
     {
       "name": "Verdict badge",
       "kind": "chip",
       "refersTo": "badge-conflict",
-      "description": "Tinted pair naming a divergence verdict, always with its name in text.",
-      "html": "<span class=\"ds-badge ds-badge-conflict\">SOURCE_CONFLICT</span> <span class=\"ds-badge ds-badge-omission\">SILENT_OMISSION</span> <span class=\"ds-badge ds-badge-drift\">SCHEMA_DRIFT</span> <span class=\"ds-badge ds-badge-match\">CONFIRMED_MATCH</span> <span class=\"ds-badge ds-badge-unverified\">UNVERIFIED</span>",
-      "css": ".ds-badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font: 600 0.8125rem/1.5 'Source Sans 3', system-ui, sans-serif; } .ds-badge-conflict { background: #fbeaea; color: #a4262c; } .ds-badge-omission { background: #fdf0dc; color: #8a4b00; } .ds-badge-drift { background: #efeafa; color: #5b3aa6; } .ds-badge-match { background: #e6f4ec; color: #1c6b3a; } .ds-badge-unverified { background: #eceef2; color: #475063; }"
+      "description": "Plain label, then the code name in small mono.",
+      "html": "<span class=\"ds-badge ds-conflict\">Real disagreement <small>SOURCE_CONFLICT</small></span> <span class=\"ds-badge ds-omission\">Missing from the ledger <small>SILENT_OMISSION</small></span> <span class=\"ds-badge ds-drift\">Same fact, different label <small>SCHEMA_DRIFT</small></span> <span class=\"ds-badge ds-match\">Sources agree <small>CONFIRMED_MATCH</small></span>",
+      "css": ".ds-badge{display:inline-block;border:1px solid;border-radius:4px;padding:1px 8px;font:400 13px var(--sans,'Source Sans 3',system-ui,sans-serif)}.ds-badge small{font:400 11px var(--mono,'Source Code Pro',ui-monospace,monospace);opacity:.85}.ds-conflict{color:#a4262c;background:#fbeaea;border-color:#a4262c}.ds-omission{color:#8a4b00;background:#fdf0dc;border-color:#8a4b00}.ds-drift{color:#5b3aa6;background:#efeafa;border-color:#5b3aa6}.ds-match{color:#1c6b3a;background:#e6f4ec;border-color:#1c6b3a}"
     },
     {
       "name": "Provisional badge",
       "kind": "chip",
       "refersTo": "badge-provisional",
-      "description": "A state, not a verdict. Ink on ground with a dashed outline and a hollow hourglass; the only dashed badge.",
-      "html": "<span class=\"ds-prov\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path d=\"M2 1h8M2 11h8M3 1c0 3 3 3 3 5s-3 2-3 5M9 1c0 3-3 3-3 5s3 2 3 5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.2\"/></svg>provisional answer</span>",
-      "css": ".ds-prov { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border: 1.5px dashed #1b2330; border-radius: 4px; background: #ffffff; color: #1b2330; font: 600 0.8125rem/1.5 'Source Sans 3', system-ui, sans-serif; }"
+      "description": "A state, not a verdict; the only dashed badge.",
+      "html": "<span class=\"ds-prov\"><svg width=\"10\" height=\"13\" viewBox=\"0 0 10 13\" aria-hidden=\"true\"><path d=\"M1 1h8M1 12h8M2 1c0 3.5 6 3.5 6 5.5S2 9.5 2 12M8 1c0 3.5-6 3.5-6 5.5s6 3 6 5.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\"/></svg>Provisional (waiting for a person)</span>",
+      "css": ".ds-prov{display:inline-flex;align-items:center;gap:6px;border:1px dashed var(--ink,#1b2330);border-radius:4px;padding:1px 8px;color:var(--ink,#1b2330);background:var(--ground,#fff);font:400 13px var(--sans,'Source Sans 3',system-ui,sans-serif)}"
     },
     {
-      "name": "Primary button",
+      "name": "Button",
       "kind": "button",
-      "refersTo": "button-primary",
-      "description": "Ink fill, ground text, 4px radius.",
-      "html": "<button class=\"ds-btn-primary\">Approve Source A</button>",
-      "css": ".ds-btn-primary { background: #1b2330; color: #ffffff; border: 1px solid #1b2330; border-radius: 4px; padding: 8px 16px; font: 600 1rem/1.5 'Source Sans 3', system-ui, sans-serif; cursor: pointer; } .ds-btn-primary:hover { background: #2c3648; } .ds-btn-primary:focus-visible { outline: 2px solid #1f5b80; outline-offset: 2px; }"
+      "refersTo": "button",
+      "description": "Outlined; there is no filled primary button.",
+      "html": "<button class=\"ds-btn\">Approve the filing (Source A)</button>",
+      "css": ".ds-btn{background:var(--ground,#fff);color:var(--ink,#1b2330);border:1px solid var(--control,#8b93a1);border-radius:4px;padding:8px 12px;font:400 14px var(--sans,'Source Sans 3',system-ui,sans-serif);cursor:pointer}.ds-btn:hover{border-color:var(--ink,#1b2330)}.ds-btn:focus-visible{outline:2px solid var(--ink,#1b2330);outline-offset:2px}.ds-btn:active{background:var(--panel,#f4f5f7)}.ds-btn:disabled{opacity:.5;cursor:default}"
+    },
+    {
+      "name": "Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Dashboard filter or search field, at least 44px tall.",
+      "html": "<input class=\"ds-input\" type=\"search\" placeholder=\"Case id, question or line item\">",
+      "css": ".ds-input{font:400 16px var(--sans,'Source Sans 3',system-ui,sans-serif);color:var(--ink,#1b2330);background:var(--ground,#fff);border:1px solid var(--control,#8b93a1);border-radius:4px;padding:8px 10px;min-height:44px}.ds-input:hover{border-color:var(--ink,#1b2330)}.ds-input:focus-visible{outline:2px solid var(--ink,#1b2330);outline-offset:2px}.ds-input:active{border-color:var(--ink,#1b2330)}"
+    },
+    {
+      "name": "Headline tile",
+      "kind": "card",
+      "refersTo": "",
+      "description": "Figures at equal size, each with its noun, and one caveat.",
+      "html": "<div class=\"ds-tile\"><div class=\"ds-label\">Questions answered correctly</div><div class=\"ds-figure\">44/50</div><div>Our system: 44 of 50 questions answered correctly</div><div class=\"ds-caveat\">A perfect run answers 48 of 50 questions correctly.</div></div>",
+      "css": ".ds-tile{border-top:2px solid var(--ink,#1b2330);padding-top:12px;color:var(--ink,#1b2330);font:400 16px/1.5 var(--sans,'Source Sans 3',system-ui,sans-serif)}.ds-label{color:var(--muted,#566072);font-weight:600}.ds-figure{font:600 48px/1.15 var(--serif,'Source Serif 4',Georgia,serif);font-variant-numeric:tabular-nums}.ds-caveat{border-top:1px solid var(--rule,#d5d9e0);margin-top:12px;padding-top:8px;color:var(--muted,#566072);font-size:13px}"
     },
     {
       "name": "Source panel",
       "kind": "card",
-      "refersTo": "",
-      "description": "One source's claim: label and value, a caption, then the verbatim quote in a mono block.",
-      "html": "<div class=\"ds-source\"><div><strong>Source A: SEC filing</strong> · <code>case_A</code></div><div>Capital expenditures: <strong>1,577.00 USD_MILLIONS</strong></div><div class=\"ds-source-caption\">Normalized 1,577,000,000 USD · FY2019 · page or section 60</div><pre class=\"ds-quote\">Purchases of property, plant and equipment (1,577)</pre></div>",
-      "css": ".ds-source { font: 400 1rem/1.5 'Source Sans 3', system-ui, sans-serif; color: #1b2330; } .ds-source-caption { color: #566072; font-size: 0.8125rem; margin: 2px 0 8px; } .ds-quote { margin: 0; padding: 10px 12px; font: 400 0.875rem/1.5 'Source Code Pro', Consolas, monospace; background: #f4f5f7; border: 1px solid #d5d9e0; border-radius: 4px; white-space: pre-wrap; }"
+      "refersTo": "source-panel",
+      "description": "One source's claim with its verbatim quote.",
+      "html": "<div class=\"ds-source\"><strong>Filing (Source A)</strong><div class=\"ds-amount\">65,398 <small>USD millions</small></div><div class=\"ds-where\">LOCKHEEDMARTIN_2020_10K_FILING · page or section: Page 66</div><pre class=\"ds-quote\">Total net sales\n65,398</pre></div>",
+      "css": ".ds-source{border:1px solid var(--control,#8b93a1);border-radius:4px;padding:16px;color:var(--ink,#1b2330);font:400 16px/1.5 var(--sans,'Source Sans 3',system-ui,sans-serif)}.ds-amount{font:600 28px/1.15 var(--serif,'Source Serif 4',Georgia,serif);font-variant-numeric:tabular-nums}.ds-amount small{font:400 14px var(--sans,'Source Sans 3',system-ui,sans-serif);color:var(--muted,#566072)}.ds-where{color:var(--muted,#566072);font-size:13px}.ds-quote{margin:8px 0 0;padding:8px 12px;border-radius:4px;background:var(--panel,#f4f5f7);font:400 14px/1.5 var(--mono,'Source Code Pro',ui-monospace,monospace);white-space:pre-wrap;overflow-wrap:anywhere}"
     },
     {
-      "name": "Review card",
-      "kind": "card",
-      "refersTo": "",
-      "description": "Bordered container, one per pending review. Flat: a border and no shadow.",
-      "html": "<div class=\"ds-card\"><div class=\"ds-card-head\">capex_FY2019 · financebench_id_03029</div><span class=\"ds-badge ds-badge-conflict\">SOURCE_CONFLICT</span> <span class=\"ds-prov\">provisional answer</span><p class=\"ds-card-meaning\">The sources disagree beyond 0.5%. A person decides.</p></div>",
-      "css": ".ds-card { border: 1px solid #8b93a1; border-radius: 4px; padding: 16px; background: #ffffff; color: #1b2330; font: 400 1rem/1.5 'Source Sans 3', system-ui, sans-serif; } .ds-card-head { font: 600 1.25rem/1.15 'Source Serif 4', Georgia, serif; margin-bottom: 8px; } .ds-card-meaning { color: #566072; font-size: 0.8125rem; margin: 8px 0 0; } .ds-badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font: 600 0.8125rem/1.5 'Source Sans 3', sans-serif; } .ds-badge-conflict { background: #fbeaea; color: #a4262c; } .ds-prov { display: inline-block; padding: 2px 8px; border: 1.5px dashed #1b2330; border-radius: 4px; font: 600 0.8125rem/1.5 'Source Sans 3', sans-serif; }"
-    },
-    {
-      "name": "Pipeline and baseline bars",
+      "name": "Comparison bars",
       "kind": "custom",
-      "refersTo": "pipeline-steel",
-      "description": "The fixed chart pair, with a 1px ink outline and direct labels because steel and ochre are only 2.27:1 against each other.",
-      "html": "<div class=\"ds-bars\"><div class=\"ds-bar-col\"><span class=\"ds-bar-val\">88%</span><div class=\"ds-bar ds-bar-pipeline\" style=\"height:88px\"></div><span class=\"ds-bar-label\">Pipeline</span></div><div class=\"ds-bar-col\"><span class=\"ds-bar-val\">72%</span><div class=\"ds-bar ds-bar-baseline\" style=\"height:72px\"></div><span class=\"ds-bar-label\">Baseline</span></div></div>",
-      "css": ".ds-bars { display: flex; align-items: flex-end; gap: 12px; height: 140px; font: 400 0.8125rem/1.5 'Source Sans 3', system-ui, sans-serif; color: #1b2330; } .ds-bar-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; } .ds-bar { width: 48px; border: 1px solid #1b2330; } .ds-bar-pipeline { background: #2a6f97; } .ds-bar-baseline { background: #c9a227; } .ds-bar-val { font: 600 1.25rem/1.15 'Source Serif 4', Georgia, serif; }"
+      "refersTo": "",
+      "description": "The fixed pair, outlined and labelled directly.",
+      "html": "<div class=\"ds-row\"><span>Our system</span><i class=\"ds-ours\" style=\"width:176px\"></i><span>88.0% (44 of 50)</span></div><div class=\"ds-row\"><span>One-prompt baseline</span><i class=\"ds-theirs\" style=\"width:144px\"></i><span>72.0% (36 of 50)</span></div>",
+      "css": ".ds-row{display:flex;align-items:center;gap:8px;margin:6px 0;color:var(--ink,#1b2330);font:400 14px var(--sans,'Source Sans 3',system-ui,sans-serif)}.ds-row span:first-child{width:9.5rem}.ds-row i{height:24px;border:1px solid var(--ink,#1b2330)}.ds-ours{background:var(--steel,#2a6f97)}.ds-theirs{background:var(--ochre,#c9a227)}"
+    },
+    {
+      "name": "Dashboard tabs",
+      "kind": "nav",
+      "refersTo": "",
+      "description": "Text tabs with an ink underline on the selected one.",
+      "html": "<div class=\"ds-tabs\"><button aria-selected=\"true\">Overview</button><button>Cases</button><button>Limits</button></div>",
+      "css": ".ds-tabs{display:flex;gap:20px;border-bottom:1px solid var(--rule,#d5d9e0)}.ds-tabs button{font:600 16px var(--sans,'Source Sans 3',system-ui,sans-serif);color:var(--muted,#566072);background:none;border:0;border-bottom:3px solid transparent;padding:10px 2px;min-height:44px;cursor:pointer}.ds-tabs button[aria-selected=true]{color:var(--ink,#1b2330);border-bottom-color:var(--ink,#1b2330)}.ds-tabs button:hover,.ds-tabs button:active{color:var(--ink,#1b2330)}.ds-tabs button:focus-visible{outline:2px solid var(--ink,#1b2330);outline-offset:2px}"
     }
   ],
   "narrative": {
     "northStar": "The Audit Ledger",
-    "overview": "The system reads like a ledger: light, flat, ruled and quiet, with every value set beside the evidence it came from. Nothing is decorative. A figure is shown with its source id, page and verbatim quote, and a benchmark number is shown with its caveat. Colour is spent on verdicts, never on ornament.\n\nOne system serves two surfaces: the Streamlit dashboard and a static results page. They share one palette, one type family and one set of rules, so the two cannot drift apart. The base is light because the viewer is a person at a laptop in daylight, skimming financial results, and because the page should print or save as a PDF cleanly.",
+    "overview": "The system reads like a ledger: light, flat, ruled and quiet, with every value set beside the evidence it came from. Nothing is decorative. A figure is shown with its source id, page and verbatim quote, and a benchmark number is shown with its caveat. Colour is spent on verdicts, never on ornament.\n\nOne system serves three surfaces: the static results page (`docs/index.html`), the interactive dashboard (`docs/dashboard.html`, also shown inside the Streamlit app) and the Streamlit review queue (`ui/app.py`). The tokens, verdict colours and display words come from `evals/page.py`; `.streamlit/config.toml` repeats the hex values for Streamlit's own controls. The base is light because the viewer is a person at a laptop in daylight, skimming financial results, and because the page should print or save as a PDF cleanly.\n\nThe words are plain first. A recruiter with no machine-learning background reads the label; an engineer still finds the exact code name beside it.",
     "keyCharacteristics": [
-      "Flat: no shadows. Depth comes from borders, ruled rows and expanders.",
+      "Flat: no shadows. Depth comes from borders and ruled rows.",
       "Evidence beside value: source, page and quote travel with every number.",
-      "Colour means a verdict. Steel and ochre mean pipeline and baseline, and only those.",
+      "Colour means a verdict. Steel and ochre mean Our system and the One-prompt baseline, and only those.",
       "No colour-only meaning: every verdict, series and state is also named in text.",
       "One designer's type family in three voices: Source Serif for headings and headline figures, Source Sans for text, Source Code Pro for evidence."
     ],
     "rules": [
-      { "name": "The Verdict Colour Rule", "body": "Verdict colours mark a divergence verdict and nothing else. They never decorate, emphasise or brand.", "section": "colors" },
-      { "name": "The Fixed Pair Rule", "body": "Steel is always the pipeline and ochre is always the baseline, in every chart and report. A chart that compares nothing uses steel alone.", "section": "colors" },
-      { "name": "The Provisional Ink Rule", "body": "\"Provisional\" is a state, not a verdict, so it takes no status hue. It is ink text on the ground with a dashed ink outline and a hollow hourglass icon. It is the only dashed badge, which is how it stays distinct.", "section": "colors" },
-      { "name": "The Two Surfaces Never Meet Rule", "body": "Verdict colours appear only on badges and ochre only in chart bars. Orange-brown omission sits near ochre in hue, so they must not share a view.", "section": "colors" },
-      { "name": "The Quote Is Mono Rule", "body": "A verbatim evidence quote and a formula are always shown in mono, so they read as copied from a source and never as the system's own wording.", "section": "typography" },
-      { "name": "The Tabular Figures Rule", "body": "Any column of numbers uses tabular lining numerals and right alignment, so digits line up like a ledger.", "section": "typography" },
-      { "name": "The Flat-By-Default Rule", "body": "Surfaces carry no shadow and no fill of their own. Panels use the quiet panel tone only for code and evidence blocks.", "section": "elevation" }
+      {
+        "name": "The Verdict Colour Rule",
+        "body": "Verdict colours mark a divergence verdict and nothing else. They never decorate, emphasise or brand.",
+        "section": "colors"
+      },
+      {
+        "name": "The Fixed Pair Rule",
+        "body": "Steel is always Our system and ochre is always the One-prompt baseline, in every chart and report. A chart that compares nothing uses steel or a neutral.",
+        "section": "colors"
+      },
+      {
+        "name": "The Provisional Ink Rule",
+        "body": "\"Provisional\" is a state, not a verdict, so it takes no status hue. It is ink text with a dashed ink outline and a hollow hourglass icon. It is the only dashed badge, which is how it stays distinct.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Surfaces Never Meet Rule",
+        "body": "Verdict colours appear only on badges, and ochre only in chart bars and their swatches. Orange-brown omission sits near ochre in hue, so the two never share a chart or table.",
+        "section": "colors"
+      },
+      {
+        "name": "The Quote Is Mono Rule",
+        "body": "A verbatim evidence quote and a formula are always shown in mono, so they read as copied from a source and never as the system's own wording.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "body": "Any column of numbers uses tabular numerals, so digits line up like a ledger. Columns are left-aligned with their headings.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-By-Default Rule",
+        "body": "Surfaces carry no shadow and no fill of their own. The quiet `panel` tone is used only for code and evidence blocks.",
+        "section": "elevation"
+      }
     ],
     "dos": [
       "Do show source id, page or section, and the verbatim quote next to every value a person is asked to judge.",
-      "Do pair every verdict colour with its name and a one-line meaning.",
-      "Do keep the pipeline in Pipeline Steel (#2a6f97) and the baseline in Baseline Ochre (#c9a227) in every chart, with direct labels and an ink outline.",
-      "Do put a caveat next to a headline number, in the same row.",
+      "Do lead with the plain label and set the code name small beside it, taking both from `LABELS` in `evals/page.py`.",
+      "Do state every number with its noun (\"44 of 50 questions answered correctly\").",
+      "Do keep Our system in Pipeline Steel (`#2a6f97`) and the One-prompt baseline in Baseline Ochre (`#c9a227`) in every chart, with direct labels and an ink outline.",
+      "Do put a caveat next to a headline number, in the same tile.",
       "Do show model and dataset text as text, escaped before display.",
       "Do keep the source order fixed: Source A left (or first), Source B right (or second).",
-      "Do use ochre-text (#7a5f00) for any ochre-coloured text."
+      "Do use ochre-text (`#7a5f00`) for any ochre-coloured text."
     ],
     "donts": [
       "Don't use verdict colours for emphasis or decoration.",
       "Don't give \"provisional\" a hue, and don't use a dashed outline on anything else.",
       "Don't add shadows or fills to signal importance.",
-      "Don't invent divergence types for the UI. Only CONFIRMED_MATCH, SOURCE_CONFLICT, SILENT_OMISSION and SCHEMA_DRIFT exist, and an unverifiable line is gray, not a fifth verdict.",
+      "Don't invent divergence types for the UI. Only `CONFIRMED_MATCH`, `SOURCE_CONFLICT`, `SILENT_OMISSION` and `SCHEMA_DRIFT` exist, and an unverifiable line has no verdict, not a fifth one.",
+      "Don't show a code name as a label on its own.",
       "Don't show a benchmark figure without its context.",
       "Don't present the synthetic ledger as an independent source.",
-      "Don't leave Streamlit's default red primaryColor. It collides with the conflict verdict."
+      "Don't leave Streamlit's default red `primaryColor`. It collides with the conflict verdict."
     ]
   }
 }
