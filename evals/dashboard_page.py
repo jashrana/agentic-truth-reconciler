@@ -29,7 +29,7 @@ h1{font-size:31px;padding-top:32px}h2{font-size:25px;margin:24px 0 8px}h3{font-s
 h4{font:600 16px var(--sans);margin:24px 0 8px}
 p{max-width:68ch;margin:8px 0}a{color:var(--link)}
 code,pre,.quote{font-family:var(--mono);font-size:14px}
-.lead{font-size:18px}.meta,.muted,.caveat,.where,.status,.count,.scope{color:var(--muted);font-size:14px}
+.lead{font-size:18px}.meta,.muted,.caveat,.where,.status,.count,.scope,.terms{color:var(--muted);font-size:14px}
 .meta{max-width:none}.frame{border-top:2px solid var(--ink);padding-top:8px;max-width:80ch}
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 [role=tablist]{display:flex;flex-wrap:wrap;gap:0 20px;border-bottom:1px solid var(--rule);margin-top:16px}
@@ -66,7 +66,8 @@ th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--rule);verti
 thead th{font-size:13px;color:var(--muted);border-bottom:1px solid var(--control)}
 .sr{position:absolute;left:-9999px}
 .clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;max-width:52ch}
-.badge{display:inline-block;border:1px solid;border-radius:4px;padding:1px 8px;font:400 13px var(--mono);overflow-wrap:anywhere}
+.badge{display:inline-block;border:1px solid;border-radius:4px;padding:1px 8px;font:400 13px var(--sans);overflow-wrap:anywhere}
+.badge small{font:400 11px var(--mono);opacity:.85}
 .provisional{border-style:dashed;border-color:var(--ink);color:var(--ink)}.provisional svg{display:inline;margin-right:6px}
 .tag{display:inline-block;border:1px solid var(--ink);border-radius:4px;padding:0 6px;font-size:13px}
 button.link{background:none;border:0;padding:0;font:600 16px var(--sans);color:var(--link);text-decoration:underline;
@@ -105,13 +106,16 @@ _SCRIPT = r"""
 const NS = "http://www.w3.org/2000/svg";
 const TABS = [
   ["overview", "Overview"],
-  ["pipeline", "Pipeline vs baseline"],
+  ["pipeline", "Our system vs one prompt"],
   ["cases", "Cases"],
   ["retrieval", "Retrieval"],
   ["limits", "Limits"],
 ];
 function load(id) { return JSON.parse(document.getElementById(id).textContent); }
 const DATA = load("data"), UI = load("ui");
+const LAB = UI.labels;
+function cap(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+function lc(t) { return t.toLowerCase(); }
 
 // The one rule for a field the recorded data does not have: null, empty, or the text spelling null.
 function notRecorded(v) { return v === null || v === undefined || String(v).trim() === "" || v === "null"; }
@@ -133,7 +137,7 @@ function accuracyScope(scope) {
   if (scope === "same") {
     const s = a.same_model;
     return { n: s.cases, pipeline: s.pipeline_correct, baseline: s.baseline_correct,
-      caveat: `The ${c.correct}/${c.cases} ceiling is recorded for all ${c.cases} cases only, so it is not shown for these ${s.cases}.` };
+      caveat: `A perfect run answers ${c.correct} of ${c.cases} questions correctly, but that is recorded for all ${c.cases} questions only, so it is not shown for these ${s.cases}.` };
   }
   return { n: a.all.cases, pipeline: a.all.pipeline_correct, baseline: a.all.baseline_correct, caveat: DATA.caveats.ceiling };
 }
@@ -152,28 +156,28 @@ function sortCases(rows, key, dir) {
   return [...rows].sort((a, b) => (val(a) < val(b) ? -1 : val(a) > val(b) ? 1 : 0) * sign || (a.case_id < b.case_id ? -1 : 1));
 }
 function evidenceStatus(c) {
-  if (c.invalid) return "Failed the source check: the quote was not found in the source.";
+  if (c.invalid) return `Failed the ${lc(LAB.quote_check)}: the quote was not found in the source.`;
   if (notRecorded(c.value)) return "Not checked: no value was recorded for this claim.";
   if (notRecorded(c.evidence_quote)) return "No quote was recorded.";
-  return c.attempts > 1 ? "Found in the source after one retry." : "Found in the source on the first try.";
+  return `${LAB.quote_check} passed ${c.attempts > 1 ? "after one retry" : "on the first try"}: the ${LAB.quote_check_means.replace(/^quote /, "quote was ")}.`;
 }
 function diffVsA(a, b) {
-  if (notRecorded(a.value)) return "Source A has no recorded value, so there is nothing to compare.";
-  if (notRecorded(b.value)) return "Source B has no recorded value.";
-  if (a.unit !== b.unit) return `Not comparable: Source A is in ${unitName(a.unit)} and Source B in ${unitName(b.unit)}.`;
+  if (notRecorded(a.value)) return "The filing (Source A) has no recorded value, so there is nothing to compare.";
+  if (notRecorded(b.value)) return "The ledger (Source B) has no recorded value.";
+  if (a.unit !== b.unit) return `Not comparable: the filing is in ${unitName(a.unit)} and the ledger in ${unitName(b.unit)}.`;
   const x = Number(a.value), y = Number(b.value);
   if (Number.isNaN(x) || Number.isNaN(y)) return "Not comparable: a value is not a number.";
-  if (x === y) return "Source B equals Source A.";
+  if (x === y) return "The ledger equals the filing.";
   const gap = y - x;
   const share = x === 0 ? "" : ` (${Number((100 * Math.abs(gap) / Math.abs(x)).toFixed(1))}%)`;
-  return `Source B is ${fmt(Math.abs(gap))} ${unitName(a.unit)} ${gap > 0 ? "above" : "below"} Source A${share}.`;
+  return `The ledger is ${fmt(Math.abs(gap))} ${unitName(a.unit)} ${gap > 0 ? "above" : "below"} the filing${share}.`;
 }
-// Only a confirmed match is "reconciled"; every other verdict uses Source A's value, in the unit Source A recorded.
-const VALUE_LABEL = { CONFIRMED_MATCH: "Reconciled value", SOURCE_CONFLICT: "Provisional value (Source A)", SILENT_OMISSION: "Value used (Source A only)" };
+// Only a confirmed match is "reconciled"; every other verdict uses the filing's value, in the unit the filing recorded.
+const VALUE_LABEL = { CONFIRMED_MATCH: "Reconciled value", SOURCE_CONFLICT: "Provisional value (Filing, Source A)", SILENT_OMISSION: "Value used (Filing only, Source A)" };
 function valueLine(item) {
   const a = item.claims.find((c) => c.source === "A");
   if (notRecorded(item.value) || !a || notRecorded(a.value)) return null;
-  return `${VALUE_LABEL[item.verdict] || "Value used (Source A)"}: ${amount(a.value)} ${unitName(a.unit)}`;
+  return `${VALUE_LABEL[item.verdict] || "Value used (Filing, Source A)"}: ${amount(a.value)} ${unitName(a.unit)}`;
 }
 function missed(method) { return DATA.retrieval.per_case.filter((r) => r.gold_rank[method] === null || r.gold_rank[method] === undefined); }
 function rankText(r) { return r === null || r === undefined ? "not in the top 5" : "ranked " + r; }
@@ -197,9 +201,9 @@ function s(tag, props, ...kids) {
   el.append(...kids);
   return el;
 }
-function badge(kind) { return h("span", { class: "badge v-" + kind }, kind); }
+function badge(kind) { return h("span", { class: "badge v-" + kind }, LAB[kind], " ", h("small", { class: "code" }, kind)); }
 function provisional() {
-  return h("span", { class: "badge provisional" }, document.getElementById("hourglass").content.firstElementChild.cloneNode(true), "PROVISIONAL");
+  return h("span", { class: "badge provisional" }, document.getElementById("hourglass").content.firstElementChild.cloneNode(true), LAB.provisional);
 }
 function td(label, ...kids) { return h("td", { "data-label": label }, kids); }
 function field(label, control) { return h("label", {}, label, control); }
@@ -207,6 +211,7 @@ function select(options, value, onchange) {
   return h("select", { onchange: (e) => onchange(e.target.value) },
     options.map(([v, label]) => h("option", { value: v, selected: v === value }, label)));
 }
+function typeOptions() { return [["all", "All cases"], ["planted", cap(LAB.planted)], ["clean", cap(LAB.clean)]]; }
 const state = { scope: "all", group: "all", type: "all", q: "", verdict: "all", result: "all", sort: "case", dir: "asc", method: null };
 const ui = {};
 let current = "overview";
@@ -225,35 +230,36 @@ function tile(title, sections, caveat, note) {
 function paintTiles() {
   const sc = Logic.accuracyScope(state.scope), d = DATA.summary.detection, g = DATA.summary.grounding, c = DATA.summary.cost_usd;
   const whole = state.scope === "same" ? "Whole run: this is not split by model." : null;
+  const right = "questions answered correctly", flagged = "cases without a planted error flagged";
   ui.tiles.replaceChildren(
-    tile(`Answer accuracy, ${sc.n} cases`, [[null, [
-      figure("Pipeline", "pipeline", sc.pipeline, sc.n, "cases correct"), figure("Baseline", "baseline", sc.baseline, sc.n, "cases correct")]]], sc.caveat),
-    tile("Error detection", [
-      ["Planted errors caught", [figure("Pipeline", "pipeline", d.caught, d.planted, "planted errors"), figure("Baseline", "baseline", d.baseline_caught, d.planted, "planted errors")]],
-      ["False alarms on clean cases (fewer is better)", [figure("Pipeline", "pipeline", d.false_alarms, d.clean, "clean cases"), figure("Baseline", "baseline", d.baseline_false_alarms, d.clean, "clean cases")]],
+    tile(`Questions answered correctly, out of ${sc.n}`, [[null, [
+      figure(LAB.pipeline, "pipeline", sc.pipeline, sc.n, right), figure(LAB.baseline, "baseline", sc.baseline, sc.n, right)]]], sc.caveat),
+    tile("Planted errors", [
+      ["Planted errors caught", [figure(LAB.pipeline, "pipeline", d.caught, d.planted, "planted errors caught"), figure(LAB.baseline, "baseline", d.baseline_caught, d.planted, "planted errors caught")]],
+      ["False alarms: cases without a planted error that were wrongly flagged (fewer is better)", [figure(LAB.pipeline, "pipeline", d.false_alarms, d.clean, flagged), figure(LAB.baseline, "baseline", d.baseline_false_alarms, d.clean, flagged)]],
     ], DATA.caveats.per_type, whole),
-    tile("Estimated cost, whole run", [[null, [
-      figureText("Pipeline", "pipeline", "$" + c.pipeline.toFixed(3), "USD"), figureText("Baseline", "baseline", "$" + c.baseline.toFixed(3), "USD")]]], DATA.caveats.unpriced, whole),
-    tile("Grounding", [
-      ["Quote found in the source", [figureText("First try", null, (100 * g.first_attempt).toFixed(1) + "%", `of ${g.claims} claims`), figureText("After one retry", null, (100 * g.after_retry).toFixed(1) + "%", `of ${g.claims} claims`)]],
-      ["Values read correctly", [figure("Values", null, g.values_correct, g.values_total, "values")]],
+    tile("Estimated cost of the whole run (USD)", [[null, [
+      figureText(LAB.pipeline, "pipeline", "$" + c.pipeline.toFixed(3), "USD"), figureText(LAB.baseline, "baseline", "$" + c.baseline.toFixed(3), "USD")]]], DATA.caveats.unpriced, whole),
+    tile(LAB.quote_check, [
+      ["Quotes found in the source", [figureText("First try", null, (100 * g.first_attempt).toFixed(1) + "%", `of ${g.claims} quotes`), figureText("After one retry", null, (100 * g.after_retry).toFixed(1) + "%", `of ${g.claims} quotes`)]],
+      ["Numbers read correctly", [figure("Values", null, g.values_correct, g.values_total, "values read correctly")]],
     ], DATA.caveats.grounding, whole));
 }
 function buildOverview(panel) {
   const n = DATA.summary.accuracy;
   ui.tiles = h("div", { class: "tiles" });
   const toggle = h("fieldset", {}, h("legend", {}, "Compare accuracy on"),
-    [["all", `All ${n.all.cases} cases`], ["same", `Same-model ${n.same_model.cases} cases`]].map(([v, label]) =>
+    [["all", `All ${n.all.cases} questions`], ["same", `Same-model ${n.same_model.cases} questions`]].map(([v, label]) =>
       h("label", {}, h("input", { type: "radio", name: "scope", value: v, checked: v === state.scope, onchange: () => { state.scope = v; paintTiles(); } }), label)));
   panel.append(toggle, ui.tiles,
-    h("p", {}, "To see one conflict step by step, open case ", h("a", { href: "#cases/" + UI.trace_case }, UI.trace_case), "."));
+    h("p", {}, "To see one real disagreement step by step, open case ", h("a", { href: "#cases/" + UI.trace_case }, UI.trace_case), "."));
   paintTiles();
 }
 
-// ---- Pipeline vs baseline ----
+// ---- Comparison tab ----
 function bar(who, cls, part, whole, what) { return { who, cls, part, whole, text: `${who}: ${part} of ${whole} ${what}` }; }
 function barSvg(rows, w) {
-  const labelW = 72, valueW = 124, rowH = 32, track = Math.max(40, w - labelW - valueW);
+  const labelW = 136, valueW = 130, rowH = 32, track = Math.max(40, w - labelW - valueW);
   const svg = s("svg", { width: w, height: rows.length * rowH + 4, viewBox: `0 0 ${w} ${rows.length * rowH + 4}`, role: "group" });
   rows.forEach((r, i) => {
     const y = i * rowH + 4, len = r.whole ? track * r.part / r.whole : 0;
@@ -261,7 +267,7 @@ function barSvg(rows, w) {
       s("title", {}, r.text), s("text", { x: 0, y: y + 17 }, r.who),
       s("line", { class: "axis", x1: labelW, x2: labelW, y1: y, y2: y + 24 }),
       s("rect", { class: "fill " + r.cls, x: labelW, y, width: Math.max(len, 2), height: 24 }),
-      s("text", { x: labelW + len + 8, y: y + 17 }, r.whole ? `${pct(r.part, r.whole)} (${r.part}/${r.whole})` : "no cases"));
+      s("text", { x: labelW + len + 8, y: y + 17 }, r.whole ? `${pct(r.part, r.whole)} (${r.part} of ${r.whole})` : "no cases"));
     for (const ev of ["mouseenter", "focus"]) g.addEventListener(ev, () => { ui.readout.textContent = r.text; });
     svg.append(g);
   });
@@ -270,17 +276,18 @@ function barSvg(rows, w) {
 function renderChart() {
   const w = Math.min(720, Math.max(280, Math.floor(ui.chart.clientWidth)));
   const a = Logic.accuracy(Logic.barRows(state)), d = DATA.summary.detection;
-  const scope = [state.group === "all" ? "all models" : state.group, state.type === "all" ? "all error types" : state.type + " cases"].join(", ");
+  const scope = [state.group === "all" ? "all models" : state.group, state.type === "all" ? "all cases" : LAB[state.type]].join(", ");
+  const right = "questions answered correctly";
   ui.chart.replaceChildren(
-    h("figure", {}, h("h3", {}, "Answer accuracy"), h("p", { class: "muted" }, `${a.n} cases: ${scope}`),
-      barSvg([bar("Pipeline", "pipeline", a.pipeline, a.n, "cases correct"), bar("Baseline", "baseline", a.baseline, a.n, "cases correct")], w),
+    h("figure", {}, h("h3", {}, "Questions answered correctly"), h("p", { class: "muted" }, `${a.n} questions: ${scope}`),
+      barSvg([bar(LAB.pipeline, "pipeline", a.pipeline, a.n, right), bar(LAB.baseline, "baseline", a.baseline, a.n, right)], w),
       state.group === "all" ? h("p", { class: "caveat" }, DATA.caveats.models) : null),
-    h("h3", {}, "Error detection"),
-    h("p", { class: "scope" }, "Whole run. The filters do not apply: the baseline's verdicts were not recorded per case."),
+    h("h3", {}, "Planted-error detection"),
+    h("p", { class: "scope" }, `Whole run. The filters do not apply: the ${lc(LAB.baseline)}'s verdicts were not recorded per case.`),
     h("figure", {}, h("h4", {}, "Planted errors caught (higher is better)"),
-      barSvg([bar("Pipeline", "pipeline", d.caught, d.planted, "planted errors caught"), bar("Baseline", "baseline", d.baseline_caught, d.planted, "planted errors caught")], w)),
-    h("figure", {}, h("h4", {}, "False alarms on clean cases (lower is better)"),
-      barSvg([bar("Pipeline", "pipeline", d.false_alarms, d.clean, "clean cases flagged"), bar("Baseline", "baseline", d.baseline_false_alarms, d.clean, "clean cases flagged")], w)),
+      barSvg([bar(LAB.pipeline, "pipeline", d.caught, d.planted, "planted errors caught"), bar(LAB.baseline, "baseline", d.baseline_caught, d.planted, "planted errors caught")], w)),
+    h("figure", {}, h("h4", {}, "False alarms on cases without a planted error (lower is better)"),
+      barSvg([bar(LAB.pipeline, "pipeline", d.false_alarms, d.clean, "cases without a planted error flagged"), bar(LAB.baseline, "baseline", d.baseline_false_alarms, d.clean, "cases without a planted error flagged")], w)),
     h("p", { class: "caveat" }, DATA.caveats.synthetic + " " + DATA.caveats.per_type));
 }
 function buildPipeline(panel) {
@@ -290,7 +297,7 @@ function buildPipeline(panel) {
   panel.append(
     h("div", { class: "controls" },
       field("Model group", select([["all", "All models"], ...Logic.groups().map((g) => [g, g])], state.group, redo("group"))),
-      field("Error type", select([["all", "All"], ["planted", "Planted"], ["clean", "Clean"]], state.type, redo("type")))),
+      field("Show", select(typeOptions(), state.type, redo("type")))),
     ui.readout, ui.chart);
 }
 
@@ -298,10 +305,10 @@ function buildPipeline(panel) {
 function resultText(ok) { return ok ? "Correct" : "Wrong"; }
 function caseRow(c) {
   return h("tr", {}, h("th", { scope: "row" }, h("a", { href: "#cases/" + c.case_id }, c.case_id)),
-    td("Question", h("span", { class: "clamp" }, c.question)), td("Error type", c.error_type),
-    td("Reference", shown(c.truth, "not recorded")),
-    td("Pipeline", shown(c.answer, "not recorded"), " · ", resultText(c.correct), c.provisional ? [" ", provisional()] : null),
-    td("Baseline", shown(c.baseline.answer, "not recorded"), " · ", resultText(c.baseline.correct)),
+    td("Question", h("span", { class: "clamp" }, c.question)), td("Planted error?", c.error_type === "planted" ? "Yes" : "No"),
+    td("Reference answer", shown(c.truth, "not recorded")),
+    td(LAB.pipeline, shown(c.answer, "not recorded"), " · ", resultText(c.correct), c.provisional ? [" ", provisional()] : null),
+    td(LAB.baseline, shown(c.baseline.answer, "not recorded"), " · ", resultText(c.baseline.correct)),
     td("Verdicts", Logic.verdictsOf(c).map((v) => [badge(v), " "])));
 }
 function renderRows() {
@@ -325,8 +332,8 @@ function itemView(item) {
     h("p", { class: "item-head" }, h("code", {}, item.key),
       notRecorded(item.verdict) ? "No verdict" : [badge(item.verdict), UI.verdicts[item.verdict]]),
     Logic.valueLine(item) ? h("p", {}, Logic.valueLine(item)) : null,
-    h("div", { class: "pair" }, sourceView("Source A: SEC filing", a), sourceView("Source B: internal ledger", b)),
-    h("p", {}, h("strong", {}, "Against Source A. "), a && b ? Logic.diffVsA(a, b) : "One source has no claim, so there is nothing to compare."));
+    h("div", { class: "pair" }, sourceView(LAB.source_a, a), sourceView(LAB.source_b, b)),
+    h("p", {}, h("strong", {}, "Compared with the filing. "), a && b ? Logic.diffVsA(a, b) : "One source has no claim, so there is nothing to compare."));
 }
 function caseView(c) {
   const plan = c.plan;
@@ -334,18 +341,18 @@ function caseView(c) {
     h("a", { class: "back", href: "#cases" }, "Back to all cases"),
     h("h3", { id: "case-title", tabindex: "-1" }, c.case_id),
     h("p", {}, c.question),
-    h("p", { class: "muted" }, `${c.error_type} case · planner ${shown(c.models.planner, "not recorded")} · baseline ${shown(c.models.baseline, "not recorded")}`),
-    h("h4", {}, "Plan"),
+    h("p", { class: "muted" }, `${cap(LAB[c.error_type])} · model used by ${lc(LAB.pipeline)}: ${shown(c.models.planner, "not recorded")} · model used by the ${lc(LAB.baseline)}: ${shown(c.models.baseline, "not recorded")}`),
+    h("h4", {}, `Plan: what ${lc(LAB.pipeline)} decided to look up`),
     h("ol", { class: "plan" }, plan.items.map((i) => h("li", {}, h("code", {}, i.key), " ",
       [i.concept, i.fiscal_period, i.description].map((v) => shown(v, "")).filter(Boolean).join(" · ")))),
     h("p", {}, "Formula: ", h("code", {}, shown(plan.formula, "not recorded")), `, answer in ${unitName(plan.answer_unit)}.`),
     h("h4", {}, "Evidence"),
     c.items.map(itemView),
     h("h4", {}, "Answer"),
-    h("p", {}, "Pipeline answer: ", h("strong", {}, shown(c.answer, "not recorded")), ` (${resultText(c.correct)}) `,
-      c.provisional ? [provisional(), " A person still has to resolve a conflict."] : null),
+    h("p", {}, `${LAB.pipeline}'s answer: `, h("strong", {}, shown(c.answer, "not recorded")), ` (${resultText(c.correct)}) `,
+      c.provisional ? provisional() : null),
     h("p", {}, "Reference answer: ", h("strong", {}, shown(c.truth, "not recorded"))),
-    h("p", {}, "Single-prompt baseline: ", h("strong", {}, shown(c.baseline.answer, "not recorded")), ` (${resultText(c.baseline.correct)})`));
+    h("p", {}, `${LAB.baseline}'s answer: `, h("strong", {}, shown(c.baseline.answer, "not recorded")), ` (${resultText(c.baseline.correct)})`));
 }
 function showCase(c, moved) {
   ui.list.hidden = Boolean(c);
@@ -363,14 +370,14 @@ function buildCases(panel) {
   ui.list = h("div", {},
     h("div", { class: "controls" },
       field("Search", h("input", { type: "search", placeholder: "Case id, question or line item", oninput: (e) => { state.q = e.target.value; renderRows(); } })),
-      field("Verdict", select([["all", "All"], ...verdicts.map((v) => [v, v])], state.verdict, redo("verdict"))),
+      field("Verdict", select([["all", "All"], ...verdicts.map((v) => [v, LAB[v]])], state.verdict, redo("verdict"))),
       field("Result", select([["all", "All"], ["correct", "Correct"], ["wrong", "Wrong"]], state.result, redo("result"))),
-      field("Error type", select([["all", "All"], ["planted", "Planted"], ["clean", "Clean"]], state.type, redo("type"))),
-      field("Sort by", select([["case", "Case id"], ["type", "Error type"], ["pipeline", "Pipeline result"], ["baseline", "Baseline result"]], state.sort, redo("sort"))),
+      field("Show", select(typeOptions(), state.type, redo("type"))),
+      field("Sort by", select([["case", "Case id"], ["type", "Planted error"], ["pipeline", `${LAB.pipeline} result`], ["baseline", `${LAB.baseline} result`]], state.sort, redo("sort"))),
       field("Order", select([["asc", "Ascending"], ["desc", "Descending"]], state.dir, redo("dir")))),
     ui.count,
     h("table", {}, h("caption", { class: "sr" }, "All recorded cases"),
-      h("thead", {}, h("tr", {}, ["Case", "Question", "Error type", "Reference", "Pipeline", "Baseline", "Verdicts"].map((t) => h("th", { scope: "col" }, t)))),
+      h("thead", {}, h("tr", {}, ["Case", "Question", "Planted error?", "Reference answer", LAB.pipeline, LAB.baseline, "Verdicts"].map((t) => h("th", { scope: "col" }, t)))),
       ui.rows));
   ui.detail = h("div", { hidden: true });
   panel.append(ui.list, ui.detail);
@@ -384,31 +391,31 @@ function renderMisses() {
   if (!m) { ui.misses.replaceChildren(h("p", { class: "muted" }, "Select a method to list the cases it missed.")); return; }
   const list = Logic.missed(m);
   ui.misses.replaceChildren(
-    h("h3", {}, `${UI.methods[m].name}: missed ${list.length} of ${DATA.retrieval.per_case.length} cases`),
-    h("p", { class: "muted" }, "Missed means the gold page is not in the top 5. Only the top 5 ranks are recorded."),
+    h("h3", {}, `${UI.methods[m].name}: missed ${list.length} of ${DATA.retrieval.per_case.length} questions`),
+    h("p", { class: "muted" }, "Missed means the evidence page is not among the top 5 results. Only the top 5 are recorded."),
     h("ul", { class: "misses" }, list.map((r) => h("li", {}, h("a", { href: "#cases/" + r.case_id }, r.case_id),
-      ` · gold ${r.gold_pages.length > 1 ? "pages" : "page"} ${r.gold_pages.join(", ")} · ${Logic.rankText(r.gold_rank[m])}`))));
+      ` · evidence ${r.gold_pages.length > 1 ? "pages" : "page"} ${r.gold_pages.join(", ")} · ${Logic.rankText(r.gold_rank[m])}`))));
 }
 function buildRetrieval(panel) {
   const ranked = Object.entries(DATA.retrieval.methods).filter(([, v]) => v).sort((x, y) => y[1].mrr_at_5 - x[1].mrr_at_5);
   const rows = ranked.flatMap(([key, v]) => {
     const meta = UI.methods[key];
-    const barCell = td("MRR@5", h("span", { class: "bar", style: `width:${(v.mrr_at_5 * 80).toFixed(1)}%` }), v.mrr_at_5.toFixed(3));
+    const barCell = td(LAB.mrr_at_5, h("span", { class: "bar", style: `width:${(v.mrr_at_5 * 80).toFixed(1)}%` }), v.mrr_at_5.toFixed(3));
     barCell.className = "barcell";
     const row = h("tr", {},
       h("th", { scope: "row" },
         h("button", { class: "link", "data-method": key, "aria-pressed": "false", onclick: () => { state.method = state.method === key ? null : key; renderMisses(); } }, meta.name),
-        key === UI.upper_bound ? [" ", h("span", { class: "tag" }, "upper bound")] : null, h("br"), h("span", { class: "meaning" }, meta.meaning)),
-      barCell, td("NDCG@5", v.ndcg_at_5.toFixed(3)), td("Recall@5", v.recall_at_5.toFixed(3)));
+        key === UI.upper_bound ? [" ", h("span", { class: "tag" }, "best case, not typical")] : null, h("br"), h("span", { class: "meaning" }, meta.meaning)),
+      barCell, td(LAB.ndcg_at_5, v.ndcg_at_5.toFixed(3)), td(LAB.recall_at_5, v.recall_at_5.toFixed(3)));
     // the caveat sits right under the score it qualifies
     return key === UI.upper_bound ? [row, h("tr", { class: "note" }, h("td", { colspan: 4 }, h("p", { class: "caveat" }, DATA.caveats.stair)))] : [row];
   });
   ui.misses = h("div", { "aria-live": "polite" });
   panel.append(
-    h("p", {}, `Every page of each filing is ranked against its question: ${DATA.retrieval.per_case.length} cases. Retrieval is measured on its own; the pipeline is handed the gold pages.`),
-    h("dl", { class: "gloss" }, UI.gloss.flatMap(([term, meaning]) => [h("dt", {}, term), h("dd", {}, meaning)])),
+    h("p", {}, `For each of the ${DATA.retrieval.per_case.length} questions, every page of the company's filing is ranked by how likely it holds the answer. This step is measured on its own; ${lc(LAB.pipeline)} is handed the evidence pages directly.`),
     h("table", {}, h("caption", { class: "sr" }, "Retrieval scores by method"),
-      h("thead", {}, h("tr", {}, ["Method", "MRR@5", "NDCG@5", "Recall@5"].map((t) => h("th", { scope: "col" }, t)))), h("tbody", {}, rows)),
+      h("thead", {}, h("tr", {}, ["Method", LAB.mrr_at_5, LAB.ndcg_at_5, LAB.recall_at_5].map((t) => h("th", { scope: "col" }, t)))), h("tbody", {}, rows)),
+    h("dl", { class: "gloss" }, UI.gloss.flatMap(([term, meaning]) => [h("dt", {}, term), h("dd", {}, meaning)])),
     ui.misses);
   renderMisses();
 }
@@ -471,6 +478,7 @@ if (document.body) init();
 
 def build(payload: dict) -> str:
     ui = {
+        "labels": page.LABELS,
         "verdicts": page.VERDICTS,
         "methods": {key: {"name": name, "meaning": meaning} for key, (name, meaning) in page._METHODS.items()},
         "upper_bound": page.UPPER_BOUND,
@@ -484,14 +492,17 @@ def build(payload: dict) -> str:
     css = page.fonts_css() + page.TOKENS + _STYLE + colours
     cases = len(payload["cases"])
     description = (
-        f"Interactive view of the recorded {cases}-case FinanceBench run of a multi-source reconciliation "
-        "engine: accuracy, planted-error detection, every case with its evidence, and retrieval."
+        f"Interactive view of the recorded run of a system that checks financial facts against two sources, on "
+        f"{cases} FinanceBench questions: accuracy, planted-error detection, every case with its evidence, and retrieval."
     )
     body = f"""<header>
 <h1>Agentic Truth Reconciler: results dashboard</h1>
 <p class="lead">Explore the recorded run. Every number sits beside the caveat that changes how to read it.</p>
-<p class="meta">Recorded run of {cases} FinanceBench cases. Replays offline with no API key.
+<p class="meta">Recorded run of {cases} FinanceBench questions. Replays offline with no API key.
 <a href="https://jashrana.github.io/agentic-truth-reconciler/" target="_blank" rel="noopener">Static results page</a></p>
+<p class="terms"><strong>Terms.</strong> A case is one FinanceBench question. {page._e(page.LABELS['pipeline'])} is the engine
+that checks two sources. {page._e(page.LABELS['baseline'])} is {page._e(page.LABELS['baseline_means'])}.
+{page._e(page.LABELS['quote_check'])} means {page._e(page.LABELS['quote_check_means'])}.</p>
 <p class="frame" id="frame"></p>
 </header>
 <noscript><p class="frame">This dashboard needs JavaScript. The static results page, index.html, has the same results.</p></noscript>

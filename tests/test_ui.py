@@ -75,7 +75,7 @@ async def test_review_shows_both_sources_with_their_quotes(tmp_path, db):
     at = start()
     shown = markdown(at)
     assert "Operating income \\| 1854" in shown and "Operating income \\| 1950" in shown
-    assert "SOURCE\\_CONFLICT" in shown and "PROVISIONAL" in shown
+    assert "SOURCE\\_CONFLICT" in shown and "Provisional (waiting for a person)" in shown
 
 
 @pytest.mark.parametrize(("button", "income"), [("A", "1854"), ("B", "1950")])
@@ -232,13 +232,14 @@ async def test_verdicts_use_our_colours_not_streamlit_badges(tmp_path, db):
     text, tint = page._COLOURS["SOURCE_CONFLICT"]
     assert "-badge[" not in shown
     assert f"color:{text};background:{tint};border-color:{text}" in shown and "SOURCE\\_CONFLICT" in shown
+    assert f'{page.LABELS["SOURCE_CONFLICT"]} <small class="rq-code">SOURCE\\_CONFLICT</small>' in shown
 
 
 async def test_provisional_is_the_dashed_ink_span_with_the_hourglass(tmp_path, db):
     await queued(tmp_path, db)
     at = start()
     shown = markdown(at)
-    assert f'<span class="rq-badge rq-provisional">{page.HOURGLASS}PROVISIONAL</span>' in shown
+    assert f'<span class="rq-badge rq-provisional">{page.HOURGLASS}{page.LABELS["provisional"]}</span>' in shown
     css = queue_css(at)
     assert css.count("dashed") == 1 and re.search(r"\.rq-provisional\{[^}]*dashed", css)
     assert page.TOKENS in css
@@ -285,7 +286,7 @@ async def test_the_two_sources_are_two_bordered_cards_and_the_review_is_not_a_th
     cards = bordered(at.tabs[1])
     assert len(cards) == 2
     first, second = (" ".join(m.value for m in card.markdown) for card in cards)
-    assert first.startswith("**Source A: SEC filing**") and second.startswith("**Source B: internal ledger**")
+    assert first.startswith("**Filing (Source A)**") and second.startswith("**Ledger (Source B)**")
     assert "rq-amount" in first and "rq-amount" in second
 
 
@@ -322,3 +323,13 @@ async def test_model_text_is_shown_as_text_not_markdown(tmp_path, db):
     await queued(tmp_path, db, changed(income=row("Operating income :red-badge[x] **b**", "1950")))
     shown = " ".join(markdown.value for markdown in start().markdown)
     assert "\\:red-badge\\[x\\] \\*\\*b\\*\\*" in shown
+
+
+async def test_the_queue_reads_in_plain_words(tmp_path, db):
+    await queued(tmp_path, db)
+    at = start()
+    text = " ".join([markdown(at), *captions(at), *(b.label for b in at.tabs[1].button)])
+    for old in ("PROVISIONAL", "Source A: SEC filing", "Source B: internal ledger", "Normalized", "Approve Source"):
+        assert old not in text, old
+    assert "Approve the filing (Source A)" in text and "Approve the ledger (Source B)" in text
+    assert "uses the value from the filing (Source A)" in text

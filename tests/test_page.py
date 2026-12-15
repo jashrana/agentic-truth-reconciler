@@ -51,12 +51,12 @@ def test_headline_figures_come_from_the_report():
     shown = html()
     accuracy, base = REPORT["accuracy"], REPORT["baseline"]
     assert f"{accuracy['correct']}/{accuracy['total']}" in shown
-    assert f"{base['accuracy']['correct']}/{base['accuracy']['total']}" in shown
+    assert f"{base['accuracy']['correct']} of {base['accuracy']['total']} questions answered correctly" in shown
     found, single = REPORT["detection"], base["detection"]
     assert f"{found['detected']}/{found['dirty']}" in shown
-    assert f"{found['false_alarms']}/{found['clean']}" in shown
-    assert f"{single['detected']}/{single['dirty']}" in shown
-    assert f"{single['false_alarms']}/{single['clean']}" in shown
+    assert f"{found['false_alarms']} of {found['clean']} cases without a planted error" in shown
+    assert f"{single['detected']} of {found['dirty']} planted errors caught" in shown
+    assert f"{single['false_alarms']} of {found['clean']} false alarms" in shown
 
 
 def tile_of(shown: str, name: str) -> str:
@@ -74,27 +74,30 @@ def test_the_accuracy_tile_gives_both_comparisons_at_equal_weight():
     n = len(big["cases"])
     accuracy = REPORT["accuracy"]
     assert figures(tile) == [f"{accuracy['correct']}/{accuracy['total']}", f"{big['correct']}/{n}"]
-    assert f"{baseline['correct']}/{n}" in tile and f"All {accuracy['total']} cases" in tile
-    assert f"The {n} same-model cases" in tile
+    assert f"{baseline['correct']} of {n} answered correctly" in tile
+    assert f"{accuracy['correct']} of {accuracy['total']} questions answered correctly" in tile
+    assert f"the {n} questions that used one model" in tile
 
 
 def test_the_accuracy_tile_has_one_figure_for_a_single_model_run():
     tile = tile_of(html(only_one_model(REPORT)), "accuracy")
-    assert len(figures(tile)) == 1 and "same-model" not in tile
+    assert len(figures(tile)) == 1 and "used one model" not in tile
 
 
 def test_cost_is_two_labelled_figures_and_says_retrieval_is_unpriced():
     tile = tile_of(html(), "cost")
     ours, theirs = REPORT["performance"]["cost_usd"], REPORT["baseline"]["cost_usd"]
     assert figures(tile) == [f"${ours:.2f}", f"${theirs:.2f}"]
-    assert tile.index(">Pipeline<") < tile.index(">Single-prompt baseline<")
+    assert tile.index(">Our system<") < tile.index(">One-prompt baseline<")
     assert tile.count(f"${ours:.2f}") == 1
-    assert f"Excludes {RETRIEVAL['toc_calls']['recorded']} table-of-contents retrieval calls" in tile
+    assert f"Excludes {RETRIEVAL['toc_calls']['recorded']} model calls that read tables of contents" in tile
 
 
 def test_caught_errors_and_false_alarms_sit_in_one_tile():
     tile = re.search(r'<article class="tile" id="detection">.*?</article>', html(), re.DOTALL)[0]
-    assert "planted errors caught" in tile and "false alarms on clean cases" in tile
+    found = REPORT["detection"]
+    assert "planted errors caught by our system" in tile
+    assert f"{found['false_alarms']} of {found['clean']} cases without a planted error wrongly flagged" in tile
 
 
 def test_every_headline_tile_carries_one_caveat():
@@ -118,7 +121,7 @@ def test_the_page_wide_caveats_come_before_any_number():
 
 def test_the_model_caveat_and_split_line_vanish_for_a_single_model_run():
     shown = html(only_one_model(REPORT))
-    assert "different model" not in shown and "same-model" not in shown
+    assert "different model" not in shown and "used one model" not in shown
 
 
 def test_every_caveat_in_the_report_is_covered_by_the_page():
@@ -167,7 +170,7 @@ def test_the_head_describes_the_page_and_avoids_a_favicon_request():
 def test_bars_are_html_rows_labelled_directly_and_outlined():
     chart = re.search(r'<figure id="pipeline-vs-baseline".*?</figure>', html(), re.DOTALL)[0]
     assert "<svg" not in chart
-    assert chart.index(">Pipeline<") < chart.index(">Baseline<")
+    assert chart.index(">Our system<") < chart.index(">One-prompt baseline<")
     assert "background:#2a6f97" in chart and "background:#c9a227" in chart
     assert f"{100 * REPORT['accuracy']['correct'] / REPORT['accuracy']['total']:.1f}%" in chart
 
@@ -213,8 +216,8 @@ def test_retrieval_is_ranked_by_mrr_and_the_toc_row_is_an_upper_bound():
     scores = [float(re.search(r'class="value">([\d.]+)<', row)[1]) for row in rows]
     assert scores == sorted(scores, reverse=True)
     assert len(scores) == len([m for m in RETRIEVAL["methods"].values() if m])
-    assert "upper bound" in rows[0] and "table-of-contents" in rows[0]
-    assert retrieval().count("upper bound") == 1
+    assert "best case" in rows[0] and "table-of-contents" in rows[0].lower()
+    assert retrieval().count("best case") == 1
 
 
 def test_retrieval_bars_are_neutral_so_steel_and_ochre_stay_the_pipeline_pair():
@@ -224,7 +227,7 @@ def test_retrieval_bars_are_neutral_so_steel_and_ochre_stay_the_pipeline_pair():
     assert "var(--steel)" not in bar and "var(--ochre)" not in bar and "border:1px solid var(--ink)" in bar
 
 
-def test_retrieval_lists_every_method_beside_its_caveat_and_defines_terms_before_the_table():
+def test_retrieval_lists_every_method_beside_its_caveat_and_keeps_a_short_glossary_under_the_table():
     shown = html()
     for scores in RETRIEVAL["methods"].values():
         assert f"{scores['mrr_at_5']:.3f}" in shown
@@ -232,9 +235,13 @@ def test_retrieval_lists_every_method_beside_its_caveat_and_defines_terms_before
     assert "developed against these same filings" in section_html
     terms = re.findall(r"<dt>(.*?)</dt>", section_html)
     assert terms == ["MRR@5", "NDCG@5", "Recall@5", "Gold pages"]
-    assert section_html.index("<dt>Gold pages") < section_html.index("<table>")
-    for meaning in ("Keyword matching.", "A vector database.", "reads a table of contents and picks"):
-        assert section_html.index(meaning) > section_html.index("<table>")
+    assert section_html.index("<dt>Gold pages") > section_html.index("</table>")
+    for meaning in ("Matches the words in the question.", "vector database", "reads a table of contents and picks"):
+        assert section_html.index(meaning) < section_html.index("</table>")
+    assert sum(len(m) for _, m in page._GLOSS) < 250
+    heads = re.findall(r"<th>(.*?)</th>", section_html)
+    assert heads == ["Method", *page.RETRIEVAL_COLUMNS]
+    assert all("(" in h for h in heads[1:]) and heads[1].startswith("Right page ranked first")
     note = re.search(r'<tr class="note">.*?</tr>', section_html, re.DOTALL)[0]
     assert "developed against these same filings" in note
     rows = section_html.split('<tr class="note">')[0]
@@ -243,20 +250,67 @@ def test_retrieval_lists_every_method_beside_its_caveat_and_defines_terms_before
 
 def test_the_dirty_split_is_explained():
     section = re.search(r'<section id="divergence">.*?</section>', html(), re.DOTALL)[0]
-    assert "we planted an error" in section
+    assert "we planted an error" in section and "cases with a planted error" in section
+    assert "cases without one" in section and "dirty" not in section and "clean split" not in section
 
 
-def test_each_verdict_is_named_with_its_meaning_not_just_coloured():
+def test_the_labels_are_the_agreed_plain_words():
+    assert {k: page.LABELS[k] for k in page.VERDICTS} == {
+        "SOURCE_CONFLICT": "Real disagreement",
+        "CONFIRMED_MATCH": "Sources agree",
+        "SILENT_OMISSION": "Missing from the ledger",
+        "SCHEMA_DRIFT": "Same fact, different label",
+    }
+    assert page.LABELS["pipeline"] == "Our system" and page.LABELS["baseline"] == "One-prompt baseline"
+    assert page.LABELS["quote_check"] == "Quote check"
+    assert page.LABELS["planted"] == "cases with a planted error" and page.LABELS["clean"] == "cases without one"
+    assert page.LABELS["provisional"] == "Provisional (waiting for a person)"
+    assert (page.LABELS["source_a"], page.LABELS["source_b"]) == ("Filing (Source A)", "Ledger (Source B)")
+    assert page.LABELS["precision"] == "Flagged and correct (precision)"
+    assert page.LABELS["recall"] == "Real ones found (recall)" and page.LABELS["f1"] == "Balance of both (F1)"
+    assert page.LABELS["baseline_means"] == "the same model given a single prompt"
+    assert page.LABELS["quote_check_means"] == "quote found word for word in the source"
+
+
+def test_each_verdict_shows_its_plain_label_then_its_code_name_small_and_its_meaning():
     shown = html()
     for name, meaning in page.VERDICTS.items():
-        assert f">{name}<" in shown and meaning in shown
+        assert f'{page.LABELS[name]} <small class="code">{name}</small>' in shown and meaning in shown
+
+
+def test_the_score_table_uses_the_plain_column_names():
+    heads = re.findall(r"<th>(.*?)</th>", section(html(), "divergence"))
+    assert heads[1:4] == [page.LABELS[k] for k in ("precision", "recall", "f1")]
+    assert "Precision" not in section(html(), "divergence")
+
+
+def test_baseline_and_quote_check_are_defined_once_in_the_terms_line():
+    shown = html()
+    terms = re.search(r'<p class="terms">.*?</p>', shown, re.DOTALL)[0]
+    assert shown.count(page.LABELS["baseline_means"]) == 1 and page.LABELS["baseline_means"] in terms
+    assert shown.count(page.LABELS["quote_check_means"]) == 1 and page.LABELS["quote_check_means"] in terms
+    assert shown.index(terms) < shown.index('class="tiles"')
+
+
+def visible(shown: str) -> str:
+    return re.sub(r"\s+", " ", re.sub(r"<style>.*?</style>|<[^>]+>", " ", shown, flags=re.DOTALL))
+
+
+def test_no_old_jargon_is_left_in_the_page_text():
+    text = visible(html())
+    for old in ("Pipeline", "Baseline", "Single-prompt", "Grounding", "grounding", "dirty", "clean split", "PROVISIONAL",
+                "Precision", "Support"):
+        assert not re.search(rf"\b{old}\b", text), old
+    assert not re.search(r"Recall(?!@)", text)
+    assert not re.search(r"(?<!filing \()(?<!filing, )Source A|(?<!ledger \()Source B", text, re.IGNORECASE)
+    assert "Our system" in text and "One-prompt baseline" in text and "Quote check" in text
 
 
 def test_the_trace_shows_both_sources_their_quotes_and_the_provisional_answer():
     section = re.search(r'<section id="trace">.*?</section>', html(), re.DOTALL)[0]
-    assert section.index("Source A") < section.index("Source B")
+    assert section.index("Filing (Source A)") < section.index("Ledger (Source B)")
     for fragment in ("65,398", "62,789", "ACME_10K_FILING", "ACME_10K_LEDGER", "Total net sales",
-                     "Page 66", "not recorded", "SOURCE_CONFLICT", "A person decides", "1.3314", "1.33"):
+                     "Page 66", "not recorded", "Real disagreement", "SOURCE_CONFLICT", "A person decides", "1.3314", "1.33"):
         assert fragment in section, fragment
     assert "4.0%" in section
 
@@ -265,13 +319,13 @@ def test_the_trace_states_the_question_and_the_formula_in_mono():
     section_html = section(html(), "trace")
     assert page._e(TRACE["question"]) in section_html
     assert f"<code>{page._e(TRACE['formula'])}</code>" in section_html
-    assert section_html.index(page._e(TRACE["question"])) < section_html.index("Source A")
+    assert section_html.index(page._e(TRACE["question"])) < section_html.index("Filing (Source A)")
 
 
 def test_the_trace_shows_the_provisional_state_as_ink_with_a_dashed_outline_and_an_hourglass():
     section_html = section(html(), "trace")
     badge = re.search(r'<span class="badge provisional">.*?</span>', section_html, re.DOTALL)[0]
-    assert "PROVISIONAL" in badge and "<svg" in badge and 'aria-hidden="true"' in badge
+    assert "Provisional (waiting for a person)" in badge and "<svg" in badge and 'aria-hidden="true"' in badge
     rule = re.search(r"\.provisional\{[^}]*\}", page._STYLE)[0]
     assert "dashed" in rule and "var(--ink)" in rule
     assert page._STYLE.count("dashed") == 1
@@ -324,3 +378,10 @@ def test_the_committed_page_is_up_to_date():
     truth = next(c["truth"] for c in REPORT["per_case"] if c["case_id"] == page.TRACE_CASE)
     expected = page.build(REPORT, RETRIEVAL, page.replay_trace(page.TRACE_CASE, truth))
     assert committed.read_text(encoding="utf-8") == expected
+
+
+def test_the_models_table_names_roles_in_plain_words_and_counts_questions():
+    models = section(html(), "models")
+    assert "Our system" in models and "One-prompt baseline" in models
+    assert re.findall(r"<th>(.*?)</th>", models) == ["Role", "Model", "Questions", "Answered correctly"]
+    assert re.search(r"\d+ of \d+", models)

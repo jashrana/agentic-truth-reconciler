@@ -25,10 +25,35 @@ REPO = "https://github.com/jashrana/agentic-truth-reconciler"
 TRACE_CASE = "financebench_id_04412"  # a recorded conflict the pipeline resolved correctly
 UNSCORABLE = 2  # cases whose printed answer no exact value can match; see report.md
 
+# Display words only: enum values, JSON keys and code keep their names. Plain label first, the code name small beside it.
+LABELS = {
+    "SOURCE_CONFLICT": "Real disagreement",
+    "CONFIRMED_MATCH": "Sources agree",
+    "SILENT_OMISSION": "Missing from the ledger",
+    "SCHEMA_DRIFT": "Same fact, different label",
+    "pipeline": "Our system",
+    "baseline": "One-prompt baseline",
+    "baseline_means": "the same model given a single prompt",
+    "quote_check": "Quote check",
+    "quote_check_means": "quote found word for word in the source",
+    "planted": "cases with a planted error",
+    "clean": "cases without one",
+    "provisional": "Provisional (waiting for a person)",
+    "source_a": "Filing (Source A)",
+    "source_b": "Ledger (Source B)",
+    "precision": "Flagged and correct (precision)",
+    "recall": "Real ones found (recall)",
+    "f1": "Balance of both (F1)",
+    "support": "Examples scored (support)",
+    "mrr_at_5": "Right page ranked first (MRR@5)",
+    "ndcg_at_5": "Credit for ranking it high (NDCG@5)",
+    "recall_at_5": "Right page in the top five (Recall@5)",
+}
+RETRIEVAL_COLUMNS = tuple(LABELS[k] for k in ("mrr_at_5", "ndcg_at_5", "recall_at_5"))
 # name -> meaning. Colour carries a verdict and nothing else.
 VERDICTS = {
-    "CONFIRMED_MATCH": "The sources agree.",
-    "SOURCE_CONFLICT": "The sources disagree beyond 0.5%. A person decides.",
+    "CONFIRMED_MATCH": "Both sources give the same number, within 0.5%.",
+    "SOURCE_CONFLICT": "The sources disagree by more than 0.5%. A person decides.",
     "SILENT_OMISSION": "The ledger is missing a line the filing has.",
     "SCHEMA_DRIFT": "Same fact under another label, period or unit scale.",
 }
@@ -40,12 +65,12 @@ _COLOURS = {
 }
 # key -> (name, what it does). The meaning sits in the row, so nothing is defined after it is used.
 _METHODS = {
-    "flat_bm25": ("Flat BM25, raw question", "Keyword matching."),
-    "helix_dense": ("HelixDB dense vector", "A vector database. Ranks by meaning."),
-    "helix_hybrid": ("HelixDB hybrid (vector + BM25)", "A vector database. Mixes meaning and keywords."),
+    "flat_bm25": ("Keyword search (BM25)", "Matches the words in the question."),
+    "helix_dense": ("Meaning-based search (HelixDB vectors)", "Matches by meaning, using a vector database."),
+    "helix_hybrid": ("Keyword and meaning search (HelixDB hybrid)", "Mixes both, using a vector database."),
     "stair_toc": (
-        "STAIR-inspired table-of-contents selection",
-        "A language model reads a table of contents and picks the sections to open.",
+        "Table-of-contents selection (STAIR-inspired)",
+        "A language model reads a table of contents and picks which sections to open.",
     ),
 }
 UPPER_BOUND = "stair_toc"  # tuned on these filings with no holdout, so it is the ceiling, not a typical score
@@ -59,10 +84,10 @@ _UNITS = {
     "COUNT": "count",
 }
 _GLOSS = (
-    ("MRR@5", "How high the right page ranks among the top five results. 1.0 means it is always first."),
-    ("NDCG@5", "The same idea, giving more credit to higher ranks."),
-    ("Recall@5", "How often the right page appears in the top five at all."),
-    ("Gold pages", "The pages where a person marked the evidence for each question."),
+    ("MRR@5", "1.0 means the right page is always ranked first."),
+    ("NDCG@5", "Like MRR@5, with more credit for higher ranks."),
+    ("Recall@5", "Share of questions where the right page is in the top five."),
+    ("Gold pages", "The pages a person marked as the evidence."),
 )
 # A phrase in a report.md caveat -> the page caveats that cover it. A test fails if the report
 # gains a caveat that no page caveat covers.
@@ -117,24 +142,25 @@ def caveats(report: dict, retrieval: dict) -> dict[str, str]:
         small, large = split[0][0], split[-1][0]
         if len(split) == 2:
             notes["models"] = (
-                f"{small} of the {total} cases ran on a different model from the other {large}; "
-                f"the {large} same-model cases are the fairer comparison."
+                f"{small} of the {total} questions ran on a different model from the other {large}; "
+                f"the {large} questions that used one model are the fairer comparison."
             )
         else:
             notes["models"] = "The cases did not all run on the same model, so compare within one model."
     notes |= {
         "ceiling": (
             "Two reference answers are rounded so coarsely that even the exact value fails the match, "
-            f"so a perfect run scores {total - UNSCORABLE}/{total}."
+            f"so a perfect run answers {total - UNSCORABLE} of {total} questions correctly."
         ),
         "per_type": (
-            f"{min(supports)}-{max(supports)} cases per error type, so one miss moves recall by more "
-            "than 10 points."
+            f"Only {min(supports)}-{max(supports)} examples per verdict, so one miss moves the "
+            "\"real ones found\" (recall) score by more than 10 points."
         ),
-        "unpriced": f"Excludes {retrieval['toc_calls']['recorded']} table-of-contents retrieval calls.",
+        "unpriced": f"Excludes {retrieval['toc_calls']['recorded']} model calls that read tables of contents to find pages.",
         "grounding": (
-            "Grounding checks that the quote is in the source, not that the value was read correctly. "
-            f"That is scored separately: {_fraction(report['extraction'], 'correct', 'total')} claims."
+            "The quote check confirms the quote is in the source, not that the number was read correctly. "
+            f"That is scored separately: {report['extraction']['correct']} of {report['extraction']['total']} "
+            "values read correctly."
         ),
         "gold": "The correct line items and formulas were drafted by Claude and reviewed by a person.",
         "rounding": (
@@ -182,25 +208,36 @@ def _tiles(report: dict, notes: dict) -> str:
     accuracy, base = report["accuracy"], report["baseline"]
     found, single = report["detection"], base["detection"]
     ground, perf = report["grounding"], report["performance"]
+    ours, theirs = LABELS["pipeline"], LABELS["baseline"]
     accuracy_groups = [
         (
             _fraction(accuracy, "correct", "total"),
             [
-                f"All {accuracy['total']} cases: {_percent(accuracy['correct'], accuracy['total'])} answered correctly",
                 (
-                    "Single-prompt baseline (one model, no pipeline): "
-                    f"{_fraction(base['accuracy'], 'correct', 'total')} "
-                    f"({_percent(base['accuracy']['correct'], base['accuracy']['total'])})"
+                    f"{ours}: {accuracy['correct']} of {accuracy['total']} questions answered correctly "
+                    f"({_percent(accuracy['correct'], accuracy['total'])})"
+                ),
+                (
+                    f"{theirs}: {base['accuracy']['correct']} of {base['accuracy']['total']} questions "
+                    f"answered correctly ({_percent(base['accuracy']['correct'], base['accuracy']['total'])})"
                 ),
             ],
         )
     ]
     if split := _model_split(report):
-        cases, ours, theirs = split[-1]
-        accuracy_groups.append((f"{ours}/{cases}", [f"The {cases} same-model cases", f"Baseline: {theirs}/{cases}"]))
+        cases, mine, other = split[-1]
+        accuracy_groups.append(
+            (
+                f"{mine}/{cases}",
+                [
+                    f"{ours} on the {cases} questions that used one model: {mine} of {cases} answered correctly",
+                    f"{theirs}: {other} of {cases} answered correctly",
+                ],
+            )
+        )
     return "".join(
         [
-            _tile("accuracy", "Answer accuracy", accuracy_groups, notes["ceiling"]),
+            _tile("accuracy", "Questions answered correctly", accuracy_groups, notes["ceiling"]),
             _tile(
                 "detection",
                 "Planted errors",
@@ -208,11 +245,14 @@ def _tiles(report: dict, notes: dict) -> str:
                     (
                         _fraction(found, "detected", "dirty"),
                         [
-                            "planted errors caught",
-                            f"{_fraction(found, 'false_alarms', 'clean')} false alarms on clean cases",
+                            f"planted errors caught by {ours.lower()}",
                             (
-                                f"Baseline: {_fraction(single, 'detected', 'dirty')} caught, "
-                                f"{_fraction(single, 'false_alarms', 'clean')} false alarms"
+                                f"{found['false_alarms']} of {found['clean']} cases without a planted error "
+                                "wrongly flagged (false alarms)"
+                            ),
+                            (
+                                f"{theirs}: {single['detected']} of {found['dirty']} planted errors caught, "
+                                f"{single['false_alarms']} of {found['clean']} false alarms"
                             ),
                         ],
                     )
@@ -221,22 +261,22 @@ def _tiles(report: dict, notes: dict) -> str:
             ),
             _tile(
                 "cost",
-                "Cost at list price",
+                "Estimated cost of the whole run, at list price (USD)",
                 [
-                    (f"${perf['cost_usd']:.2f}", ["Pipeline"]),
-                    (f"${base['cost_usd']:.2f}", ["Single-prompt baseline"]),
+                    (f"${perf['cost_usd']:.2f}", [ours]),
+                    (f"${base['cost_usd']:.2f}", [theirs]),
                 ],
                 notes["unpriced"],
             ),
             _tile(
                 "grounding",
-                "Quote grounding",
+                LABELS["quote_check"],
                 [
                     (
                         f"{ground['first_attempt']:.1%}",
                         [
-                            "of quotes found verbatim in the source on the first try",
-                            f"{ground['after_retry']:.1%} after one retry ({ground['claims']} claims)",
+                            f"of {ground['claims']} quotes found word for word in the source on the first try",
+                            f"{ground['after_retry']:.1%} after one retry",
                         ],
                     )
                 ],
@@ -248,7 +288,10 @@ def _tiles(report: dict, notes: dict) -> str:
 
 def _badge(kind: str) -> str:
     text, tint = _COLOURS[kind]
-    return f'<span class="badge" style="color:{text};background:{tint};border-color:{text}">{kind}</span>'
+    return (
+        f'<span class="badge" style="color:{text};background:{tint};border-color:{text}">'
+        f'{LABELS[kind]} <small class="code">{kind}</small></span>'
+    )
 
 
 # "Provisional" is a state, not a verdict: ink, dashed outline, hourglass, no status colour.
@@ -257,7 +300,7 @@ HOURGLASS = (
     '<path d="M1 1h8M1 12h8M2 1c0 3.5 6 3.5 6 5.5S2 9.5 2 12M8 1c0 3.5-6 3.5-6 5.5s6 3 6 5.5" '
     'fill="none" stroke="currentColor" stroke-width="1.3"/></svg>'
 )
-_PROVISIONAL = f'<span class="badge provisional">{HOURGLASS}PROVISIONAL</span>'
+_PROVISIONAL = f'<span class="badge provisional">{HOURGLASS}{LABELS["provisional"]}</span>'
 
 
 def _amount(side: dict) -> str:
@@ -278,15 +321,15 @@ def _trace_section(trace: dict) -> str:
     return (
         '<section id="trace"><h2>One conflict, step by step</h2>'
         f"<p>From the recorded run: case <code>{_e(trace['case_id'])}</code>, line item "
-        f"<code>{_e(trace['key'])}</code>. The pipeline asked each source for this number and kept the "
+        f"<code>{_e(trace['key'])}</code>. Our system asked each source for this number and kept the "
         "quote it came from.</p>"
         f'<p class="question">{_e(trace["question"])}</p>'
         f"<p>The plan computes <code>{_e(trace['formula'])}</code> from the line items it extracts.</p>"
-        f'<div class="pair">{_source("Source A: SEC filing", trace["a"])}'
-        f'{_source("Source B: internal ledger", trace["b"])}</div>'
-        f'<p class="verdict">{_badge("SOURCE_CONFLICT")} The values differ by {gap:.1%} of Source A. '
+        f'<div class="pair">{_source(LABELS["source_a"], trace["a"])}'
+        f'{_source(LABELS["source_b"], trace["b"])}</div>'
+        f'<p class="verdict">{_badge("SOURCE_CONFLICT")} The values differ by {gap:.1%} of the filing\'s value. '
         f"{_e(VERDICTS['SOURCE_CONFLICT'])}</p>"
-        f"<p>Until a person resolves it, the answer is {_PROVISIONAL} and uses Source A's value: "
+        f"<p>Until a person resolves it, the answer is {_PROVISIONAL} and uses the value from the filing (Source A): "
         f"<strong>{_e(trace['answer'])}</strong>. FinanceBench's reference answer is "
         f"<strong>{_e(trace['reference'])}</strong>.</p></section>"
     )
@@ -295,10 +338,10 @@ def _trace_section(trace: dict) -> str:
 def _bar_chart(report: dict) -> str:
     base = report["baseline"]
     metrics = (
-        ("Answer accuracy (higher is better)", report["accuracy"], base["accuracy"], "correct", "total"),
+        ("Questions answered correctly (higher is better)", report["accuracy"], base["accuracy"], "correct", "total"),
         ("Planted errors caught (higher is better)", report["detection"], base["detection"], "detected", "dirty"),
         (
-            "False alarms on clean cases (lower is better)",
+            "False alarms on cases without a planted error (lower is better)",
             report["detection"],
             base["detection"],
             "false_alarms",
@@ -308,16 +351,16 @@ def _bar_chart(report: dict) -> str:
     rows = []
     for title, ours, theirs, part, whole in metrics:
         rows.append(f'<p class="metric-title">{_e(title)}</p>')
-        for name, counts, colour in (("Pipeline", ours, PIPELINE), ("Baseline", theirs, BASELINE)):
+        for name, counts, colour in ((LABELS["pipeline"], ours, PIPELINE), (LABELS["baseline"], theirs, BASELINE)):
             share = 100 * counts[part] / counts[whole]
             # The bar's full length leaves 8rem of the track free, so its value always fits after it.
             rows.append(
                 f'<div class="bar-row"><span class="who">{name}</span><span class="track">'
                 f'<span class="fill" style="width:calc((100% - 8rem) * {share / 100:.3f});background:{colour}"></span>'
-                f'<span class="val">{share:.1f}% ({counts[part]}/{counts[whole]})</span></span></div>'
+                f'<span class="val">{share:.1f}% ({counts[part]} of {counts[whole]})</span></span></div>'
             )
     return (
-        '<figure id="pipeline-vs-baseline"><figcaption class="sr">Pipeline against single-prompt baseline, '
+        '<figure id="pipeline-vs-baseline"><figcaption class="sr">Our system against the one-prompt baseline, '
         f"as a percentage of cases</figcaption>{''.join(rows)}</figure>"
     )
 
@@ -329,20 +372,21 @@ def _divergence_section(report: dict) -> str:
         cells = "".join(
             _td(label, text)
             for label, text in (
-                ("Precision", f"{scores['precision']:.2f}"),
-                ("Recall", f"{scores['recall']:.2f}"),
-                ("F1", f"{scores['f1']:.2f}"),
-                ("Support", str(scores["support"])),
+                (LABELS["precision"], f"{scores['precision']:.2f}"),
+                (LABELS["recall"], f"{scores['recall']:.2f}"),
+                (LABELS["f1"], f"{scores['f1']:.2f}"),
+                (LABELS["support"], str(scores["support"])),
             )
         )
         rows.append(f'<tr><th scope="row">{_badge(kind)}<br><span class="meaning">{_e(meaning)}</span></th>{cells}</tr>')
     detection = report["detection"]
-    table = _table("Scores by verdict", ["Verdict", "Precision", "Recall", "F1", "Support"], rows)
+    heads = ["Verdict", *(LABELS[k] for k in ("precision", "recall", "f1", "support"))]
+    table = _table("Scores by verdict", heads, rows)
     return (
         '<section id="divergence"><h2>Classifying the disagreements</h2>'
-        "<p>Every reconciled line gets exactly one verdict, decided by code. The dirty split is the "
-        f"{detection['dirty']} cases where we planted an error in the ledger on purpose; the clean split "
-        f"is the {detection['clean']} where we did not. Scores are on the dirty split.</p>"
+        "<p>Every reconciled line gets exactly one verdict, decided by plain code, not by a model. Scores are on "
+        f"the {detection['dirty']} {LABELS['planted']}, where we planted an error in the ledger on purpose. "
+        f"The other {detection['clean']} are {LABELS['clean']}: the control.</p>"
         f"{table}</section>"
     )
 
@@ -352,7 +396,7 @@ def _retrieval_section(retrieval: dict, note: str) -> str:
     ranked = sorted(((k, s) for k, s in retrieval["methods"].items() if s), key=lambda m: -m[1]["mrr_at_5"])
     for key, scores in ranked:
         name, meaning = _METHODS[key]
-        tag = ' <span class="tag">upper bound</span>' if key == UPPER_BOUND else ""
+        tag = ' <span class="tag">best case, not typical</span>' if key == UPPER_BOUND else ""
         bar = (
             f'<span class="bar" style="width:{scores["mrr_at_5"] * 80:.1f}%"></span>'
             f'<span class="value">{scores["mrr_at_5"]:.3f}</span>'
@@ -360,33 +404,42 @@ def _retrieval_section(retrieval: dict, note: str) -> str:
         ndcg, recall = f"{scores['ndcg_at_5']:.3f}", f"{scores['recall_at_5']:.3f}"
         rows.append(
             f'<tr><th scope="row">{_e(name)}{tag}<br><span class="meaning">{_e(meaning)}</span></th>'
-            f'{_td("MRR@5", bar, " class=barcell")}{_td("NDCG@5", ndcg)}{_td("Recall@5", recall)}</tr>'
+            f'{_td(RETRIEVAL_COLUMNS[0], bar, " class=barcell")}{_td(RETRIEVAL_COLUMNS[1], ndcg)}'
+            f"{_td(RETRIEVAL_COLUMNS[2], recall)}</tr>"
         )
         if key == UPPER_BOUND:  # the caveat sits right under the score it qualifies
             caveat = f'<p class="caveat">{_e(note)}</p>'
             rows.append(f'<tr class="note">{_td("Caveat", caveat, " colspan=4")}</tr>')
-    table = _table("Retrieval scores by method", ["Method", "MRR@5", "NDCG@5", "Recall@5"], rows)
+    table = _table("Retrieval scores by method", ["Method", *RETRIEVAL_COLUMNS], rows)
     terms = "".join(f"<dt>{_e(term)}</dt><dd>{_e(meaning)}</dd>" for term, meaning in _GLOSS)
     return (
         '<section id="retrieval"><h2>Finding the evidence page</h2>'
-        f"<p>Every page of each filing is ranked against its question: {retrieval['cases']} cases, "
-        f"{retrieval['filings']} filings. Retrieval is measured on its own; the pipeline is handed "
-        f'the gold pages.</p><dl class="gloss">{terms}</dl>{table}</section>'
+        f"<p>For each of the {retrieval['cases']} questions, every page of the company's filing "
+        f"({retrieval['filings']} filings in all) is ranked by how likely it holds the answer. This step is "
+        f"measured on its own; our system is handed the evidence pages directly.</p>"
+        f'{table}<dl class="gloss">{terms}</dl></section>'
     )
+
+
+_ROLES = {
+    "planner": f"{LABELS['pipeline']}: planner",
+    "worker": f"{LABELS['pipeline']}: worker",
+    "baseline": LABELS["baseline"],
+}
 
 
 def _models_section(report: dict) -> str:
     rows = []
     for role, by_model in report["models"].items():
         for model, found in by_model.items():
-            right = f"{found['correct']}/{len(found['cases'])}" if "correct" in found else "-"
+            right = f"{found['correct']} of {len(found['cases'])}" if "correct" in found else "-"
             cells = (
                 _td("Model", f"<code>{_e(model)}</code>")
-                + _td("Cases", str(len(found["cases"])))
-                + _td("Correct", right)
+                + _td("Questions", str(len(found["cases"])))
+                + _td("Answered correctly", right)
             )
-            rows.append(f'<tr><th scope="row">{_e(role.capitalize())}</th>{cells}</tr>')
-    table = _table("Models used", ["Role", "Model", "Cases", "Correct"], rows)
+            rows.append(f'<tr><th scope="row">{_e(_ROLES.get(role, role.capitalize()))}</th>{cells}</tr>')
+    table = _table("Models used", ["Role", "Model", "Questions", "Answered correctly"], rows)
     return f'<section id="models"><h2>Models used</h2>{table}</section>'
 
 
@@ -423,7 +476,7 @@ h1{font-size:31px;padding-top:40px}h2{font-size:25px;margin:48px 0 12px}h3{font-
 p{max-width:68ch;margin:8px 0}
 a{color:var(--link)}code,pre,.meaning{font-family:var(--mono);font-size:14px}
 .meaning{font-family:var(--sans);font-weight:400;color:var(--muted);font-size:13px}
-.lead{font-size:20px;margin-top:12px}.meta,.caveat{color:var(--muted);font-size:13px}.meta{max-width:none}
+.lead{font-size:20px;margin-top:12px}.meta,.caveat,.terms{color:var(--muted);font-size:13px}.meta{max-width:none}
 .frame{border-left:3px solid var(--ink);padding-left:12px;margin:24px 0 0;max-width:80ch}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px;margin-top:24px}
 .tile{padding-top:12px;border-top:2px solid var(--ink)}
@@ -443,7 +496,7 @@ white-space:pre-wrap;overflow-wrap:anywhere}
 .question{max-width:68ch;border-left:3px solid var(--rule);padding-left:12px}
 figure{margin:0;max-width:860px}.sr{position:absolute;left:-9999px}
 .metric-title{font-weight:600;margin:20px 0 4px}
-.bar-row{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:8px;align-items:center;margin:6px 0}
+.bar-row{display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:8px;align-items:center;margin:6px 0}
 .who{font-size:14px}.track{display:flex;align-items:center;gap:8px;padding-left:4px;border-left:1px solid var(--control)}
 .fill{flex:none;height:24px;border:1px solid var(--ink);min-width:2px}
 .val{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -451,7 +504,8 @@ table{border-collapse:collapse;width:100%;max-width:860px;margin:12px 0}
 th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--rule);vertical-align:top;
 font-variant-numeric:tabular-nums}
 thead th{font-size:13px;color:var(--muted);border-bottom:1px solid var(--control)}
-.badge{display:inline-block;border:1px solid;border-radius:4px;padding:1px 8px;font:400 13px var(--mono)}
+.badge{display:inline-block;border:1px solid;border-radius:4px;padding:1px 8px;font:400 13px var(--sans)}
+.badge small{font:400 11px var(--mono);opacity:.85}
 .provisional{border-style:dashed;border-color:var(--ink);color:var(--ink)}.provisional svg{margin-right:6px}
 .tag{display:inline-block;border:1px solid var(--ink);border-radius:4px;padding:0 6px;font-size:13px;font-weight:400}
 .barcell{width:42%;white-space:nowrap}.bar{display:inline-block;height:14px;background:var(--control);
@@ -461,7 +515,7 @@ border:1px solid var(--ink);vertical-align:middle;margin-right:8px}
 footer{margin-top:56px;padding-bottom:40px;color:var(--muted);font-size:13px}
 footer p:first-child{border-top:1px solid var(--rule);padding-top:16px;max-width:none}
 @media(max-width:600px){.pair{grid-template-columns:1fr}
-.bar-row{grid-template-columns:5rem minmax(0,1fr)}
+.bar-row{grid-template-columns:7rem minmax(0,1fr)}
 table,tbody,tr,th,td{display:block;width:auto}thead{position:absolute;left:-9999px}
 tr{border-bottom:1px solid var(--rule);padding:8px 0}th,td{border:0;padding:2px 12px}
 td::before{content:attr(data-label);display:block;color:var(--muted);font-size:13px}
@@ -476,21 +530,23 @@ def build(report: dict, retrieval: dict, trace: dict) -> str:
     when = recorded["first"] if recorded["first"] == recorded["last"] else f"{recorded['first']} to {recorded['last']}"
     frame = " ".join(_e(notes[name]) for name in ("synthetic", "models") if name in notes)
     description = (
-        f"Recorded {report['cases']}-case FinanceBench benchmark of a multi-source reconciliation engine: "
-        "answer accuracy, planted-error detection, cost and the limits of each number."
+        f"Recorded results of a system that checks financial facts against two sources, on {report['cases']} "
+        "FinanceBench questions: accuracy, planted-error detection, cost and the limits of each number."
     )
     body = f"""<header>
 <h1>Agentic Truth Reconciler</h1>
-<p class="lead">A reconciliation engine for financial facts. It plans the line items a question
-needs, extracts each from two sources with a page-cited verbatim quote, lets code rather than a model
-classify every disagreement, and sends real conflicts to a person.</p>
-<p class="meta">Recorded run of {_e(report['cases'])} FinanceBench cases, {_e(when)}. Replays offline with no API key.</p>
+<p class="lead">Checks a financial fact against two sources. For each question it works out which numbers
+it needs, pulls each one from both sources with a word-for-word quote and its page, lets plain code (not the
+model) judge whether the sources agree, and sends real disagreements to a person.</p>
+<p class="meta">Recorded run of {_e(report['cases'])} FinanceBench questions, {_e(when)}. Replays offline with no API key.</p>
+<p class="terms"><strong>Terms.</strong> A case is one FinanceBench question. {_e(LABELS['pipeline'])} is the engine above.
+{_e(LABELS['baseline'])} is {_e(LABELS['baseline_means'])}. {_e(LABELS['quote_check'])} means {_e(LABELS['quote_check_means'])}.</p>
 <p class="frame"><strong>Before the numbers.</strong> {frame}</p>
 </header>
 <main>
 <div class="tiles">{_tiles(report, notes)}</div>
 {_trace_section(trace)}
-<section id="comparison"><h2>Pipeline against a single prompt</h2>{_bar_chart(report)}</section>
+<section id="comparison"><h2>Our system against a single prompt</h2>{_bar_chart(report)}</section>
 {_divergence_section(report)}
 {_retrieval_section(retrieval, notes["stair"])}
 {_models_section(report)}

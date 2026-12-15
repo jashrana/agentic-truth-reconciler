@@ -49,25 +49,25 @@ async (page) => {
 
   await check("Overview shows 44/50 and 36/50 and the all-cases caveat", async () => {
     const text = await dash().locator("#panel-overview").innerText();
-    need(text, "44 of 50 cases correct"); need(text, "36 of 50 cases correct"); need(text, "a perfect run scores 48/50");
+    need(text, "44 of 50 questions answered correctly"); need(text, "36 of 50 questions answered correctly"); need(text, "a perfect run answers 48 of 50 questions correctly");
     await shot("overview");
   });
-  await check("the same-model toggle shows 35/40 vs 27/40 and changes the caveat", async () => {
-    await dash().getByLabel("Same-model 40 cases").check(); await settle();
+  await check("the same-model toggle shows 35 vs 27 of 40 questions and changes the caveat", async () => {
+    await dash().getByLabel("Same-model 40 questions").check(); await settle();
     const text = await dash().locator("#panel-overview .tile").first().innerText();
-    need(text, "35 of 40 cases correct"); need(text, "27 of 40 cases correct");
-    need(text, "recorded for all 50 cases only"); lack(text, "a perfect run scores 48/50");
-    await dash().getByLabel("All 50 cases").check(); await settle();
-    need(await dash().locator("#panel-overview .tile").first().innerText(), "44 of 50 cases correct");
+    need(text, "35 of 40 questions answered correctly"); need(text, "27 of 40 questions answered correctly");
+    need(text, "recorded for all 50 questions only"); lack(text, "even the exact value fails the match");
+    await dash().getByLabel("All 50 questions").check(); await settle();
+    need(await dash().locator("#panel-overview .tile").first().innerText(), "44 of 50 questions answered correctly");
   });
 
-  await check("Pipeline vs baseline filters change the counts", async () => {
-    await tab("Pipeline vs baseline");
+  await check("the comparison filter changes the counts", async () => {
+    await tab("Our system vs one prompt");
     const before = await dash().locator("#panel-pipeline figure").first().innerText();
-    await dash().locator("#panel-pipeline").getByLabel("Error type").selectOption("planted"); await settle();
+    await dash().locator("#panel-pipeline").getByLabel("Show").selectOption("planted"); await settle();
     const after = await dash().locator("#panel-pipeline figure").first().innerText();
-    need(before, "50 cases"); need(after, "25 cases");
-    await dash().locator("#panel-pipeline").getByLabel("Error type").selectOption("all");
+    need(before, "50 questions"); need(after, "25 questions");
+    await dash().locator("#panel-pipeline").getByLabel("Show").selectOption("all");
     await shot("pipeline");
   });
 
@@ -83,11 +83,11 @@ async (page) => {
     return `verdict filter ${filtered}, search 1`;
   });
 
-  await check("financebench_id_04412 shows both values, SOURCE_CONFLICT and the provisional value", async () => {
+  await check("financebench_id_04412 shows both values, Real disagreement and the provisional value", async () => {
     await dash().getByRole("link", { name: "financebench_id_04412" }).click(); await settle();
     const text = await dash().locator("#panel-cases article").first().innerText();
-    need(text, "65,398"); need(text, "62,789"); need(text, "SOURCE_CONFLICT");
-    need(text, "Provisional value (Source A): 65,398 USD millions"); lack(text, "Reconciled value: 65,398");
+    need(text, "65,398"); need(text, "62,789"); need(text, "Real disagreement"); need(text, "SOURCE_CONFLICT");
+    need(text, "Provisional value (Filing, Source A): 65,398 USD millions"); lack(text, "Reconciled value: 65,398");
     await shot("case-conflict");
   });
 
@@ -95,7 +95,7 @@ async (page) => {
     await tab("Retrieval");
     await dash().getByRole("button", { name: /STAIR/ }).click(); await settle();
     const text = await dash().locator("#panel-retrieval").innerText();
-    need(text, "missed 1 of 50 cases"); need(text, "no holdout"); need(text, "not in the top 5");
+    need(text, "missed 1 of 50 questions"); need(text, "no holdout"); need(text, "not in the top 5");
     await shot("retrieval");
   });
 
@@ -104,7 +104,10 @@ async (page) => {
     await page.getByText("Reviews waiting").waitFor({ timeout: 15000 });
     same(await page.locator("[data-testid=stException]").count(), 0, "exceptions");
     need(await page.locator("body").innerText(), "financebench_id_04412");
-    await page.setViewportSize({ width: 1280, height: 850 });
+    await page.setViewportSize({ width: 1280, height: 1250 });
+    await settle();
+    await page.getByRole("button", { name: "Approve the filing (Source A)" }).scrollIntoViewIfNeeded();
+    await page.evaluate(() => document.querySelector("[data-testid=stMain]").scrollTo(0, 0));
     await shot("review-queue");
   });
 
@@ -113,7 +116,7 @@ async (page) => {
     const body = await page.locator("body").innerText();
     need(body, "Replayed example from the recorded run. In the demo, changes reset when the app restarts.");
     need(body, "65,398"); need(body, "62,789");
-    for (const name of ["Approve Source A", "Approve Source B"]) {
+    for (const name of ["Approve the filing (Source A)", "Approve the ledger (Source B)"]) {
       await page.getByRole("button", { name }).waitFor({ timeout: 5000 });
       same(await page.getByRole("button", { name }).isEnabled(), true, `${name} enabled`);
     }
@@ -138,7 +141,7 @@ async (page) => {
     const outer = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
     same(outer[0] <= outer[1], true, `page ${outer}`);
     const views = [];
-    for (const name of ["Overview", "Pipeline vs baseline", "Cases", "Retrieval", "Limits"]) {
+    for (const name of ["Overview", "Our system vs one prompt", "Cases", "Retrieval", "Limits"]) {
       await tab(name);
       const frame = await (await page.locator("iframe").first().elementHandle()).contentFrame();
       const [sw, w] = await frame.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
@@ -148,7 +151,7 @@ async (page) => {
     await tab("Cases");
     await dash().locator("#panel-cases").getByLabel("Search").fill("04412"); await settle();
     await dash().getByRole("link", { name: "financebench_id_04412" }).click(); await settle();
-    need(await dash().locator("#panel-cases article").first().innerText(), "Provisional value (Source A)");
+    need(await dash().locator("#panel-cases article").first().innerText(), "Provisional value (Filing, Source A)");
     await page.setViewportSize({ width: 390, height: 1250 });
     await page.evaluate(() => document.querySelector("[data-testid=stMain]").scrollTo(0, 0));
     await shot("mobile-case-conflict");

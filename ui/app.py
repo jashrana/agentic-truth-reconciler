@@ -23,7 +23,8 @@ from evals import page
 NOT_RECORDED = {"", "null", "n/a"}
 # The queue's look: our tokens, verdict colours only on the verdict spans, one dashed element.
 CSS = """
-.rq-badge{display:inline-block;border:1px solid;border-radius:4px;padding:1px 8px;font:400 13px var(--mono)}
+.rq-badge{display:inline-block;border:1px solid;border-radius:4px;padding:1px 8px;font:400 13px var(--sans)}
+.rq-code{font:400 11px var(--mono);opacity:.85}
 .rq-provisional{border-style:dashed;border-color:var(--ink);color:var(--ink)}
 .rq-provisional svg{margin-right:6px}
 .rq-amount{font:600 28px var(--serif);font-variant-numeric:tabular-nums}
@@ -32,7 +33,7 @@ CSS = """
 .rq-quote{display:block;background:var(--panel);border-radius:4px;padding:8px 12px;margin-top:8px;
 font:400 14px var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
 """
-PROVISIONAL = f'<span class="rq-badge rq-provisional">{page.HOURGLASS}PROVISIONAL</span>'
+PROVISIONAL = f'<span class="rq-badge rq-provisional">{page.HOURGLASS}{page.LABELS["provisional"]}</span>'
 DEMO_RUN = f"demo_{page.TRACE_CASE}"
 DEMO_NOTE = "Replayed example from the recorded run. In the demo, changes reset when the app restarts."
 
@@ -76,7 +77,10 @@ def store() -> Store:
 
 def badge(kind: str) -> str:
     text, tint = page._COLOURS[kind]
-    return f'<span class="rq-badge" style="color:{text};background:{tint};border-color:{text}">{esc(kind)}</span>'
+    return (
+        f'<span class="rq-badge" style="color:{text};background:{tint};border-color:{text}">'
+        f'{esc(page.LABELS[kind])} <small class="rq-code">{esc(kind)}</small></span>'
+    )
 
 
 def recorded(value) -> str | None:
@@ -108,7 +112,7 @@ def source_card(title: str, claim) -> None:
     else:
         unit = page._UNITS.get(str(claim.unit), str(claim.unit))
         amount = f'<span class="rq-amount">{claim.value:,}</span> <span class="rq-unit">{esc(unit)}</span>'
-        where.append(f"Normalized {esc(normalized(claim))}")
+        where.append(f"Converted to plain units: {esc(normalized(claim))}")
     # One inline run on one line: a blank line or a leading "1." or "---" in a quote cannot split it.
     lines = [line.strip() for line in (claim.evidence_quote or "").splitlines() if line.strip()]
     quote = (
@@ -152,15 +156,15 @@ def review_queue(db: Store) -> None:
             st.caption(page.VERDICTS[item.divergence])
             left, right = st.columns(2)
             with left:
-                source_card("Source A: SEC filing", a)
+                source_card(page.LABELS["source_a"], a)
             with right:
-                source_card("Source B: internal ledger", b)
+                source_card(page.LABELS["source_b"], b)
             provisional = "none" if review.provisional_value is None else f"{review.provisional_value:,}"
-            st.caption(f"The provisional answer uses Source A's value, {provisional} (normalized).")
-            approve_a, approve_b, typed, unit, override = st.columns([1, 1, 2, 2, 1])
-            if approve_a.button("Approve Source A", key=f"approve-A-{review.id}", disabled=a.value is None):
+            st.caption(f"The provisional answer uses the value from the filing (Source A): {provisional} (converted to plain units).")
+            approve_a, approve_b, typed, unit, override = st.columns([2, 2, 2, 2, 1])
+            if approve_a.button("Approve the filing (Source A)", key=f"approve-A-{review.id}", disabled=a.value is None):
                 apply(db, review, a.value, a.unit)
-            if approve_b.button("Approve Source B", key=f"approve-B-{review.id}", disabled=b.value is None):
+            if approve_b.button("Approve the ledger (Source B)", key=f"approve-B-{review.id}", disabled=b.value is None):
                 apply(db, review, b.value, b.unit)
             text = typed.text_input("Custom value", key=f"custom-{review.id}", placeholder="e.g. 1950")
             units = list(Unit)

@@ -103,7 +103,7 @@ def test_one_helper_decides_what_is_not_recorded(shown):
 
 def test_there_are_five_views_and_no_audit_tab(shown):
     tabs = re.search(r"const TABS = \[(.*?)\];", code(shown), re.DOTALL)[1]
-    assert re.findall(r'"([A-Za-z ]+)"\]', tabs) == ["Overview", "Pipeline vs baseline", "Cases", "Retrieval", "Limits"]
+    assert re.findall(r'"([A-Za-z ]+)"\]', tabs) == ["Overview", "Our system vs one prompt", "Cases", "Retrieval", "Limits"]
     assert "audit" not in tabs.lower()
     assert 'role="tablist"' in shown and "aria-selected" in code(shown)
 
@@ -129,6 +129,7 @@ def test_the_ui_data_comes_from_the_page_module_not_a_copy(shown):
     assert ui["upper_bound"] == page.UPPER_BOUND
     assert ui["units"] == page._UNITS and ui["gloss"] == [list(g) for g in page._GLOSS]
     assert ui["trace_case"] == page.TRACE_CASE
+    assert ui["labels"] == page.LABELS
     assert f'<template id="hourglass">{page.HOURGLASS}</template>' in shown
 
 
@@ -224,7 +225,7 @@ def test_the_overview_toggle_changes_the_scope_and_the_caveat(logic):
     assert (logic["scopeSame"]["n"], logic["scopeSame"]["pipeline"], logic["scopeSame"]["baseline"]) == (40, 35, 27)
     assert logic["scopeAll"]["caveat"] == PAYLOAD["caveats"]["ceiling"]
     assert logic["scopeSame"]["caveat"] != logic["scopeAll"]["caveat"]
-    assert "48/50" in logic["scopeSame"]["caveat"] and "all 50 cases only" in logic["scopeSame"]["caveat"]
+    assert "48 of 50" in logic["scopeSame"]["caveat"] and "all 50 questions only" in logic["scopeSame"]["caveat"]
 
 
 def test_the_case_list_filters_searches_and_sorts(logic):
@@ -240,21 +241,21 @@ def test_the_case_list_filters_searches_and_sorts(logic):
 
 def test_the_evidence_status_says_whether_the_quote_was_found(logic):
     failed, no_value, string_null, retried, first_try, no_quote = logic["evidence"]
-    assert failed.startswith("Failed the source check")
+    assert failed.startswith("Failed the quote check")
     assert no_value.startswith("Not checked") and string_null.startswith("Not checked")
-    assert retried == "Found in the source after one retry."
-    assert first_try == "Found in the source on the first try."
+    assert retried == "Quote check passed after one retry: the quote was found word for word in the source."
+    assert first_try == "Quote check passed on the first try: the quote was found word for word in the source."
     assert no_quote == "No quote was recorded."
 
 
 def test_the_diff_against_source_a_is_exact_or_says_why_not(logic):
     conflict, same, above, units, no_b, no_a, zero = logic["diff"]
     assert "2,609" in conflict and "below" in conflict and "4%" in conflict
-    assert same == "Source B equals Source A."
+    assert same == "The ledger equals the filing."
     assert "above" in above and "20%" in above
     assert units.startswith("Not comparable") and "usd millions" in units.lower() and "usd thousands" in units.lower()
-    assert no_b == "Source B has no recorded value."
-    assert no_a == "Source A has no recorded value, so there is nothing to compare."
+    assert no_b == "The ledger (Source B) has no recorded value."
+    assert no_a == "The filing (Source A) has no recorded value, so there is nothing to compare."
     assert "above" in zero and "%" not in zero
 
 
@@ -277,11 +278,11 @@ def test_the_value_line_says_what_kind_of_value_it_is(logic):
     lines = {(case, key): (verdict, line) for case, key, verdict, line in logic["values"]}
     assert lines[("financebench_id_04412", "revenue_FY2020")] == (
         "SOURCE_CONFLICT",
-        "Provisional value (Source A): 65,398 USD millions",
+        "Provisional value (Filing, Source A): 65,398 USD millions",
     )
     assert lines[("financebench_id_02608", "net_income_FY2015")][1] == "Reconciled value: 1,233 USD millions"
-    assert lines[("financebench_id_02981", "revenue_FY2020")][1] == "Value used (Source A only): 11,303 USD millions"
-    assert lines[("financebench_id_03882", "accounts_receivable_FY2020")][1] == "Value used (Source A): 1,615.9 USD millions"
+    assert lines[("financebench_id_02981", "revenue_FY2020")][1] == "Value used (Filing only, Source A): 11,303 USD millions"
+    assert lines[("financebench_id_03882", "accounts_receivable_FY2020")][1] == "Value used (Filing, Source A): 1,615.9 USD millions"
 
 
 def test_only_a_confirmed_match_is_called_reconciled_and_every_value_uses_the_unit_source_a_recorded(logic):
@@ -308,3 +309,38 @@ def test_in_page_links_set_the_hash_instead_of_following_the_href(shown):
     """Inside a Streamlit srcdoc iframe a bare #fragment resolves against the parent URL and loads the app in the frame."""
     js = code(shown)
     assert 'a[href^="#"]' in js and "preventDefault()" in js and "location.hash = " in js
+
+
+def page_text(shown: str) -> str:
+    body = re.sub(r"<script.*?</script>|<style>.*?</style>|<template.*?</template>", " ", shown, flags=re.DOTALL)
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", body))
+
+
+def test_baseline_and_quote_check_are_defined_once_in_the_header(shown):
+    body = page_text(shown)
+    assert body.count(page.LABELS["baseline_means"]) == 1 and body.count(page.LABELS["quote_check_means"]) == 1
+    assert shown.index('class="terms"') < shown.index('id="tabs"')
+    assert page.LABELS["baseline_means"] not in code(shown)
+
+
+def test_the_script_shows_plain_labels_from_the_shared_mapping_and_no_old_jargon(shown):
+    js = code(shown)
+    for old in ("Pipeline", "Baseline", "Grounding", "PROVISIONAL", "dirty", "Precision", "Single-prompt"):
+        assert not re.search(rf"\b{old}\b", js), old
+    assert not re.search(r"(?<!filing \()(?<!filing, )(?<!Filing only, )Source A|(?<!ledger \()Source B", js, re.IGNORECASE)
+    assert "UI.labels" in js and 'class: "code"' in js
+    for text in (page.LABELS["baseline"], page.LABELS["provisional"]):
+        assert text not in js  # the words come from the mapping, never a second copy
+    assert js.count(page.LABELS["pipeline"]) == 1  # only the tab name, which is read before the data loads
+
+
+def test_a_badge_is_the_plain_label_with_the_code_name_small_in_mono(shown):
+    css = style(shown)
+    assert re.search(r"\.badge small\{[^}]*var\(--mono\)", css)
+    assert "var(--mono)" not in re.search(r"\.badge\{[^}]*\}", css)[0]
+
+
+def test_every_number_in_the_overview_comes_with_its_noun(shown):
+    js = code(shown)
+    for noun in ("questions answered correctly", "planted errors caught", "cases without a planted error flagged", "quotes", "values read correctly"):
+        assert noun in js, noun
