@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 from streamlit.testing.v1 import AppTest
-from test_pipeline import CONFLICT, margin, run
+from test_pipeline import CONFLICT, changed, margin, row, run
 
 from agentic_truth_reconciler.store import Store
 
@@ -130,3 +130,9 @@ def test_a_case_with_no_conflict_offers_nothing_to_queue(db):
     at = replay("financebench_id_03029")
     assert not at.exception
     assert not [b for b in at.button if b.key == "queue-case"]
+
+
+async def test_model_text_is_shown_as_text_not_markdown(tmp_path, db):
+    await queued(tmp_path, db, changed(income=row("Operating income :red-badge[x] **b**", "1950")))
+    shown = " ".join(markdown.value for markdown in start().markdown)
+    assert "\\:red-badge\\[x\\] \\*\\*b\\*\\*" in shown

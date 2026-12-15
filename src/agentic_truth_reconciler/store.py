@@ -9,6 +9,14 @@ from pathlib import Path
 from .models import HITLReviewItem, ReconciliationResult, Unit, to_base
 from .orchestrator.pipeline import compute
 
+_DOLLARS = {Unit.USD, Unit.USD_THOUSANDS, Unit.USD_MILLIONS, Unit.USD_BILLIONS}
+
+
+def _kind(unit: Unit) -> str:
+    """Dollar scales convert into each other; other units stand alone."""
+    return "USD" if unit in _DOLLARS else unit
+
+
 _SCHEMA = """
 CREATE TABLE IF NOT EXISTS results (
     run_id TEXT PRIMARY KEY,
@@ -101,6 +109,11 @@ class Store:
                 raise ValueError(f"review {review_id} is already resolved")
             run_id, key = row
             result = self._load(db, run_id)
+            item = next(i for i in result.items if i.key == key)
+            kinds = {_kind(c.unit) for c in item.claims if c.unit is not None}
+            if kinds and _kind(unit) not in kinds:
+                # Raising rolls back the claim above, so the review stays open.
+                raise ValueError(f"unit {unit} does not match this item's unit")
             items = [
                 item.model_copy(update={"value": base, "requires_hitl": False})
                 if item.key == key

@@ -164,6 +164,14 @@ async def test_resolve_overrides_the_provisional_value(tmp_path, store):
     assert audit_events(store) == ["result_saved", "review_resolved"]
 
 
+async def test_resolve_rejects_a_unit_of_another_kind(tmp_path, store):
+    store.save_result(await run(tmp_path, ledger=CONFLICT))
+    [review] = store.pending_reviews()
+    with pytest.raises(ValueError, match="unit"):
+        store.resolve(review.id, Decimal(1950), Unit.PERCENT)
+    assert len(store.pending_reviews()) == 1  # a rejected resolve leaves the review open
+
+
 async def test_resolve_rejects_second_attempt_and_unknown_id(tmp_path, store):
     store.save_result(await run(tmp_path, ledger=CONFLICT))
     [review] = store.pending_reviews()

@@ -6,6 +6,7 @@ uv run streamlit run ui/app.py
 import asyncio
 import json
 import os
+import re
 from datetime import datetime
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
@@ -50,6 +51,11 @@ def badge(text: str, colour: str) -> str:
     return f":{colour}-badge[{text}]"
 
 
+def esc(text) -> str:
+    """Model and dataset text is shown as text, never as markdown, badges or math."""
+    return re.sub(r"([\\`*_{}\[\]()#+!|<>~$:&])", r"\\\1", str(text))
+
+
 def normalized(claim) -> str:
     base = to_base(claim.value, claim.unit)
     return f"{base:,} {'' if claim.unit in (Unit.PERCENT, Unit.RATIO, Unit.COUNT) else 'USD'}".strip()
@@ -60,7 +66,7 @@ def source_panel(title: str, claim) -> None:
     if claim.value is None:
         st.warning("This source does not report the line.")
         return
-    st.markdown(f"{claim.source_label}: **{claim.value:,} {claim.unit}**")
+    st.markdown(f"{esc(claim.source_label)}: **{claim.value:,} {claim.unit}**")
     st.caption(
         f"Normalized {normalized(claim)} · {claim.fiscal_period} · "
         f"page or section {claim.page_or_section or 'n/a'}"
@@ -93,7 +99,7 @@ def review_queue(db: Store) -> None:
         colour, meaning = FLAGS[item.divergence]
         with st.container(border=True):
             st.markdown(
-                f"### {review.key} · {review.case_id}  \n"
+                f"### {esc(review.key)} · {esc(review.case_id)}  \n"
                 f"{badge(item.divergence, colour)} "
                 f"{badge('provisional answer', 'orange') if result.is_provisional else ''}"
             )
@@ -126,7 +132,7 @@ def review_queue(db: Store) -> None:
 
 def show_result(case: Case, result) -> None:
     gold = read_json(DATASET / "gold_labels.json")[case.case_id]
-    st.write(case.question)
+    st.markdown(esc(case.question))
     answer = "none" if result.answer is None else f"{result.answer:.4f}"
     left, right = st.columns(2)
     left.metric("Answer", answer)
@@ -134,7 +140,7 @@ def show_result(case: Case, result) -> None:
     if result.is_provisional:
         st.markdown(badge("provisional: a review is waiting", "orange"))
     if result.error:
-        st.error(result.error)
+        st.error(esc(result.error))
     st.markdown("Plan")
     st.code(f"{result.formula}   [{result.answer_unit}]", language=None)
     for item in result.items:

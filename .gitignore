@@ -3,8 +3,10 @@
 __pycache__/
 *.pyc
 .env
+.env.*
 *.db
 *.db.new
 *.sqlite3
 data/filings/
 data/embeddings/
+.claude/settings.local.json

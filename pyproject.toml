@@ -1,10 +1,10 @@
 [project]
 name = "agentic-truth-reconciler"
 version = "0.1.0"
-description = "Add your description here"
+description = "Auditable multi-agent reconciliation of SEC 10-K filings against internal ledgers, with a human review queue."
 readme = "README.md"
 authors = [
-    { name = "Jash Rana", email = "jashrana4@gmail.com" }
+    { name = "Jash Prakash Rana", email = "jashrana4@gmail.com" }
 ]
 requires-python = ">=3.12"
 dependencies = [
@@ -27,8 +27,6 @@ dependencies = [
     "uvicorn>=0.56.0",
 ]
 
-[project.scripts]
-agentic-truth-reconciler = "agentic_truth_reconciler:main"
 
 [build-system]
 requires = ["uv_build>=0.13.14,<0.14.0"]

@@ -1,6 +1,6 @@
 """HTTP access to results and the human review queue. No authentication: run it locally.
 
-uv run uvicorn agentic_truth_reconciler.api:create_app --factory
+uv run uvicorn agentic_truth_reconciler.api:app
 """
 
 import json
@@ -113,3 +113,6 @@ def create_app(
             raise HTTPException(409, str(exc)) from exc
 
     return app
+
+
+app = create_app()

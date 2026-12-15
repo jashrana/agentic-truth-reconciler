@@ -25,4 +25,4 @@ RUN useradd --create-home app && mkdir data .scratch \
 USER app
 EXPOSE 8000
 # The API has no authentication: publish the port only to a trusted network.
-CMD ["uvicorn", "agentic_truth_reconciler.api:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["uvicorn", "agentic_truth_reconciler.api:app", "--host", "0.0.0.0", "--port", "8000"]

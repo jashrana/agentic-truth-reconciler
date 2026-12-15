@@ -70,7 +70,7 @@ uv run ruff check .
 
 uv run python -m evals.run       # replay all 50 cases; rewrites evals/reports/ and data/benchmark.db
 uv run streamlit run ui/app.py   # 127.0.0.1:8501: review queue, case replay, benchmark and retrieval charts
-uv run uvicorn agentic_truth_reconciler.api:create_app --factory   # http://127.0.0.1:8000/docs
+uv run uvicorn agentic_truth_reconciler.api:app   # http://127.0.0.1:8000/docs
 ```
 
 The dashboard keeps its review queue in `data/reconciler.db`, separate from the benchmark's `data/benchmark.db`, so re-running the benchmark never discards a human's resolutions. Replay a case there, then queue its conflicts to review them.
