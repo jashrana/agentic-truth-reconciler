@@ -4,7 +4,7 @@ Compares an SEC annual report (10-K) with a second record, lets ordinary code de
 
 For example: the filing says Lockheed Martin's FY2020 net sales were $65,398M; the second record says $62,789M (an error we planted in a synthetic ledger). The tool flags the 4% gap, shows both verbatim quotes (the filing's with its page number), and asks a person which is right.
 
-[Live demo](<STREAMLIT_URL>) (may take about 30 seconds to wake) · [Results page](https://jashrana.github.io/agentic-truth-reconciler/) · [Walkthrough notebook](notebooks/architecture_and_eval_walkthrough.ipynb)
+[Live demo](https://agentic-truth-reconciler.streamlit.app/) (may take about 30 seconds to wake) · [Results page](https://jashrana.github.io/agentic-truth-reconciler/) · [Walkthrough notebook](notebooks/architecture_and_eval_walkthrough.ipynb)
 
 On 50 FinanceBench questions it answered 44 correctly against 36 for one prompt to one model (35/40 against 27/40 on the 40 cases that ran on a single model) and caught all 25 planted errors against 22. Read these with the limits: the second source is a synthetic ledger we built, we planted the errors ourselves, and there are only 8-9 cases per error type.
 
