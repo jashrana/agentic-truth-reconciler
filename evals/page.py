@@ -252,11 +252,12 @@ def _badge(kind: str) -> str:
 
 
 # "Provisional" is a state, not a verdict: ink, dashed outline, hourglass, no status colour.
-_PROVISIONAL = (
-    '<span class="badge provisional"><svg width="10" height="13" viewBox="0 0 10 13" aria-hidden="true">'
+HOURGLASS = (
+    '<svg width="10" height="13" viewBox="0 0 10 13" aria-hidden="true">'
     '<path d="M1 1h8M1 12h8M2 1c0 3.5 6 3.5 6 5.5S2 9.5 2 12M8 1c0 3.5-6 3.5-6 5.5s6 3 6 5.5" '
-    'fill="none" stroke="currentColor" stroke-width="1.3"/></svg>PROVISIONAL</span>'
+    'fill="none" stroke="currentColor" stroke-width="1.3"/></svg>'
 )
+_PROVISIONAL = f'<span class="badge provisional">{HOURGLASS}PROVISIONAL</span>'
 
 
 def _amount(side: dict) -> str:
@@ -394,21 +395,26 @@ def _limits_section(notes: dict) -> str:
     return f'<section id="limits"><h2>Limits</h2><ul>{items}</ul></section>'
 
 
-def _css() -> str:
-    faces = "".join(
+def fonts_css() -> str:
+    return "".join(
         f'@font-face{{font-family:"{family}";font-weight:{weight};font-display:swap;'
         f"src:url(data:font/woff2;base64,{base64.b64encode((FONTS / name).read_bytes()).decode()}) "
         'format("woff2")}'
         for family, weight, name in _FONT_FILES
     )
-    return faces + _STYLE
 
 
-_STYLE = """
-:root{--ground:#fff;--panel:#f4f5f7;--rule:#d5d9e0;--control:#8b93a1;--ink:#1b2330;--muted:#566072;
---link:#1f5b80;--steel:#2a6f97;--ochre:#c9a227;--ochre-text:#7a5f00;
---serif:"Source Serif 4",Georgia,serif;--sans:"Source Sans 3",system-ui,sans-serif;
---mono:"Source Code Pro",ui-monospace,monospace}
+def _css() -> str:
+    return fonts_css() + _STYLE
+
+
+TOKENS = (
+    ":root{--ground:#fff;--panel:#f4f5f7;--rule:#d5d9e0;--control:#8b93a1;--ink:#1b2330;--muted:#566072;\n"
+    "--link:#1f5b80;--steel:#2a6f97;--ochre:#c9a227;--ochre-text:#7a5f00;\n"
+    '--serif:"Source Serif 4",Georgia,serif;--sans:"Source Sans 3",system-ui,sans-serif;\n'
+    '--mono:"Source Code Pro",ui-monospace,monospace}'
+)
+_STYLE = "\n" + TOKENS + """
 *{box-sizing:border-box}
 body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.5 var(--sans)}
 main,header,footer{max-width:1040px;margin:0 auto;padding:0 24px}
