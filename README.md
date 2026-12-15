@@ -69,11 +69,11 @@ uv run pytest                    # offline: every model call is mocked
 uv run ruff check .
 
 uv run python -m evals.run       # replay all 50 cases; rewrites evals/reports/ and data/benchmark.db
-uv run streamlit run ui/app.py   # 127.0.0.1:8501: review queue, case replay, benchmark and retrieval charts
+uv run streamlit run ui/app.py   # 127.0.0.1:8501: results dashboard (docs/dashboard.html) and the review queue
 uv run uvicorn agentic_truth_reconciler.api:app   # http://127.0.0.1:8000/docs
 ```
 
-The dashboard keeps its review queue in `data/reconciler.db`, separate from the benchmark's `data/benchmark.db`, so re-running the benchmark never discards a human's resolutions. Replay a case there, then queue its conflicts to review them.
+The dashboard keeps its review queue in `data/reconciler.db`, separate from the benchmark's `data/benchmark.db`, so re-running the benchmark never discards a human's resolutions. Conflicts reach it through the API's `POST /reconcile`; resolve them in the Review queue tab.
 
 The API has `GET /reviews`, `POST /reviews/{id}/resolve`, `GET /results/{run_id}` and `POST /reconcile` (a benchmark `case_id`, or a whole `case`; `mode` is `replay`, `resume` or `live`). It has **no authentication**: run it locally (the `docker run` line below publishes on loopback only). `mode` `resume` and `live` spend your model key (and `live` overwrites recordings), so they answer 403 unless the server is started with `RECONCILER_ALLOW_LIVE=1`.
 
@@ -98,7 +98,7 @@ Models come from `PLANNER_MODEL` / `WORKER_MODEL` (defaults `google:gemini-3.8-f
 | --- | --- |
 | `src/agentic_truth_reconciler/` | models, planner, workers, merge and classifier, formula evaluator, SQLite store, FastAPI app |
 | `evals/` | benchmark runner, metrics, baseline, retrieval comparison, dataset, recorded responses, reports |
-| `ui/app.py` | Streamlit dashboard |
+| `ui/app.py` | Streamlit app: the dashboard page and the review queue |
 | `notebooks/` | executed walkthrough |
 | `docs/adr/`, `CONTEXT.md` | decisions and glossary |
 

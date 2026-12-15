@@ -454,6 +454,13 @@ function init() {
     location.hash = next;
     document.getElementById("tab-" + next).focus();
   });
+  // A bare #fragment inside a srcdoc iframe resolves against the parent page's URL, so set the hash ourselves.
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest('a[href^="#"]');
+    if (!link) return;
+    e.preventDefault();
+    location.hash = link.getAttribute("href").slice(1);
+  });
   window.addEventListener("hashchange", () => route(true));
   window.addEventListener("resize", () => { if (current === "pipeline") renderChart(); });
   route(false);

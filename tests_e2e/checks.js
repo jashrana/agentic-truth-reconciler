@@ -1,0 +1,122 @@
+// Body for `playwright-cli run-code`. run_e2e.py fills in __BASE__ and __OUT__ and reads the returned JSON.
+async (page) => {
+  const BASE = "__BASE__", OUT = "__OUT__";
+  const results = [], errors = [], failed = [];
+  page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
+  page.on("pageerror", (e) => errors.push(String(e)));
+  page.on("requestfailed", (r) => failed.push(`${r.url()} ${r.failure() ? r.failure().errorText : ""}`));
+  page.on("response", (r) => { if (r.status() >= 400) failed.push(`${r.status()} ${r.url()}`); });
+
+  const check = async (name, fn) => {
+    try { const detail = await fn(); results.push([name, true, detail === undefined ? "" : String(detail)]); }
+    catch (e) { results.push([name, false, String(e && e.message ? e.message : e).split("\n")[0]]); }
+  };
+  const need = (text, part) => { if (!text.includes(part)) throw new Error(`missing "${part}" in "${text.slice(0, 160)}"`); };
+  const lack = (text, part) => { if (text.includes(part)) throw new Error(`unexpected "${part}"`); };
+  const same = (got, want, what) => { if (got !== want) throw new Error(`${what}: expected ${want}, got ${got}`); };
+  const settle = () => page.waitForTimeout(150);
+  const dash = () => page.frameLocator("iframe").first();
+  const shot = (name) => page.screenshot({ path: `${OUT}/${name}.png` });
+  const rows = () => dash().locator("#panel-cases tbody tr").count();
+  const tab = async (name) => { await dash().getByRole("tab", { name, exact: true }).click(); await settle(); };
+
+  await page.setViewportSize({ width: 1280, height: 1300 });
+  await page.goto(BASE);
+  await dash().locator("[role=tablist]").waitFor({ timeout: 30000 });
+
+  await check("the Streamlit app has exactly two tabs: Dashboard and Review queue", async () => {
+    const names = await page.getByRole("tab").allInnerTexts();
+    same(names.filter((n) => ["Dashboard", "Review queue"].includes(n)).join("|"), "Dashboard|Review queue", "tabs");
+    same(await page.getByRole("tab").count(), 2, "tab count");
+  });
+  await check("the dashboard iframe is 1100px tall", async () => same((await page.locator("iframe").first().boundingBox()).height, 1100, "height"));
+
+  await check("Overview shows 44/50 and 36/50 and the all-cases caveat", async () => {
+    const text = await dash().locator("#panel-overview").innerText();
+    need(text, "44 of 50 cases correct"); need(text, "36 of 50 cases correct"); need(text, "a perfect run scores 48/50");
+    await shot("overview");
+  });
+  await check("the same-model toggle shows 35/40 vs 27/40 and changes the caveat", async () => {
+    await dash().getByLabel("Same-model 40 cases").check(); await settle();
+    const text = await dash().locator("#panel-overview .tile").first().innerText();
+    need(text, "35 of 40 cases correct"); need(text, "27 of 40 cases correct");
+    need(text, "recorded for all 50 cases only"); lack(text, "a perfect run scores 48/50");
+    await dash().getByLabel("All 50 cases").check(); await settle();
+    need(await dash().locator("#panel-overview .tile").first().innerText(), "44 of 50 cases correct");
+  });
+
+  await check("Pipeline vs baseline filters change the counts", async () => {
+    await tab("Pipeline vs baseline");
+    const before = await dash().locator("#panel-pipeline figure").first().innerText();
+    await dash().locator("#panel-pipeline").getByLabel("Error type").selectOption("planted"); await settle();
+    const after = await dash().locator("#panel-pipeline figure").first().innerText();
+    need(before, "50 cases"); need(after, "25 cases");
+    await dash().locator("#panel-pipeline").getByLabel("Error type").selectOption("all");
+    await shot("pipeline");
+  });
+
+  await check("the case search and a filter change how many cases are listed", async () => {
+    await tab("Cases");
+    same(await rows(), 50, "all cases");
+    await dash().locator("#panel-cases").getByLabel("Verdict").selectOption("SOURCE_CONFLICT"); await settle();
+    const filtered = await rows();
+    if (!(filtered > 0 && filtered < 50)) throw new Error(`verdict filter left ${filtered}`);
+    await dash().locator("#panel-cases").getByLabel("Verdict").selectOption("all");
+    await dash().locator("#panel-cases").getByLabel("Search").fill("04412"); await settle();
+    same(await rows(), 1, "search");
+    return `verdict filter ${filtered}, search 1`;
+  });
+
+  await check("financebench_id_04412 shows both values, SOURCE_CONFLICT and the provisional value", async () => {
+    await dash().getByRole("link", { name: "financebench_id_04412" }).click(); await settle();
+    const text = await dash().locator("#panel-cases article").first().innerText();
+    need(text, "65,398"); need(text, "62,789"); need(text, "SOURCE_CONFLICT");
+    need(text, "Provisional value (Source A): 65,398 USD millions"); lack(text, "Reconciled value: 65,398");
+    await shot("case-conflict");
+  });
+
+  await check("Retrieval lists a method's misses and keeps the STAIR caveat", async () => {
+    await tab("Retrieval");
+    await dash().getByRole("button", { name: /STAIR/ }).click(); await settle();
+    const text = await dash().locator("#panel-retrieval").innerText();
+    need(text, "missed 1 of 50 cases"); need(text, "no holdout"); need(text, "not in the top 5");
+    await shot("retrieval");
+  });
+
+  await check("the Review queue tab renders with no Streamlit exception", async () => {
+    await page.getByRole("tab", { name: "Review queue", exact: true }).click(); await settle();
+    await page.getByText("Reviews waiting").waitFor({ timeout: 15000 });
+    same(await page.locator("[data-testid=stException]").count(), 0, "exceptions");
+    need(await page.locator("body").innerText(), "financebench_id_04412");
+    await page.setViewportSize({ width: 1280, height: 850 });
+    await shot("review-queue");
+  });
+
+  await check("390px: the page and the dashboard do not scroll sideways", async () => {
+    await page.setViewportSize({ width: 390, height: 900 });
+    await page.goto(BASE);
+    await dash().locator("[role=tablist]").waitFor({ timeout: 30000 });
+    const outer = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
+    same(outer[0] <= outer[1], true, `page ${outer}`);
+    const views = [];
+    for (const name of ["Overview", "Pipeline vs baseline", "Cases", "Retrieval", "Limits"]) {
+      await tab(name);
+      const frame = await (await page.locator("iframe").first().elementHandle()).contentFrame();
+      const [sw, w] = await frame.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
+      if (sw > w) throw new Error(`${name} is ${sw}px wide in a ${w}px frame`);
+      views.push(`${name} ${sw}/${w}`);
+    }
+    await tab("Cases");
+    await dash().locator("#panel-cases").getByLabel("Search").fill("04412"); await settle();
+    await dash().getByRole("link", { name: "financebench_id_04412" }).click(); await settle();
+    need(await dash().locator("#panel-cases article").first().innerText(), "Provisional value (Source A)");
+    await page.setViewportSize({ width: 390, height: 1250 });
+    await page.evaluate(() => document.querySelector("[data-testid=stMain]").scrollTo(0, 0));
+    await shot("mobile-case-conflict");
+    return views.join(", ");
+  });
+
+  await check("zero console errors", async () => same(errors.length, 0, `console errors ${JSON.stringify(errors.slice(0, 3))}`));
+  await check("no failed requests", async () => same(failed.length, 0, `failed requests ${JSON.stringify(failed.slice(0, 3))}`));
+  return JSON.stringify({ results });
+}

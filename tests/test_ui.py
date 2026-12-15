@@ -1,4 +1,4 @@
-"""The Streamlit dashboard, driven headless with no model key set."""
+"""The Streamlit app (dashboard page and review queue), driven headless with no model key set."""
 
 import tomllib
 from pathlib import Path
@@ -10,12 +10,14 @@ from test_pipeline import CONFLICT, changed, margin, row, run
 from agentic_truth_reconciler.store import Store
 
 APP = Path(__file__).resolve().parents[1] / "ui" / "app.py"
+DASHBOARD = APP.parents[1] / "docs" / "dashboard.html"
 
 
 @pytest.fixture
 def db(tmp_path, monkeypatch):
     path = tmp_path / "ui.db"
     monkeypatch.setenv("RECONCILER_DB", str(path))
+    monkeypatch.delenv("RECONCILER_DASHBOARD", raising=False)
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
     return path
 
@@ -30,17 +32,40 @@ async def queued(tmp_path, db, ledger=CONFLICT) -> Store:
     return store
 
 
-def test_empty_queue_and_charts_load_without_error(db):
+def test_the_app_has_exactly_two_tabs(db):
     at = start()
     assert not at.exception
-    assert any("No reviews" in info.value for info in at.info)
-    assert len(at.get("plotly_chart")) >= 4
+    assert [tab.label for tab in at.tabs] == ["Dashboard", "Review queue"]
+
+
+def test_the_dashboard_tab_renders_the_dashboard_page(db):
+    at = start()
+    frames = at.tabs[0].get("iframe")
+    assert len(frames) == 1
+    assert frames[0].proto.srcdoc == DASHBOARD.read_text(encoding="utf-8")
+    assert frames[0].proto.scrolling
+
+
+def test_a_missing_dashboard_file_is_a_clear_error_and_the_queue_still_works(db, tmp_path, monkeypatch):
+    monkeypatch.setenv("RECONCILER_DASHBOARD", str(tmp_path / "dashboard.html"))
+    at = start()
+    assert not at.exception
+    message = " ".join(error.value for error in at.tabs[0].error)
+    assert "docs/dashboard.html" in message and "uv run python -m evals.dashboard_page" in message
+    assert not at.get("iframe")
+    assert any("No reviews" in info.value for info in at.tabs[1].info)
+
+
+def test_the_empty_queue_says_so(db):
+    at = start()
+    assert any("No reviews" in info.value for info in at.tabs[1].info)
+    assert not any("next tab" in info.value for info in at.info)
 
 
 async def test_review_shows_both_sources_with_their_quotes(tmp_path, db):
     await queued(tmp_path, db)
     at = start()
-    quotes = [code.value for code in at.code]
+    quotes = [code.value for code in at.tabs[1].code]
     assert "Operating income | 1854" in quotes
     assert "Operating income | 1950" in quotes
     shown = " ".join(markdown.value for markdown in at.markdown)
@@ -74,62 +99,36 @@ async def test_nonsense_override_is_refused_and_leaves_the_review_pending(tmp_pa
     assert len(store.pending_reviews()) == 1
 
 
-def test_a_recorded_case_replays_and_shows_its_answer(db):
-    at = replay("financebench_id_03029")
-    assert not at.exception
-    assert any("1577" in metric.value for metric in at.metric)
-
-
-async def test_replaying_a_case_with_an_unverified_claim_shows_it_instead_of_crashing(
-    tmp_path, db, monkeypatch
-):
-    from agentic_truth_reconciler.orchestrator import pipeline
-
-    good = await run(tmp_path)
-    broken = good.items[0].model_copy(update={"divergence": None, "value": None})
-    bad = good.model_copy(update={"items": [broken, *good.items[1:]], "answer": None, "error": "x"})
-
-    async def fake_run_case(*args, **kwargs):
-        return bad
-
-    monkeypatch.setattr(pipeline, "run_case", fake_run_case)
+async def test_a_unit_that_does_not_fit_the_line_is_refused_with_its_error(tmp_path, db):
+    store = await queued(tmp_path, db)
     at = start()
-    at.button(key="run-case").click().run()
+    at.text_input(key="custom-1").input("5").run()
+    at.selectbox(key="unit-1").select("PERCENT").run()
+    at.button(key="override-1").click().run()
     assert not at.exception
-    assert any("failed verification" in expander.label for expander in at.expander)
+    assert any("does not match this item's unit" in error.value for error in at.tabs[1].error)
+    assert len(store.pending_reviews()) == 1
+
+
+async def test_resolving_a_pending_review_empties_the_queue_and_says_so(tmp_path, db):
+    store = await queued(tmp_path, db)
+    at = start()
+    assert any(metric.value == "1" for metric in at.tabs[1].metric)
+    at.button(key="approve-A-1").click().run()
+    assert not at.exception
+    assert any("Resolved" in success.value for success in at.tabs[1].success)
+    assert store.pending_reviews() == []
+
+
+def test_the_app_config_hides_streamlit_chrome():
+    config = tomllib.loads((APP.parents[1] / ".streamlit" / "config.toml").read_text(encoding="utf-8"))
+    assert config["client"]["toolbarMode"] == "minimal"
 
 
 def test_dashboard_listens_on_loopback_only():
     config = tomllib.loads((APP.parents[1] / ".streamlit" / "config.toml").read_text(encoding="utf-8"))
     assert config["server"]["address"] == "127.0.0.1"
     assert config["browser"]["gatherUsageStats"] is False
-
-
-def replay(case_id):
-    at = start()
-    at.selectbox(key="case").select(case_id).run()
-    return at.button(key="run-case").click().run()
-
-
-def test_replaying_a_case_changes_nothing_until_its_conflicts_are_queued(db):
-    at = replay("financebench_id_04412")
-    assert Store(db).pending_reviews() == []
-    at.button(key="queue-case").click().run()
-    assert [r.case_id for r in Store(db).pending_reviews()] == ["financebench_id_04412"]
-
-
-def test_a_case_already_in_the_queue_cannot_be_queued_twice(db):
-    at = replay("financebench_id_04412")
-    at.button(key="queue-case").click().run()
-    at = replay("financebench_id_04412")
-    assert at.button(key="queue-case").disabled
-    assert len(Store(db).pending_reviews()) == 1
-
-
-def test_a_case_with_no_conflict_offers_nothing_to_queue(db):
-    at = replay("financebench_id_03029")
-    assert not at.exception
-    assert not [b for b in at.button if b.key == "queue-case"]
 
 
 async def test_model_text_is_shown_as_text_not_markdown(tmp_path, db):

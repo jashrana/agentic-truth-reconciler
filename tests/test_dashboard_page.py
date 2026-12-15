@@ -296,3 +296,9 @@ def test_the_four_overview_tiles_are_two_by_two_and_stack_on_a_phone(shown):
     assert re.search(r"\.tiles\{[^}]*grid-template-columns:repeat\(2,1fr\)[^}]*grid-auto-rows:1fr", css)
     assert re.search(r"@media\(max-width:699px\)\{\.tiles\{grid-template-columns:1fr;grid-auto-rows:auto\}\}", css)
     assert "Reconciled value in USD" not in code(shown)
+
+
+def test_in_page_links_set_the_hash_instead_of_following_the_href(shown):
+    """Inside a Streamlit srcdoc iframe a bare #fragment resolves against the parent URL and loads the app in the frame."""
+    js = code(shown)
+    assert 'a[href^="#"]' in js and "preventDefault()" in js and "location.hash = " in js

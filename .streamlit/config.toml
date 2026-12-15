@@ -4,6 +4,9 @@ address = "127.0.0.1"
 [browser]
 gatherUsageStats = false
 
+[client]
+toolbarMode = "minimal"
+
 # The Audit Ledger: tokens from DESIGN.md. Light, flat, one type family, colour only for verdicts.
 [theme]
 base = "light"

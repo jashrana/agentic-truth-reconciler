@@ -1,26 +1,20 @@
-"""Review queue, case replay and benchmark charts.
+"""The results dashboard page and the human review queue.
 
 uv run streamlit run ui/app.py
 """
 
-import asyncio
-import json
 import os
 import re
-from datetime import datetime
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 import streamlit as st
+import streamlit.components.v1 as components
 
-from agentic_truth_reconciler import charts
-from agentic_truth_reconciler.llm import LLM, ReplayMiss, load_models
-from agentic_truth_reconciler.models import Case, Unit, to_base
-from agentic_truth_reconciler.orchestrator.pipeline import run_case
+from agentic_truth_reconciler.models import Unit, to_base
 from agentic_truth_reconciler.store import Store
 
 ROOT = Path(__file__).resolve().parents[1]
-DATASET, REPORTS = ROOT / "evals" / "dataset", ROOT / "evals" / "reports"
 FLAGS = {
     "SOURCE_CONFLICT": ("red", "The sources disagree beyond 0.5%. A person decides."),
     "SILENT_OMISSION": ("orange", "The ledger is missing a line the filing has."),
@@ -29,18 +23,17 @@ FLAGS = {
 }
 
 
-UNVERIFIED = ("gray", "A claim failed verification, so this line has no verdict.")
-
-
 @st.cache_data
-def read_json(path: Path):
-    return json.loads(path.read_text(encoding="utf-8"))
+def read_page(path: Path) -> str:
+    return path.read_text(encoding="utf-8")
 
 
-@st.cache_data
-def benchmark_cases() -> dict[str, Case]:
-    cases = [Case.model_validate(c) for split in ("clean", "dirty") for c in read_json(DATASET / f"{split}_split.json")]
-    return {case.case_id: case for case in sorted(cases, key=lambda case: case.case_id)}
+def dashboard() -> None:
+    path = Path(os.getenv("RECONCILER_DASHBOARD") or ROOT / "docs" / "dashboard.html")
+    if not path.is_file():
+        st.error("docs/dashboard.html is missing. Build it with `uv run python -m evals.dashboard_page`.")
+        return
+    components.html(read_page(path), height=1100, scrolling=True)
 
 
 def store() -> Store:
@@ -91,7 +84,7 @@ def review_queue(db: Store) -> None:
     if done := st.session_state.pop("done", None):
         st.success(done)
     if not reviews:
-        st.info("No reviews are waiting. Replay a case with a conflict in the next tab.")
+        st.info("No reviews are waiting.")
     for review in reviews:
         result = db.load_result(review.run_id)
         item = next(i for i in result.items if i.key == review.key)
@@ -130,79 +123,9 @@ def review_queue(db: Store) -> None:
                     apply(db, review, value, chosen)
 
 
-def show_result(case: Case, result) -> None:
-    gold = read_json(DATASET / "gold_labels.json")[case.case_id]
-    st.markdown(esc(case.question))
-    answer = "none" if result.answer is None else f"{result.answer:.4f}"
-    left, right = st.columns(2)
-    left.metric("Answer", answer)
-    right.metric("FinanceBench answer", gold["answer"])
-    if result.is_provisional:
-        st.markdown(badge("provisional: a review is waiting", "orange"))
-    if result.error:
-        st.error(esc(result.error))
-    st.markdown("Plan")
-    st.code(f"{result.formula}   [{result.answer_unit}]", language=None)
-    for item in result.items:
-        colour, _ = FLAGS.get(item.divergence, UNVERIFIED)
-        label = item.divergence or "failed verification"
-        with st.expander(f"{item.key}: {label}", expanded=item.requires_hitl):
-            st.markdown(badge(label, colour))
-            left, right = st.columns(2)
-            with left:
-                source_panel("Source A: SEC filing", item.claims[0])
-            with right:
-                source_panel("Source B: internal ledger", item.claims[1])
-
-
-def case_replay(db: Store) -> None:
-    cases = benchmark_cases()
-    choice = st.selectbox("Benchmark case", list(cases), key="case")
-    st.caption("Replays the recorded model calls: no key and no cost. Nothing is saved until you queue it.")
-    if st.button("Replay this case", key="run-case"):
-        case = cases[choice]
-        run_id = f"{datetime.now():%Y%m%dT%H%M%S%f}_{case.case_id}"
-        try:
-            result = asyncio.run(run_case(case, LLM("replay", ROOT / "evals" / "recorded_responses"), load_models(), run_id, ROOT / ".scratch"))
-        except ReplayMiss as exc:
-            st.error(f"{exc}. Record this case first with evals.run --live.")
-            return
-        st.session_state["replayed"] = (case, result)
-    if "replayed" not in st.session_state:
-        return
-    case, result = st.session_state["replayed"]
-    show_result(case, result)
-    if not any(item.requires_hitl for item in result.items):
-        return
-    queued = any(review.case_id == case.case_id for review in db.pending_reviews())
-    if st.button("Queue its conflicts for review", key="queue-case", disabled=queued):
-        db.save_result(result)
-        st.session_state["done"] = f"Queued {case.case_id}. Open the Review queue tab."
-        st.rerun()
-    if queued:
-        st.caption("This case already has a review waiting.")
-
-
-def benchmark() -> None:
-    report, retrieval = read_json(REPORTS / "report.json"), read_json(REPORTS / "retrieval.json")
-    left, right = st.columns(2)
-    left.metric("Pipeline accuracy", f"{report['accuracy']['correct']}/{report['accuracy']['total']}")
-    right.metric("Baseline accuracy", f"{report['baseline']['accuracy']['correct']}/{report['baseline']['accuracy']['total']}")
-    if any(len(found) > 1 for role, found in report.get("models", {}).items() if role != "worker"):
-        st.warning("The planner and baseline model changed part-way through the run. See the full report below.")
-    for figure in (charts.pipeline_vs_baseline(report), charts.retrieval(retrieval), charts.attribution(report), charts.f1_by_type(report)):
-        st.plotly_chart(figure, width="stretch")
-    with st.expander("Full report"):
-        st.markdown((REPORTS / "report.md").read_text(encoding="utf-8"))
-
-
 st.set_page_config(page_title="Agentic Truth Reconciler", layout="wide")
-st.title("Agentic Truth Reconciler")
-database = store()
-queue_tab, case_tab, benchmark_tab = st.tabs(["Review queue", "Replay a case", "Benchmark and retrieval"])
+dashboard_tab, queue_tab = st.tabs(["Dashboard", "Review queue"])
+with dashboard_tab:
+    dashboard()
 with queue_tab:
-    review_queue(database)
-with case_tab:
-    case_replay(database)
-with benchmark_tab:
-    benchmark()
+    review_queue(store())
