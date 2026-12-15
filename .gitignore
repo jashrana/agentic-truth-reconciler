@@ -10,3 +10,5 @@ __pycache__/
 data/filings/
 data/embeddings/
 .claude/settings.local.json
+.agents/
+.claude/skills/developing-with-streamlit
