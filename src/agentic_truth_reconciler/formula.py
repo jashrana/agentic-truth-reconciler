@@ -41,9 +41,12 @@ def evaluate(formula: str, values: dict[str, Decimal]) -> Decimal:
         raise FormulaError(f"not allowed in a formula: {type(node).__name__}")
 
     try:
-        return walk(ast.parse(formula, mode="eval").body)
-    except (ArithmeticError, KeyError, SyntaxError, ValueError, RecursionError) as exc:
+        result = walk(ast.parse(formula, mode="eval").body)
+    except (ArithmeticError, KeyError, SyntaxError, ValueError, RecursionError, MemoryError) as exc:
         raise FormulaError(f"cannot evaluate {formula[:80]!r}: {exc!r}") from exc
+    if not result.is_finite():  # a literal such as 1e999 reaches here as Infinity
+        raise FormulaError(f"{formula[:80]!r} does not give a finite number")
+    return result
 
 
 def solve(formula: str, base_values: dict[str, Decimal], answer_unit: Unit) -> Decimal:

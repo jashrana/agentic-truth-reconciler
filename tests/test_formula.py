@@ -88,3 +88,14 @@ def test_answer_matches(predicted, truth, ok):
 
 def test_no_answer_never_matches():
     assert answer_matches(None, "1.9%") is False
+
+
+def test_a_literal_too_big_for_a_float_is_not_an_answer():
+    with pytest.raises(FormulaError):
+        evaluate("1e999 * revenue", {"revenue": Decimal(2)})
+
+
+@pytest.mark.parametrize("bad", ["-" * 20000 + "1", "(" * 300 + "1" + ")" * 300, "1" + "+1" * 200000])
+def test_a_formula_that_overwhelms_the_parser_is_a_formula_error(bad):
+    with pytest.raises(FormulaError):
+        evaluate(bad, {})

@@ -1,0 +1,15 @@
+.git
+.venv
+.env
+.scratch
+.superpowers
+__pycache__
+*.pyc
+*.db
+*.db.new
+data
+notebooks
+tests
+docs
+ui
+evals/reports

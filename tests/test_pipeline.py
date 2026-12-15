@@ -8,6 +8,7 @@ import pytest
 from fastapi.testclient import TestClient
 from pydantic_ai.exceptions import UnexpectedModelBehavior
 
+from agentic_truth_reconciler import api as api_module
 from agentic_truth_reconciler.api import create_app
 from agentic_truth_reconciler.llm import ReplayMiss
 from agentic_truth_reconciler.models import (
@@ -238,6 +239,113 @@ async def test_api_review_flow(tmp_path, store):
     assert client.post("/reviews/999/resolve", json=body).status_code == 404
     assert client.get("/results/nope").status_code == 404
     assert client.get("/reviews").json() == []
+
+
+def reconcile_client(store, tmp_path, ledger=AGREE, llm=None):
+    llm = llm or FakeLLM(ledger=ledger)
+    app = create_app(store, llm=llm, cases={"c1": make_case(ledger=ledger)}, scratch=tmp_path)
+    return TestClient(app)
+
+
+def test_api_reconcile_runs_a_named_case_and_stores_it(store, tmp_path):
+    client = reconcile_client(store, tmp_path)
+    response = client.post("/reconcile", json={"case_id": "c1"})
+    assert response.status_code == 200
+    body = response.json()
+    assert Decimal(body["answer"]) == margin("1854")
+    assert body["is_provisional"] is False
+    assert client.get(f"/results/{body['run_id']}").json() == body
+
+
+def test_api_reconcile_conflict_lands_in_the_review_queue(store, tmp_path):
+    client = reconcile_client(store, tmp_path, ledger=CONFLICT)
+    assert client.post("/reconcile", json={"case_id": "c1"}).json()["is_provisional"] is True
+    [review] = client.get("/reviews").json()
+    assert review["key"] == INCOME
+
+
+def test_api_reconcile_takes_an_inline_case(store, tmp_path):
+    client = reconcile_client(store, tmp_path)
+    case = make_case().model_copy(update={"case_id": "mine"}).model_dump()
+    body = client.post("/reconcile", json={"case": case}).json()
+    assert body["case_id"] == "mine" and Decimal(body["answer"]) == margin("1854")
+
+
+@pytest.mark.parametrize(
+    ("body", "status"),
+    [
+        ({"case_id": "nope"}, 404),
+        ({}, 422),
+        ({"case_id": "c1", "case": make_case().model_dump()}, 422),
+        ({"case_id": "c1", "mode": "offline"}, 422),
+    ],
+)
+def test_api_reconcile_rejects_bad_requests(store, tmp_path, body, status):
+    assert reconcile_client(store, tmp_path).post("/reconcile", json=body).status_code == status
+
+
+@pytest.mark.parametrize("mode", ["live", "resume"])
+def test_api_reconcile_keeps_paid_modes_off_unless_enabled(store, tmp_path, mode, monkeypatch):
+    monkeypatch.delenv("RECONCILER_ALLOW_LIVE", raising=False)
+    llm = FakeLLM()
+    client = reconcile_client(store, tmp_path, llm=llm)
+    response = client.post("/reconcile", json={"case_id": "c1", "mode": mode})
+    assert response.status_code == 403
+    assert "RECONCILER_ALLOW_LIVE" in response.json()["detail"]
+    monkeypatch.setenv("RECONCILER_ALLOW_LIVE", "1")
+    assert client.post("/reconcile", json={"case_id": "c1", "mode": mode}).status_code == 200
+
+
+def inline(**changes):
+    case = make_case().model_dump()
+    return {"case": case | changes}
+
+
+def sized(question="q", content="x"):
+    case = make_case().model_dump()
+    return {"case": case | {"question": question, "sources": [s | {"content": content} for s in case["sources"]]}}
+
+
+@pytest.mark.parametrize("body", [sized(question="x" * 4001), sized(content="x" * 200_001)])
+def test_api_reconcile_bounds_how_much_text_one_request_can_send_to_a_model(store, tmp_path, body):
+    assert reconcile_client(store, tmp_path).post("/reconcile", json=body).status_code == 422
+
+
+def test_api_reconcile_shares_one_model_client_per_mode(store, tmp_path, monkeypatch):
+    made = []
+
+    class Shared(FakeLLM):
+        def __init__(self, mode, record_dir):
+            super().__init__()
+            made.append(mode)
+
+    monkeypatch.setattr(api_module, "LLM", Shared)
+    client = TestClient(create_app(store, cases={"c1": make_case()}, scratch=tmp_path))
+    for _ in range(2):
+        assert client.post("/reconcile", json={"case_id": "c1"}).status_code == 200
+    assert made == ["replay"]
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        inline(sources=make_case().model_dump()["sources"][:1]),
+        inline(sources=[make_case().model_dump()["sources"][0]] * 2),
+        inline(case_id="../../x"),
+        inline(sources=[s | {"source_id": "../../x"} for s in make_case().model_dump()["sources"]]),
+    ],
+)
+def test_api_reconcile_refuses_cases_it_cannot_reconcile_or_that_name_paths(store, tmp_path, body):
+    llm = FakeLLM()
+    response = reconcile_client(store, tmp_path, llm=llm).post("/reconcile", json=body)
+    assert response.status_code == 422
+
+
+def test_api_reconcile_without_a_recording_is_a_conflict(store, tmp_path):
+    client = reconcile_client(store, tmp_path, llm=FakeLLM(error=ReplayMiss("no recording")))
+    response = client.post("/reconcile", json={"case_id": "c1"})
+    assert response.status_code == 409
+    assert "resume" in response.json()["detail"]
 
 
 @pytest.mark.parametrize(

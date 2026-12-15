@@ -64,6 +64,7 @@
     "wait_s": 0.0,
     "input_tokens": 1505,
     "output_tokens": 600,
-    "source_id": null
+    "source_id": null,
+    "recorded_on": "2026-12-15"
   }
 }

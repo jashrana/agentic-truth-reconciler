@@ -4,10 +4,13 @@ import pytest
 from pydantic import ValidationError
 
 from agentic_truth_reconciler.models import (
+    Case,
     Claim,
+    ClaimDraft,
     Concept,
     LineItemSpec,
     Plan,
+    Source,
     Unit,
     from_base,
     to_base,
@@ -75,3 +78,24 @@ def test_claim_requires_source_and_defaults_to_valid():
     assert Claim(source_id="s", **fields).invalid is False
     with pytest.raises(ValidationError):
         Claim(**fields)
+
+
+@pytest.mark.parametrize("bad", ["../x", "a/b", "a\\b", "", "has space"])
+def test_ids_that_name_files_cannot_hold_path_characters(bad):
+    with pytest.raises(ValidationError):
+        Source(source_id=bad, source_type="filing_excerpt", content="x")
+    with pytest.raises(ValidationError):
+        Case(case_id=bad, company="Acme", doc_name="D", question="q", sources=[])
+
+
+def test_a_claim_value_with_a_huge_exponent_is_refused():
+    fields = dict.fromkeys(("source_label", "fiscal_period", "page_or_section", "evidence_quote"))
+    with pytest.raises(ValidationError):
+        ClaimDraft(key="k", value=Decimal("1E+9999999"), unit=Unit.USD, **fields)
+    assert ClaimDraft(key="k", value=Decimal("1577.5"), unit=Unit.USD, **fields).value == Decimal("1577.5")
+
+
+def test_a_formula_of_a_thousand_characters_is_not_a_plan():
+    long = "revenue_FY2019 " + "+ 1 " * 400
+    with pytest.raises(ValidationError):
+        Plan.model_validate({"items": [REVENUE], "formula": long, "answer_unit": "RATIO"})

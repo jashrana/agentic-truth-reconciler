@@ -24,6 +24,7 @@
     "wait_s": 1.0160000000000764,
     "input_tokens": 655,
     "output_tokens": 103,
-    "source_id": null
+    "source_id": null,
+    "recorded_on": "2026-12-15"
   }
 }

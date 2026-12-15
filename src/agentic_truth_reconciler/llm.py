@@ -6,6 +6,7 @@ import json
 import os
 import random
 import time
+from datetime import date
 from pathlib import Path
 from typing import Literal
 
@@ -89,7 +90,7 @@ class LLM:
             # Recorded too, so a replay fails this case the way the live run did.
             self._record(path, {"error": error.message})
             raise
-        recording = {"output": output.model_dump(mode="json"), "telemetry": telemetry.model_dump()}
+        recording = {"output": output.model_dump(mode="json"), "telemetry": telemetry.model_dump(mode="json")}
         self._record(path, recording)
         return output, telemetry
 
@@ -131,6 +132,7 @@ class LLM:
             wait_s=done - started - latency,
             input_tokens=input_tokens,
             output_tokens=output_tokens,
+            recorded_on=date.today(),
         )
 
     async def _pace(self):

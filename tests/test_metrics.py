@@ -1,5 +1,6 @@
 """Scoring on hand-built results."""
 
+from datetime import date
 from decimal import Decimal
 
 import pytest
@@ -73,7 +74,7 @@ def result(case_id="c1", a=None, b=None, telemetry=()):
     )
 
 
-def call(role, latency, source_id=None, model="m", tokens=(100, 10), wait=0):
+def call(role, latency, source_id=None, model="m", tokens=(100, 10), wait=0, recorded_on=None):
     return CallTelemetry(
         role=role,
         model=model,
@@ -82,6 +83,7 @@ def call(role, latency, source_id=None, model="m", tokens=(100, 10), wait=0):
         input_tokens=tokens[0],
         output_tokens=tokens[1],
         source_id=source_id,
+        recorded_on=recorded_on,
     )
 
 
@@ -196,6 +198,60 @@ def scored():
     return metrics.score(
         [result(telemetry=calls), omitted()], GOLD, {"c3": "boom"}, baselines
     )
+
+
+def two_model_report():
+    """c1 planned and baselined by `big`, c2 by `small`; both extracted by `small`."""
+    def run(case_id, model, b=None):
+        calls = [call("planner", 1, model=model), call("worker", 1, "A", model="small")]
+        return result(case_id, b=b, telemetry=calls)
+
+    baselines = {
+        "c1": (BaselineOutput(answer=Decimal(50), divergences=[]), call("baseline", 1, model="big")),
+        "c2": (BaselineOutput(answer=Decimal(9), divergences=[]), call("baseline", 1, model="small")),
+    }
+    results = [run("c1", "big"), run("c2", "small", [claim(REV, "B", "100"), claim(INC, "B", None)])]
+    return metrics.score(results, GOLD, {"c3": "boom"}, baselines)
+
+
+def test_score_records_which_model_handled_which_cases():
+    models = two_model_report()["models"]
+    assert models["planner"] == {
+        "big": {"cases": ["c1"], "correct": 1},
+        "small": {"cases": ["c2"], "correct": 1},
+    }
+    assert models["baseline"] == {
+        "big": {"cases": ["c1"], "correct": 1},
+        "small": {"cases": ["c2"], "correct": 0},
+    }
+    assert models["worker"] == {"small": {"cases": ["c1", "c2"]}}
+
+
+def test_markdown_names_the_models_and_flags_a_mix():
+    text = metrics.render_markdown(two_model_report())
+    assert "## Models used" in text
+    assert "| Planner | `big` | 1 | 1 | 1/1 |" in text
+    assert "| Baseline | `small` | 2 | 1 | 0/1 |" in text
+    assert "mixes models" in text
+    assert "mixes models" not in metrics.render_markdown(scored())
+
+
+def dated_report(days):
+    calls = [call("planner", 1, recorded_on=days[0]), call("worker", 1, "A", recorded_on=days[-1])]
+    return metrics.score([result(telemetry=calls)], GOLD)
+
+
+def test_report_gives_the_dates_the_calls_were_recorded():
+    report = dated_report([date(2026, 12, 14), date(2026, 12, 15)])
+    assert report["recorded"] == {"first": "2026-12-14", "last": "2026-12-15"}
+    assert "Recorded 2026-12-14 to 2026-12-15." in metrics.render_markdown(report)
+    same = dated_report([date(2026, 12, 15)])
+    assert "Recorded 2026-12-15." in metrics.render_markdown(same)
+
+
+def test_report_without_recording_dates_says_nothing_about_them():
+    assert scored()["recorded"] is None
+    assert "Recorded" not in metrics.render_markdown(scored())
 
 
 def test_score_counts_failed_cases_as_wrong():

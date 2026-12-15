@@ -183,6 +183,32 @@ def _accuracy(answers: dict, gold: dict, case_ids: list[str]) -> dict:
     return {"correct": correct, "total": len(case_ids)}
 
 
+def _models(results, baselines: dict, gold: dict) -> dict:
+    """Which model handled which cases, and how many it got right (workers: no count)."""
+    used = {"planner": {}, "worker": {}, "baseline": {}}
+    for result in results:
+        for call in result.telemetry:
+            if call.role in ("planner", "worker"):
+                used[call.role].setdefault(call.model, set()).add(result.case_id)
+    for case, (_, call) in baselines.items():
+        used["baseline"].setdefault(call.model, set()).add(case)
+    right = {
+        "planner": {r.case_id: answer_matches(r.answer, gold[r.case_id]["answer"]) for r in results},
+        "baseline": {
+            case: answer_matches(output.answer, gold[case]["answer"])
+            for case, (output, _) in baselines.items()
+        },
+    }
+    return {
+        role: {
+            model: {"cases": sorted(cases)}
+            | ({"correct": sum(right[role][c] for c in cases)} if role in right else {})
+            for model, cases in by_model.items()
+        }
+        for role, by_model in used.items()
+    }
+
+
 def score(results, gold: dict, failures: dict | None = None, baselines: dict | None = None) -> dict:
     """`failures` are cases that raised: they count as wrong but are not attributed to a stage."""
     failures = failures or {}
@@ -211,13 +237,20 @@ def score(results, gold: dict, failures: dict | None = None, baselines: dict | N
     baseline_answers = {case: output.answer for case, (output, _) in baselines.items()}
     raised = {case: set(output.divergences) for case, (output, _) in baselines.items()}
     pipeline_raised = {r.case_id: {i.divergence for i in r.items} for r in results}
+    days = sorted(
+        c.recorded_on.isoformat()
+        for c in [*calls, *(t for _, t in baselines.values())]
+        if c.recorded_on
+    )
     return {
         "cases": len(case_ids),
+        "recorded": {"first": days[0], "last": days[-1]} if days else None,
         "failed": failures,
         "accuracy": _accuracy(answers, gold, case_ids),
         "extraction": {"correct": extracted, "total": 2 * len(expected)},
         "divergence": {"pooled": prf(expected, predicted), "dirty": prf(dirty, predicted)},
         "attribution": {s: sum(found == s for found in stages.values()) for s in STAGES},
+        "models": _models(results, baselines, gold),
         "grounding": grounding([c for r in results for i in r.items for c in i.claims]),
         "hitl": hitl_precision(results, gold),
         "detection": _detection(pipeline_raised, gold, case_ids),
@@ -280,6 +313,43 @@ def _retriever_row(key: str, scores: dict | None) -> list:
     return [RETRIEVERS[key], *(f"{scores[m]:.3f}" for m in ("mrr_at_5", "ndcg_at_5", "recall_at_5"))]
 
 
+def _spans(numbers: list[int]) -> str:
+    """1, 2, 3, 7 -> '1-3, 7'."""
+    spans = []
+    for number in sorted(numbers):
+        if spans and number == spans[-1][1] + 1:
+            spans[-1][1] = number
+        else:
+            spans.append([number, number])
+    return ", ".join(str(a) if a == b else f"{a}-{b}" for a, b in spans)
+
+
+def _models_section(report: dict) -> list[str]:
+    place = {c["case_id"]: n for n, c in enumerate(report["per_case"], 1)}
+    rows = []
+    for role, by_model in report["models"].items():
+        for model, found in by_model.items():
+            right = f"{found['correct']}/{len(found['cases'])}" if "correct" in found else "-"
+            numbers = _spans([place[case] for case in found["cases"]])
+            rows.append([role.capitalize(), f"`{model}`", numbers, len(found["cases"]), right])
+    section = [
+        "## Models used",
+        ("Case numbers count the cases in id order. Correct is the share of those cases answered "
+        "correctly."),
+        _table(["Role", "Model", "Case numbers", "Cases", "Correct"], rows),
+    ]
+    if recorded := report.get("recorded"):
+        first, last = recorded["first"], recorded["last"]
+        section.insert(2, f"Recorded {first}." if first == last else f"Recorded {first} to {last}.")
+    if any(len(by_model) > 1 for role, by_model in report["models"].items() if role != "worker"):
+        section.append(
+            "The planner and baseline model changed part-way through the run. The "
+            "pipeline-versus-baseline comparison below therefore mixes models; read the "
+            "per-model rows above before treating it as one comparison."
+        )
+    return section
+
+
 def render_markdown(report: dict) -> str:
     perf, base = report["performance"], report["baseline"]
     pipeline, single = report["detection"], base["detection"]
@@ -301,6 +371,7 @@ def render_markdown(report: dict) -> str:
         "rounded answer with a trailing zero: `financebench_id_04980` (`$4.60` vs 4.6250) and "
         "`financebench_id_05718` (`$0.40` vs 0.3890). The ceiling for a perfect run on all 50 "
         "is 96%."),
+        *_models_section(report),
         "## Pipeline and single-prompt baseline",
         _table(
             ["", "Pipeline", "Baseline"],

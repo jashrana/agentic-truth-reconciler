@@ -72,7 +72,7 @@ def fake_run(monkeypatch, tmp_path, error=None):
             raise error
         return [], {}, {}
 
-    old = Store(tmp_path / "data" / "reconciler.db")
+    old = Store(tmp_path / "data" / "benchmark.db")
     old.log("old-run", "started", {})
     dataset = tmp_path / "evals" / "dataset"
     dataset.mkdir(parents=True)
@@ -100,7 +100,7 @@ def test_full_runs_start_with_a_clean_database(monkeypatch, tmp_path, argv, kept
     database, _ = fake_run(monkeypatch, tmp_path)
     run.main(argv)
     assert events(database) == (["old-run"] if kept else [])
-    assert [p.name for p in database.parent.iterdir()] == ["reconciler.db"]
+    assert [p.name for p in database.parent.iterdir()] == ["benchmark.db"]
 
 
 def test_a_stopped_run_keeps_the_old_database(monkeypatch, tmp_path):

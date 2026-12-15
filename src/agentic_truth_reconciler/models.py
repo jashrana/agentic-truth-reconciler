@@ -1,6 +1,7 @@
 """Data contracts shared by every stage of the pipeline."""
 
 import ast
+from datetime import date
 from decimal import Decimal
 from enum import StrEnum
 from typing import Literal
@@ -77,7 +78,7 @@ class LineItemSpec(BaseModel):
 
 class Plan(BaseModel):
     items: list[LineItemSpec]
-    formula: str
+    formula: str = Field(max_length=1000)
     answer_unit: Unit
 
     @model_validator(mode="after")
@@ -89,6 +90,8 @@ class Plan(BaseModel):
             tree = ast.parse(self.formula, mode="eval")
         except SyntaxError as exc:
             raise ValueError(f"formula is not an expression: {exc.msg}") from exc
+        except (RecursionError, MemoryError) as exc:
+            raise ValueError("formula is too deeply nested to read") from exc
         unplanned = {n.id for n in ast.walk(tree) if isinstance(n, ast.Name)} - set(keys)
         if unplanned:
             raise ValueError(f"formula names unplanned keys: {sorted(unplanned)}")
@@ -99,7 +102,7 @@ class ClaimDraft(BaseModel):
     """What a worker returns for one key. Values are as printed; None means not found."""
 
     key: str
-    value: Decimal | None
+    value: Decimal | None = Field(max_digits=30)
     unit: Unit | None
     source_label: str | None
     fiscal_period: str | None
@@ -129,17 +132,21 @@ class ExtractedClaimSet(BaseModel):
     claims: list[Claim]
 
 
+# Ids become file and directory names (.scratch/<run_id>/worker_<source_id>.json).
+_FILE_SAFE = r"^[\w.-]+$"
+
+
 class Source(BaseModel):
-    source_id: str
+    source_id: str = Field(pattern=_FILE_SAFE)
     source_type: Literal["filing_excerpt", "synthetic_ledger"]
-    content: str
+    content: str = Field(max_length=200_000)
 
 
 class Case(BaseModel):
-    case_id: str
+    case_id: str = Field(pattern=_FILE_SAFE)
     company: str
     doc_name: str
-    question: str
+    question: str = Field(max_length=4000)
     sources: list[Source]
 
 
@@ -159,6 +166,7 @@ class CallTelemetry(BaseModel):
     input_tokens: int
     output_tokens: int
     source_id: str | None = None  # set on worker calls
+    recorded_on: date | None = None  # the day a live call made this recording
 
 
 class ReconciliationResult(BaseModel):

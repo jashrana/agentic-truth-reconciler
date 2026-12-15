@@ -10,6 +10,22 @@
 - Answers match within 0.5% or within their printed rounding. That is loose for small ratios: a `0.01` answer accepts `0.005`-`0.015`.
 - Two cases cannot be scored as correct under this rule, because FinanceBench prints a rounded answer with a trailing zero: `financebench_id_04980` (`$4.60` vs 4.6250) and `financebench_id_05718` (`$0.40` vs 0.3890). The ceiling for a perfect run on all 50 is 96%.
 
+## Models used
+
+Case numbers count the cases in id order. Correct is the share of those cases answered correctly.
+
+Recorded 2026-12-15.
+
+| Role | Model | Case numbers | Cases | Correct |
+| --- | --- | --- | --- | --- |
+| Planner | `google:gemini-3.8-flash` | 1-10 | 10 | 9/10 |
+| Planner | `google:gemini-3.5-flash-lite` | 11-50 | 40 | 35/40 |
+| Worker | `google:gemini-3.5-flash-lite` | 1-50 | 50 | - |
+| Baseline | `google:gemini-3.8-flash` | 1-10 | 10 | 9/10 |
+| Baseline | `google:gemini-3.5-flash-lite` | 11-50 | 40 | 27/40 |
+
+The planner and baseline model changed part-way through the run. The pipeline-versus-baseline comparison below therefore mixes models; read the per-model rows above before treating it as one comparison.
+
 ## Pipeline and single-prompt baseline
 
 |  | Pipeline | Baseline |

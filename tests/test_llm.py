@@ -1,6 +1,7 @@
 """Offline tests for the LLM wrapper: scripted transport, fake clock."""
 
 import asyncio
+from datetime import date
 from itertools import pairwise
 
 import pytest
@@ -164,6 +165,13 @@ async def test_replay_returns_recording_without_transport(tmp_path, fake_time):
     assert replayed == recorded
     assert transport.calls == []
     assert [p.suffix for p in tmp_path.iterdir()] == [".json"]
+
+async def test_recordings_carry_the_date_they_were_made(tmp_path, fake_time):
+    _, live = await call(make("live", tmp_path, fake_time, scripted([ok()])))
+    assert live.recorded_on == date.today()
+    _, replayed = await call(make("replay", tmp_path, fake_time, scripted([])))
+    assert replayed.recorded_on == live.recorded_on
+
 
 async def test_replay_reports_the_recorded_model(tmp_path, fake_time):
     await call(make("live", tmp_path, fake_time, scripted([ok()])), model="recorded-model")

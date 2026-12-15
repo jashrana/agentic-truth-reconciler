@@ -11,8 +11,8 @@ dependencies = [
     "datasets>=5.2.0",
     "fastapi>=0.168.0",
     "fastembed>=0.9.1",
-    "helix-db>=0.5",
-    "helix-db-embedded>=0.4",
+    "helix-db>=0.5,<0.6",
+    "helix-db-embedded>=0.4,<0.5",
     "httpx>=0.29.0",
     "huggingface-hub>=1.31.0",
     "numpy>=2.5.5",
@@ -36,6 +36,9 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
+    "ipykernel>=7.4.0",
+    "kaleido>=1.5.2",
+    "nbconvert>=7.18.0",
     "pytest>=9.2.0",
     "pytest-asyncio>=1.5.0",
     "ruff>=0.17.7",

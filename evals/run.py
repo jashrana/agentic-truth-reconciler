@@ -85,7 +85,7 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument(
         "--reset-db",
         action=argparse.BooleanOptionalAction,
-        help="replace data/reconciler.db (default: yes for a full run, no with --case)",
+        help="replace data/benchmark.db (default: yes for a full run, no with --case)",
     )
     args = parser.parse_args(argv)
 
@@ -107,7 +107,7 @@ def main(argv: list[str] | None = None) -> None:
     # A reset builds a new database beside the old one, which is replaced only if the run
     # finishes, so a stopped run does not cost the existing reviews and audit trail.
     reset = args.case is None if args.reset_db is None else args.reset_db
-    database = ROOT / "data" / "reconciler.db"
+    database = ROOT / "data" / "benchmark.db"  # the review queue lives in reconciler.db
     target = database.with_name(database.name + ".new") if reset else database
     if reset:
         target.unlink(missing_ok=True)
