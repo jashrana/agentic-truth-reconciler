@@ -13,25 +13,25 @@
 #architecture-fonts-root .diagram-container { overflow-x:visible }
 }</style><marker id="architecture-fonts-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#566072"/></marker></defs>
 <rect width="100%" height="100%" fill="#ffffff"/>
-<line x1="160" y1="176" x2="192" y2="176" stroke="#566072" stroke-width="1.5" marker-end="url(#architecture-fonts-arrow)"/>
-<line x1="160" y1="288" x2="192" y2="288" stroke="#566072" stroke-width="1.5" marker-end="url(#architecture-fonts-arrow)"/>
-<line x1="348" y1="232" x2="380" y2="232" stroke="#566072" stroke-width="1.5" marker-end="url(#architecture-fonts-arrow)"/>
-<line x1="576" y1="232" x2="608" y2="232" stroke="#566072" stroke-width="1.5" marker-end="url(#architecture-fonts-arrow)"/>
-<line x1="764" y1="232" x2="796" y2="232" stroke="#566072" stroke-width="1.5" marker-end="url(#architecture-fonts-arrow)"/>
-<path d="M478 336 V368 Q478 376 486 376 H858 Q866 376 866 368 V336" fill="none" stroke="#566072" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#architecture-fonts-arrow)"/>
-<rect x="620" y="368" width="104" height="16" fill="#ffffff"/>
-<text text-anchor="middle" x="672" y="380" font-family="'Source Sans 3',system-ui,sans-serif" font-size="12" font-weight="600" fill="#566072" letter-spacing="0.1em">SKIPS REVIEW</text>
+<line x1="160" y1="176" x2="184" y2="176" stroke="#566072" stroke-width="1.5" marker-end="url(#architecture-fonts-arrow)"/>
+<line x1="160" y1="288" x2="184" y2="288" stroke="#566072" stroke-width="1.5" marker-end="url(#architecture-fonts-arrow)"/>
+<line x1="340" y1="232" x2="364" y2="232" stroke="#566072" stroke-width="1.5" marker-end="url(#architecture-fonts-arrow)"/>
+<line x1="588" y1="232" x2="612" y2="232" stroke="#566072" stroke-width="1.5" marker-end="url(#architecture-fonts-arrow)"/>
+<line x1="768" y1="232" x2="792" y2="232" stroke="#566072" stroke-width="1.5" marker-end="url(#architecture-fonts-arrow)"/>
+<path d="M476 336 V368 Q476 376 484 376 H854 Q862 376 862 368 V336" fill="none" stroke="#566072" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#architecture-fonts-arrow)"/>
+<rect x="617" y="368" width="104" height="16" fill="#ffffff"/>
+<text text-anchor="middle" x="669" y="380" font-family="'Source Sans 3',system-ui,sans-serif" font-size="12" font-weight="600" fill="#566072" letter-spacing="0.1em">SKIPS REVIEW</text>
 <text x="24" y="44" font-family="'Source Serif 4',Georgia,serif" font-size="24" font-weight="600" fill="#1b2330">The AI reads. Code decides. A person settles real conflicts.</text>
 <rect x="24" y="96" width="64" height="24" rx="2" fill="#ffffff" stroke="#8b93a1" stroke-width="1"/>
 <text x="32" y="113" font-family="'Source Sans 3',system-ui,sans-serif" font-size="12" font-weight="600" fill="#566072" letter-spacing="0.12em">INPUTS</text>
-<rect x="192" y="96" width="36" height="24" rx="2" fill="#2a6f97" stroke="#2a6f97" stroke-width="1"/>
-<text x="200" y="113" font-family="'Source Sans 3',system-ui,sans-serif" font-size="12" font-weight="600" fill="#ffffff" letter-spacing="0.12em">AI</text>
-<rect x="380" y="96" width="56" height="24" rx="2" fill="#1b2330" stroke="#1b2330" stroke-width="1"/>
-<text x="388" y="113" font-family="'Source Sans 3',system-ui,sans-serif" font-size="12" font-weight="600" fill="#ffffff" letter-spacing="0.12em">CODE</text>
-<rect x="608" y="96" width="72" height="24" rx="2" fill="#ffffff" stroke="#1b2330" stroke-width="1"/>
-<text x="616" y="113" font-family="'Source Sans 3',system-ui,sans-serif" font-size="12" font-weight="600" fill="#1b2330" letter-spacing="0.12em">PERSON</text>
-<rect x="796" y="96" width="56" height="24" rx="2" fill="#1b2330" stroke="#1b2330" stroke-width="1"/>
-<text x="804" y="113" font-family="'Source Sans 3',system-ui,sans-serif" font-size="12" font-weight="600" fill="#ffffff" letter-spacing="0.12em">CODE</text>
+<rect x="184" y="96" width="36" height="24" rx="2" fill="#2a6f97" stroke="#2a6f97" stroke-width="1"/>
+<text x="192" y="113" font-family="'Source Sans 3',system-ui,sans-serif" font-size="12" font-weight="600" fill="#ffffff" letter-spacing="0.12em">AI</text>
+<rect x="364" y="96" width="56" height="24" rx="2" fill="#1b2330" stroke="#1b2330" stroke-width="1"/>
+<text x="372" y="113" font-family="'Source Sans 3',system-ui,sans-serif" font-size="12" font-weight="600" fill="#ffffff" letter-spacing="0.12em">CODE</text>
+<rect x="612" y="96" width="72" height="24" rx="2" fill="#ffffff" stroke="#1b2330" stroke-width="1"/>
+<text x="620" y="113" font-family="'Source Sans 3',system-ui,sans-serif" font-size="12" font-weight="600" fill="#1b2330" letter-spacing="0.12em">PERSON</text>
+<rect x="792" y="96" width="56" height="24" rx="2" fill="#1b2330" stroke="#1b2330" stroke-width="1"/>
+<text x="800" y="113" font-family="'Source Sans 3',system-ui,sans-serif" font-size="12" font-weight="600" fill="#ffffff" letter-spacing="0.12em">CODE</text>
 <rect x="24" y="128" width="136" height="96" rx="6" fill="#f4f5f7" stroke="#8b93a1" stroke-width="1"/>
 <text x="36" y="160" font-family="'Source Sans 3',system-ui,sans-serif" font-size="14" font-weight="600" fill="#1b2330">SEC 10-K filing</text>
 <text x="36" y="184" font-family="'Source Code Pro',ui-monospace,monospace" font-size="12" font-weight="400" fill="#566072">Source A</text>
@@ -40,40 +40,40 @@
 <text x="36" y="272" font-family="'Source Sans 3',system-ui,sans-serif" font-size="14" font-weight="600" fill="#1b2330">Internal ledger</text>
 <text x="36" y="296" font-family="'Source Code Pro',ui-monospace,monospace" font-size="12" font-weight="400" fill="#566072">Source B</text>
 <text x="36" y="316" font-family="'Source Sans 3',system-ui,sans-serif" font-size="14" font-weight="400" fill="#566072">synthetic</text>
-<rect x="192" y="128" width="156" height="208" rx="6" fill="#ffffff" stroke="#2a6f97" stroke-width="2"/>
-<text x="204" y="160" font-family="'Source Sans 3',system-ui,sans-serif" font-size="15" font-weight="600" fill="#2a6f97">AI reads both</text>
-<text x="204" y="190" font-family="'Source Sans 3',system-ui,sans-serif" font-size="14" font-weight="400" fill="#1b2330">Picks the numbers</text>
-<text x="204" y="210" font-family="'Source Sans 3',system-ui,sans-serif" font-size="14" font-weight="400" fill="#1b2330">it needs, then</text>
-<text x="204" y="230" font-family="'Source Sans 3',system-ui,sans-serif" font-size="14" font-weight="400" fill="#1b2330">quotes each one</text>
-<text x="204" y="250" font-family="'Source Sans 3',system-ui,sans-serif" font-size="14" font-weight="400" fill="#1b2330">word for word,</text>
-<text x="204" y="270" font-family="'Source Sans 3',system-ui,sans-serif" font-size="14" font-weight="400" fill="#1b2330">with its page.</text>
-<text x="204" y="316" font-family="'Source Code Pro',ui-monospace,monospace" font-size="12" font-weight="400" fill="#566072">planner · workers</text>
-<rect x="380" y="128" width="196" height="208" rx="6" fill="#1b2330" stroke="#1b2330" stroke-width="1"/>
-<text x="392" y="162" font-family="'Source Serif 4',Georgia,serif" font-size="18" font-weight="600" fill="#ffffff">Code decides</text>
-<text x="392" y="182" font-family="'Source Sans 3',system-ui,sans-serif" font-size="14" font-weight="400" fill="#dfe3ea">One verdict per line:</text>
-<rect x="392" y="192" width="172" height="22" rx="2" fill="#e6f4ec" stroke="#1c6b3a" stroke-width="1"/>
-<text x="402" y="208" font-family="'Source Sans 3',system-ui,sans-serif" font-size="13" font-weight="600" fill="#1c6b3a">Sources agree</text>
-<rect x="392" y="218" width="172" height="22" rx="2" fill="#fbeaea" stroke="#a4262c" stroke-width="1"/>
-<text x="402" y="234" font-family="'Source Sans 3',system-ui,sans-serif" font-size="13" font-weight="600" fill="#a4262c">Real disagreement</text>
-<rect x="392" y="244" width="172" height="22" rx="2" fill="#fdf0dc" stroke="#8a4b00" stroke-width="1"/>
-<text x="402" y="260" font-family="'Source Sans 3',system-ui,sans-serif" font-size="13" font-weight="600" fill="#8a4b00">Missing from ledger</text>
-<rect x="392" y="270" width="172" height="22" rx="2" fill="#efeafa" stroke="#5b3aa6" stroke-width="1"/>
-<text x="402" y="286" font-family="'Source Sans 3',system-ui,sans-serif" font-size="13" font-weight="600" fill="#5b3aa6">Same fact, new label</text>
-<text x="392" y="316" font-family="'Source Code Pro',ui-monospace,monospace" font-size="12" font-weight="400" fill="#dfe3ea">tolerance: 0.5%</text>
-<rect x="608" y="128" width="156" height="208" rx="6" fill="#ffffff" stroke="#1b2330" stroke-width="1.5"/>
-<text x="620" y="160" font-family="'Source Sans 3',system-ui,sans-serif" font-size="15" font-weight="600" fill="#1b2330">A person decides</text>
-<text x="620" y="190" font-family="'Source Sans 3',system-ui,sans-serif" font-size="14" font-weight="400" fill="#1b2330">Only real</text>
-<text x="620" y="210" font-family="'Source Sans 3',system-ui,sans-serif" font-size="14" font-weight="400" fill="#1b2330">disagreements</text>
-<text x="620" y="230" font-family="'Source Sans 3',system-ui,sans-serif" font-size="14" font-weight="400" fill="#1b2330">arrive here.</text>
-<text x="620" y="250" font-family="'Source Sans 3',system-ui,sans-serif" font-size="14" font-weight="400" fill="#1b2330">Approve a source</text>
-<text x="620" y="270" font-family="'Source Sans 3',system-ui,sans-serif" font-size="14" font-weight="400" fill="#1b2330">or type a value.</text>
-<text x="620" y="316" font-family="'Source Code Pro',ui-monospace,monospace" font-size="12" font-weight="400" fill="#566072">review queue</text>
-<rect x="796" y="128" width="140" height="208" rx="6" fill="#f4f5f7" stroke="#8b93a1" stroke-width="1"/>
-<text x="808" y="160" font-family="'Source Sans 3',system-ui,sans-serif" font-size="15" font-weight="600" fill="#1b2330">Final answer</text>
-<text x="808" y="190" font-family="'Source Sans 3',system-ui,sans-serif" font-size="14" font-weight="400" fill="#1b2330">Answer is</text>
-<text x="808" y="210" font-family="'Source Sans 3',system-ui,sans-serif" font-size="14" font-weight="400" fill="#1b2330">recomputed and</text>
-<text x="808" y="230" font-family="'Source Sans 3',system-ui,sans-serif" font-size="14" font-weight="400" fill="#1b2330">saved in an</text>
-<text x="808" y="250" font-family="'Source Sans 3',system-ui,sans-serif" font-size="14" font-weight="400" fill="#1b2330">audit trail.</text>
-<text x="808" y="316" font-family="'Source Code Pro',ui-monospace,monospace" font-size="12" font-weight="400" fill="#566072">SQLite</text>
+<rect x="184" y="128" width="156" height="208" rx="6" fill="#ffffff" stroke="#2a6f97" stroke-width="2"/>
+<text x="196" y="160" font-family="'Source Sans 3',system-ui,sans-serif" font-size="15" font-weight="600" fill="#2a6f97">AI reads both</text>
+<text x="196" y="190" font-family="'Source Sans 3',system-ui,sans-serif" font-size="14" font-weight="400" fill="#1b2330">Picks the numbers</text>
+<text x="196" y="210" font-family="'Source Sans 3',system-ui,sans-serif" font-size="14" font-weight="400" fill="#1b2330">it needs, then</text>
+<text x="196" y="230" font-family="'Source Sans 3',system-ui,sans-serif" font-size="14" font-weight="400" fill="#1b2330">quotes each one</text>
+<text x="196" y="250" font-family="'Source Sans 3',system-ui,sans-serif" font-size="14" font-weight="400" fill="#1b2330">word for word,</text>
+<text x="196" y="270" font-family="'Source Sans 3',system-ui,sans-serif" font-size="14" font-weight="400" fill="#1b2330">with its page.</text>
+<text x="196" y="316" font-family="'Source Code Pro',ui-monospace,monospace" font-size="12" font-weight="400" fill="#566072">planner · workers</text>
+<rect x="364" y="128" width="224" height="208" rx="6" fill="#1b2330" stroke="#1b2330" stroke-width="1"/>
+<text x="376" y="162" font-family="'Source Serif 4',Georgia,serif" font-size="18" font-weight="600" fill="#ffffff">Code decides</text>
+<text x="376" y="182" font-family="'Source Sans 3',system-ui,sans-serif" font-size="14" font-weight="400" fill="#dfe3ea">One verdict per line:</text>
+<rect x="376" y="192" width="200" height="22" rx="2" fill="#e6f4ec" stroke="#1c6b3a" stroke-width="1"/>
+<text x="384" y="208" font-family="'Source Sans 3',system-ui,sans-serif" font-size="12.5" font-weight="600" fill="#1c6b3a">Sources agree</text>
+<rect x="376" y="218" width="200" height="22" rx="2" fill="#fbeaea" stroke="#a4262c" stroke-width="1"/>
+<text x="384" y="234" font-family="'Source Sans 3',system-ui,sans-serif" font-size="12.5" font-weight="600" fill="#a4262c">Real disagreement</text>
+<rect x="376" y="244" width="200" height="22" rx="2" fill="#fdf0dc" stroke="#8a4b00" stroke-width="1"/>
+<text x="384" y="260" font-family="'Source Sans 3',system-ui,sans-serif" font-size="12.5" font-weight="600" fill="#8a4b00">Missing from the ledger</text>
+<rect x="376" y="270" width="200" height="22" rx="2" fill="#efeafa" stroke="#5b3aa6" stroke-width="1"/>
+<text x="384" y="286" font-family="'Source Sans 3',system-ui,sans-serif" font-size="12.5" font-weight="600" fill="#5b3aa6">Same fact, different label</text>
+<text x="376" y="316" font-family="'Source Code Pro',ui-monospace,monospace" font-size="12" font-weight="400" fill="#dfe3ea">tolerance: 0.5%</text>
+<rect x="612" y="128" width="156" height="208" rx="6" fill="#ffffff" stroke="#1b2330" stroke-width="1.5"/>
+<text x="624" y="160" font-family="'Source Sans 3',system-ui,sans-serif" font-size="15" font-weight="600" fill="#1b2330">A person decides</text>
+<text x="624" y="190" font-family="'Source Sans 3',system-ui,sans-serif" font-size="14" font-weight="400" fill="#1b2330">Only real</text>
+<text x="624" y="210" font-family="'Source Sans 3',system-ui,sans-serif" font-size="14" font-weight="400" fill="#1b2330">disagreements</text>
+<text x="624" y="230" font-family="'Source Sans 3',system-ui,sans-serif" font-size="14" font-weight="400" fill="#1b2330">arrive here.</text>
+<text x="624" y="250" font-family="'Source Sans 3',system-ui,sans-serif" font-size="14" font-weight="400" fill="#1b2330">Approve a source</text>
+<text x="624" y="270" font-family="'Source Sans 3',system-ui,sans-serif" font-size="14" font-weight="400" fill="#1b2330">or type a value.</text>
+<text x="624" y="316" font-family="'Source Code Pro',ui-monospace,monospace" font-size="12" font-weight="400" fill="#566072">review queue</text>
+<rect x="792" y="128" width="140" height="208" rx="6" fill="#f4f5f7" stroke="#8b93a1" stroke-width="1"/>
+<text x="804" y="160" font-family="'Source Sans 3',system-ui,sans-serif" font-size="15" font-weight="600" fill="#1b2330">Final answer</text>
+<text x="804" y="190" font-family="'Source Sans 3',system-ui,sans-serif" font-size="14" font-weight="400" fill="#1b2330">Answer is</text>
+<text x="804" y="210" font-family="'Source Sans 3',system-ui,sans-serif" font-size="14" font-weight="400" fill="#1b2330">recomputed and</text>
+<text x="804" y="230" font-family="'Source Sans 3',system-ui,sans-serif" font-size="14" font-weight="400" fill="#1b2330">saved in an</text>
+<text x="804" y="250" font-family="'Source Sans 3',system-ui,sans-serif" font-size="14" font-weight="400" fill="#1b2330">audit trail.</text>
+<text x="804" y="316" font-family="'Source Code Pro',ui-monospace,monospace" font-size="12" font-weight="400" fill="#566072">SQLite</text>
 <text x="24" y="432" font-family="'Source Sans 3',system-ui,sans-serif" font-size="14" font-weight="400" fill="#566072">Source B is a synthetic ledger we built, so the disagreements are planted, not real-world.</text>
 </svg>
