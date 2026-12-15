@@ -190,6 +190,7 @@ const out = {
   missed: Object.keys(DATA.retrieval.methods).map((m) => [m, L.missed(m).length]),
   rank: [L.rankText(null), L.rankText(undefined), L.rankText(3)],
   shown: [L.shown(null, "x"), L.shown("null", "x"), L.shown("", "x"), L.shown("0", "x"), L.shown("Page 66", "x")],
+  values: DATA.cases.flatMap((c) => c.items.map((i) => [c.case_id, i.key, i.verdict, L.valueLine(i)])),
   verdicts: L.verdictsOf(DATA.cases.find((c) => c.case_id === "financebench_id_04412")),
 };
 console.log(JSON.stringify(out));
@@ -264,3 +265,34 @@ def test_a_missed_case_has_no_rank_to_show(logic):
 
 def test_a_missing_field_reads_as_the_fallback(logic):
     assert logic["shown"] == ["x", "x", "x", "0", "Page 66"]
+
+
+def test_the_value_line_says_what_kind_of_value_it_is(logic):
+    lines = {(case, key): (verdict, line) for case, key, verdict, line in logic["values"]}
+    assert lines[("financebench_id_04412", "revenue_FY2020")] == (
+        "SOURCE_CONFLICT",
+        "Provisional value (Source A): 65,398 USD millions",
+    )
+    assert lines[("financebench_id_02608", "net_income_FY2015")][1] == "Reconciled value: 1,233 USD millions"
+    assert lines[("financebench_id_02981", "revenue_FY2020")][1] == "Value used (Source A only): 11,303 USD millions"
+    assert lines[("financebench_id_03882", "accounts_receivable_FY2020")][1] == "Value used (Source A): 1,615.9 USD millions"
+
+
+def test_only_a_confirmed_match_is_called_reconciled_and_every_value_uses_the_unit_source_a_recorded(logic):
+    unit_of_a = {
+        (case["case_id"], item["key"]): next(c["unit"] for c in item["claims"] if c["source"] == "A")
+        for case in PAYLOAD["cases"]
+        for item in case["items"]
+    }
+    assert len(logic["values"]) == len(unit_of_a) > 100
+    for case, key, verdict, line in logic["values"]:
+        assert line, (case, key)
+        assert ("Reconciled value" in line) == (verdict == "CONFIRMED_MATCH"), (case, key)
+        assert page._UNITS[unit_of_a[(case, key)]] in line and "USD:" not in line, (case, key)
+
+
+def test_the_four_overview_tiles_are_two_by_two_and_stack_on_a_phone(shown):
+    css = style(shown)
+    assert re.search(r"\.tiles\{[^}]*grid-template-columns:repeat\(2,1fr\)[^}]*grid-auto-rows:1fr", css)
+    assert re.search(r"@media\(max-width:699px\)\{\.tiles\{grid-template-columns:1fr;grid-auto-rows:auto\}\}", css)
+    assert "Reconciled value in USD" not in code(shown)

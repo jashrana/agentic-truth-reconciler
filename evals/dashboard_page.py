@@ -45,8 +45,8 @@ fieldset label{display:flex;align-items:center;gap:8px;color:var(--ink);font-siz
 input[type=radio]{width:20px;height:20px;margin:0}
 input,select{font:16px var(--sans);color:var(--ink);background:var(--ground);border:1px solid var(--control);
 border-radius:4px;padding:8px 10px;min-height:44px;max-width:100%}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:16px}
-.tile{border-top:2px solid var(--ink);padding-top:12px;min-width:0}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);grid-auto-rows:1fr;gap:24px;margin-top:16px}
+.tile{border-top:2px solid var(--ink);padding-top:12px;min-width:0;display:flex;flex-direction:column}
 .tile h3{font:600 16px var(--sans);color:var(--muted);margin:0}
 .group{font-weight:600;margin:16px 0 0}
 .figs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
@@ -54,7 +54,7 @@ border-radius:4px;padding:8px 10px;min-height:44px;max-width:100%}
 .who{display:flex;align-items:center;gap:6px;font-size:14px;margin:8px 0 0}
 .swatch{width:12px;height:12px;border:1px solid var(--ink);display:inline-block}
 .swatch.pipeline{background:var(--steel)}.swatch.baseline{background:var(--ochre)}
-.tile .caveat{border-top:1px solid var(--rule);margin-top:12px;padding-top:8px}
+.tile .caveat{border-top:1px solid var(--rule);margin-top:auto;padding-top:8px;max-width:none}.tile .figs{margin-bottom:12px}
 figure{margin:16px 0;max-width:760px}svg{display:block;max-width:100%}
 svg text{font:14px var(--sans);fill:var(--ink);font-variant-numeric:tabular-nums}
 .axis{stroke:var(--control);stroke-width:1}.fill{stroke:var(--ink);stroke-width:1}
@@ -90,6 +90,7 @@ border:1px solid var(--ink);vertical-align:middle;margin-right:8px}
 .back{display:inline-block;margin-top:16px}
 footer{margin-top:48px;padding-bottom:40px;color:var(--muted);font-size:13px}
 footer p:first-child{border-top:1px solid var(--rule);padding-top:16px;max-width:none}
+@media(max-width:699px){.tiles{grid-template-columns:1fr;grid-auto-rows:auto}}
 @media(max-width:600px){header,main,footer{padding:0 16px}
 .pair{grid-template-columns:1fr}.barcell{width:auto;white-space:normal}
 table,tbody,tr,th,td{display:block;width:auto}thead{position:absolute;left:-9999px}
@@ -167,9 +168,16 @@ function diffVsA(a, b) {
   const share = x === 0 ? "" : ` (${Number((100 * Math.abs(gap) / Math.abs(x)).toFixed(1))}%)`;
   return `Source B is ${fmt(Math.abs(gap))} ${unitName(a.unit)} ${gap > 0 ? "above" : "below"} Source A${share}.`;
 }
+// Only a confirmed match is "reconciled"; every other verdict uses Source A's value, in the unit Source A recorded.
+const VALUE_LABEL = { CONFIRMED_MATCH: "Reconciled value", SOURCE_CONFLICT: "Provisional value (Source A)", SILENT_OMISSION: "Value used (Source A only)" };
+function valueLine(item) {
+  const a = item.claims.find((c) => c.source === "A");
+  if (notRecorded(item.value) || !a || notRecorded(a.value)) return null;
+  return `${VALUE_LABEL[item.verdict] || "Value used (Source A)"}: ${amount(a.value)} ${unitName(a.unit)}`;
+}
 function missed(method) { return DATA.retrieval.per_case.filter((r) => r.gold_rank[method] === null || r.gold_rank[method] === undefined); }
 function rankText(r) { return r === null || r === undefined ? "not in the top 5" : "ranked " + r; }
-var Logic = { notRecorded, shown, groups, barRows, accuracy, accuracyScope, verdictsOf, filterCases, sortCases, evidenceStatus, diffVsA, missed, rankText };
+var Logic = { notRecorded, shown, groups, barRows, accuracy, accuracyScope, verdictsOf, filterCases, sortCases, evidenceStatus, diffVsA, valueLine, missed, rankText };
 
 // ---- DOM: every string goes in as text, never as markup ----
 function h(tag, props, ...kids) {
@@ -316,7 +324,7 @@ function itemView(item) {
   return h("div", { class: "item" },
     h("p", { class: "item-head" }, h("code", {}, item.key),
       notRecorded(item.verdict) ? "No verdict" : [badge(item.verdict), UI.verdicts[item.verdict]]),
-    notRecorded(item.value) ? null : h("p", {}, "Reconciled value in USD: ", h("strong", {}, amount(item.value))),
+    Logic.valueLine(item) ? h("p", {}, Logic.valueLine(item)) : null,
     h("div", { class: "pair" }, sourceView("Source A: SEC filing", a), sourceView("Source B: internal ledger", b)),
     h("p", {}, h("strong", {}, "Against Source A. "), a && b ? Logic.diffVsA(a, b) : "One source has no claim, so there is nothing to compare."));
 }
