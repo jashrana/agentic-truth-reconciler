@@ -3,3 +3,37 @@ address = "127.0.0.1"
 
 [browser]
 gatherUsageStats = false
+
+# The Audit Ledger: tokens from DESIGN.md. Light, flat, one type family, colour only for verdicts.
+[theme]
+base = "light"
+primaryColor = "#1b2330"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f4f5f7"
+textColor = "#1b2330"
+linkColor = "#1f5b80"
+borderColor = "#8b93a1"
+font = "sans-serif"
+headingFont = "serif"
+codeFont = "monospace"
+baseFontSize = 16
+codeFontSize = "0.875rem"
+baseRadius = "0.25rem"
+buttonRadius = "0.25rem"
+headingFontSizes = ["1.9375rem", "1.5625rem", "1.25rem", "1rem", "0.875rem", "0.8125rem"]
+headingFontWeights = [600, 600, 600, 600, 600, 600]
+redColor = "#a4262c"
+redBackgroundColor = "#fbeaea"
+redTextColor = "#a4262c"
+orangeColor = "#8a4b00"
+orangeBackgroundColor = "#fdf0dc"
+orangeTextColor = "#8a4b00"
+violetColor = "#5b3aa6"
+violetBackgroundColor = "#efeafa"
+violetTextColor = "#5b3aa6"
+greenColor = "#1c6b3a"
+greenBackgroundColor = "#e6f4ec"
+greenTextColor = "#1c6b3a"
+grayColor = "#475063"
+grayBackgroundColor = "#eceef2"
+grayTextColor = "#475063"
