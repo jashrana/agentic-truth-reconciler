@@ -1818,10 +1818,10 @@
     "semantic_hash": "22988ed50005533fb0a65e3171c3ffc4"
   },
   "README.md": {
-    "mtime": 1797344063.7138863,
-    "seen": 1797365530.9098783,
-    "ast_hash": "dd307317a35af052ee1cff863992392a",
-    "semantic_hash": "dd307317a35af052ee1cff863992392a"
+    "mtime": 1797367851.7890172,
+    "seen": 1797368820.6329718,
+    "ast_hash": "155f3745eaed8814dd32010a6c85fb4f",
+    "semantic_hash": "155f3745eaed8814dd32010a6c85fb4f"
   },
   "docs/adr/0001-second-source-design.md": {
     "mtime": 1797343955.9138863,
@@ -1992,16 +1992,16 @@
     "semantic_hash": "2c5ef39f5b5ec85d26c32651b1142ca1"
   },
   "docs/img/architecture.png": {
-    "mtime": 1797345916.7692294,
-    "seen": 1797365530.9098783,
-    "ast_hash": "36011c49cbd73e2fd11fa83fe4bb5d92",
-    "semantic_hash": "36011c49cbd73e2fd11fa83fe4bb5d92"
+    "mtime": 1797366315.6362102,
+    "seen": 1797368820.6329718,
+    "ast_hash": "d632bbe6ba646df6af95daa1d94a311b",
+    "semantic_hash": "d632bbe6ba646df6af95daa1d94a311b"
   },
   "docs/img/architecture.svg": {
-    "mtime": 1797345917.6061032,
-    "seen": 1797365530.9098783,
-    "ast_hash": "a950088d339daac98a96cf4632a65db3",
-    "semantic_hash": "a950088d339daac98a96cf4632a65db3"
+    "mtime": 1797366315.646212,
+    "seen": 1797368820.6329718,
+    "ast_hash": "d1fb5f67939a570d91cc8ff5fa832354",
+    "semantic_hash": "d1fb5f67939a570d91cc8ff5fa832354"
   },
   "docs/img/case-conflict.png": {
     "mtime": 1797345645.7829776,
@@ -2038,5 +2038,77 @@
     "seen": 1797365530.9098783,
     "ast_hash": "5125fe9b0197e5d40c67010bdb586570",
     "semantic_hash": "5125fe9b0197e5d40c67010bdb586570"
+  },
+  "docs/ARCHITECTURE.md": {
+    "mtime": 1797367303.8883944,
+    "seen": 1797368820.6329718,
+    "ast_hash": "1e86f82d80d2a24a731b3e17c474fc56",
+    "semantic_hash": "1e86f82d80d2a24a731b3e17c474fc56"
+  },
+  "Claude outputs/system-design.png": {
+    "mtime": 1797368659.0872526,
+    "seen": 1797368820.6329718,
+    "ast_hash": "df0687e52713bc3c9f214047fae08d06",
+    "semantic_hash": "df0687e52713bc3c9f214047fae08d06"
+  },
+  "docs/img/data-model.png": {
+    "mtime": 1797367302.786089,
+    "seen": 1797368820.6329718,
+    "ast_hash": "da4eda17ee5d13f49eee4efcc05b7952",
+    "semantic_hash": "da4eda17ee5d13f49eee4efcc05b7952"
+  },
+  "docs/img/data-model.svg": {
+    "mtime": 1797367302.7940893,
+    "seen": 1797368820.6329718,
+    "ast_hash": "ae03ad0d5ff188d642dcbd9553ef061c",
+    "semantic_hash": "ae03ad0d5ff188d642dcbd9553ef061c"
+  },
+  "docs/img/request-flow.png": {
+    "mtime": 1797367302.0777879,
+    "seen": 1797368820.6329718,
+    "ast_hash": "86dc559aa8b359e64edfe0d024f121a7",
+    "semantic_hash": "86dc559aa8b359e64edfe0d024f121a7"
+  },
+  "docs/img/request-flow.svg": {
+    "mtime": 1797367302.672842,
+    "seen": 1797368820.6329718,
+    "ast_hash": "0539367b6c5578b6aca49fae6c06cddb",
+    "semantic_hash": "0539367b6c5578b6aca49fae6c06cddb"
+  },
+  "docs/img/scalability.png": {
+    "mtime": 1797367303.397871,
+    "seen": 1797368820.6329718,
+    "ast_hash": "a0742f0afa44fb944a38005ec262b66a",
+    "semantic_hash": "a0742f0afa44fb944a38005ec262b66a"
+  },
+  "docs/img/scalability.svg": {
+    "mtime": 1797367303.4093983,
+    "seen": 1797368820.6329718,
+    "ast_hash": "863e2ba398e125dd8f2d661e1169d7d2",
+    "semantic_hash": "863e2ba398e125dd8f2d661e1169d7d2"
+  },
+  "docs/img/system-design.png": {
+    "mtime": 1797367303.5179565,
+    "seen": 1797368820.6329718,
+    "ast_hash": "ab82f5bdd043f92ede9ae7a1e0a79f66",
+    "semantic_hash": "ab82f5bdd043f92ede9ae7a1e0a79f66"
+  },
+  "docs/img/system-design.svg": {
+    "mtime": 1797367303.8728242,
+    "seen": 1797368820.6329718,
+    "ast_hash": "b907a9104eb1f5b1b8be851685eb50b7",
+    "semantic_hash": "b907a9104eb1f5b1b8be851685eb50b7"
+  },
+  "docs/img/tech-stack.png": {
+    "mtime": 1797366543.2627513,
+    "seen": 1797368820.6329718,
+    "ast_hash": "1d24ccf0755c87d53920669359467f45",
+    "semantic_hash": "1d24ccf0755c87d53920669359467f45"
+  },
+  "docs/img/tech-stack.svg": {
+    "mtime": 1797366543.707611,
+    "seen": 1797368820.6329718,
+    "ast_hash": "481a5ac1c4c4f3d0b7af987f5ec07bf3",
+    "semantic_hash": "481a5ac1c4c4f3d0b7af987f5ec07bf3"
   }
 }
