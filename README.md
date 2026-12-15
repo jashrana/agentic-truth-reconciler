@@ -2,6 +2,7 @@
 
 **A multi-agent system that checks an SEC 10-K filing against a second record. The AI reads and quotes. Plain code decides. A person settles the real conflicts.**
 
+[![CI](https://github.com/jashrana/agentic-truth-reconciler/actions/workflows/ci.yml/badge.svg)](https://github.com/jashrana/agentic-truth-reconciler/actions/workflows/ci.yml)
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-2a6f97?style=flat-square)
 ![FastAPI](https://img.shields.io/badge/FastAPI-service-2a6f97?style=flat-square)
 ![pydantic-ai](https://img.shields.io/badge/pydantic--ai-agents-2a6f97?style=flat-square)
