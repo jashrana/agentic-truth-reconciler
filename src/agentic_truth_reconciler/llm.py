@@ -117,6 +117,8 @@ class LLM:
                     raise
                 # retry_after covers both the Retry-After header and Gemini's RetryInfo body.
                 delay = error.retry_after
+                if delay is not None and delay > MAX_DELAY_S:
+                    raise  # a daily quota, not a burst limit: waiting would stall the run for hours
                 if delay is None:
                     delay = min(MAX_DELAY_S, BASE_DELAY_S * 2**attempt) + self.jitter()
                 await self.sleep(delay)

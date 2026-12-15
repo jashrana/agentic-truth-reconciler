@@ -80,6 +80,15 @@ async def test_429_honors_gemini_retry_delay_in_body(tmp_path, fake_time):
     await call(make("live", tmp_path, fake_time, scripted([error, ok()])))
     assert fake_time.sleeps == [23.0]
 
+async def test_daily_quota_raises_instead_of_sleeping_for_hours(tmp_path, fake_time):
+    error = http(429)
+    error.retry_after = 6420.0  # "Please retry in 1h47m" on a free-tier daily limit
+    transport = scripted([error, ok()])
+    with pytest.raises(ModelHTTPError):
+        await call(make("live", tmp_path, fake_time, transport))
+    assert fake_time.sleeps == []
+    assert len(transport.calls) == 1
+
 async def test_telemetry_separates_latency_from_wait(tmp_path, fake_time):
     async def slow(model, system, prompt, output_type):
         fake_time.now += 1.5
