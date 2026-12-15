@@ -1,0 +1,42 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "revenue_FY2020",
+        "value": "62789",
+        "unit": "USD_MILLIONS",
+        "source_label": "Total net sales",
+        "fiscal_period": "FY2020",
+        "page_or_section": null,
+        "evidence_quote": "Total net sales | 62789 | USD_MILLIONS | FY2020 | LOCKHEEDMARTIN_2020_10K"
+      },
+      {
+        "key": "total_assets_FY2020",
+        "value": "50710",
+        "unit": "USD_MILLIONS",
+        "source_label": "Total assets",
+        "fiscal_period": "FY2020",
+        "page_or_section": null,
+        "evidence_quote": "Total assets | 50710 | USD_MILLIONS | FY2020 | LOCKHEEDMARTIN_2020_10K"
+      },
+      {
+        "key": "total_assets_FY2019",
+        "value": "47528",
+        "unit": "USD_MILLIONS",
+        "source_label": "Total assets",
+        "fiscal_period": "FY2019",
+        "page_or_section": null,
+        "evidence_quote": "Total assets | 47528 | USD_MILLIONS | FY2019 | LOCKHEEDMARTIN_2020_10K"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 1.4220000000000255,
+    "wait_s": 18.172000000000025,
+    "input_tokens": 843,
+    "output_tokens": 316,
+    "source_id": null
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "revenue_FY2017",
+        "value": "177866",
+        "unit": "USD_MILLIONS",
+        "source_label": "Total net sales",
+        "fiscal_period": "FY2017",
+        "page_or_section": "[Page 37]",
+        "evidence_quote": "Total net sales\n107,006 \n135,987 \n177,866"
+      },
+      {
+        "key": "revenue_FY2016",
+        "value": "135987",
+        "unit": "USD_MILLIONS",
+        "source_label": "Total net sales",
+        "fiscal_period": "FY2016",
+        "page_or_section": "[Page 37]",
+        "evidence_quote": "Total net sales\n107,006 \n135,987 \n177,866"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 3.0149999999998727,
+    "wait_s": 0.75,
+    "input_tokens": 1284,
+    "output_tokens": 219,
+    "source_id": null
+  }
+}

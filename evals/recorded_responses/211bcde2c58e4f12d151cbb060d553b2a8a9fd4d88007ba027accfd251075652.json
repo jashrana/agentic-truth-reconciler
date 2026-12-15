@@ -1,0 +1,24 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "total_current_liabilities_FY2017",
+        "value": "5466312",
+        "unit": "USD_THOUSANDS",
+        "source_label": "Current liabilities subtotal",
+        "fiscal_period": "FY2017",
+        "page_or_section": "null",
+        "evidence_quote": "Current liabilities subtotal | 5466312 | USD_THOUSANDS | FY2017"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 2.1559999999881256,
+    "wait_s": 4.469000000011874,
+    "input_tokens": 754,
+    "output_tokens": 115,
+    "source_id": null
+  }
+}

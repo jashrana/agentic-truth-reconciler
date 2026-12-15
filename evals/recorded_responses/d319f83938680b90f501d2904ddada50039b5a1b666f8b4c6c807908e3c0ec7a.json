@@ -1,0 +1,24 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "net_income_FY2019",
+        "value": "11588",
+        "unit": "USD_MILLIONS",
+        "source_label": "Net income",
+        "fiscal_period": "FY2019",
+        "page_or_section": "Page 37",
+        "evidence_quote": "Net income\n$\n3,033 $\n10,073 $\n11,588"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 1.0160000000000764,
+    "wait_s": 3.8279999999999745,
+    "input_tokens": 1284,
+    "output_tokens": 112,
+    "source_id": null
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "operating_income_FY2022",
+        "value": "11512",
+        "unit": "USD_MILLIONS",
+        "source_label": "Operating Profit",
+        "fiscal_period": "FY2022",
+        "page_or_section": "None",
+        "evidence_quote": "Operating Profit | 11512 | USD_MILLIONS | FY2022 | PEPSICO_2022_10K"
+      },
+      {
+        "key": "depreciation_amortization_FY2022",
+        "value": "2763",
+        "unit": "USD_MILLIONS",
+        "source_label": "Depreciation and amortization",
+        "fiscal_period": "FY2022",
+        "page_or_section": "None",
+        "evidence_quote": "Depreciation and amortization | 2763 | USD_MILLIONS | FY2022 | PEPSICO_2022_10K"
+      },
+      {
+        "key": "capex_FY2022",
+        "value": "-5207",
+        "unit": "USD_MILLIONS",
+        "source_label": "Capital spending",
+        "fiscal_period": "FY2022",
+        "page_or_section": "None",
+        "evidence_quote": "Capital spending | -5207 | USD_MILLIONS | FY2022 | PEPSICO_2022_10K"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 1.4380000000001019,
+    "wait_s": 7.108999999999924,
+    "input_tokens": 845,
+    "output_tokens": 320,
+    "source_id": null
+  }
+}

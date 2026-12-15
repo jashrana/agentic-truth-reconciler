@@ -1,0 +1,35 @@
+{
+  "output": {
+    "items": [
+      {
+        "concept": "net_income",
+        "fiscal_period": "FY2022",
+        "description": "Net income for FY2022",
+        "key": "net_income_FY2022"
+      },
+      {
+        "concept": "total_assets",
+        "fiscal_period": "FY2022",
+        "description": "Total assets at FY2022 year end",
+        "key": "total_assets_FY2022"
+      },
+      {
+        "concept": "total_assets",
+        "fiscal_period": "FY2021",
+        "description": "Total assets at FY2021 year end",
+        "key": "total_assets_FY2021"
+      }
+    ],
+    "formula": "net_income_FY2022 / ((total_assets_FY2022 + total_assets_FY2021) / 2) * 100",
+    "answer_unit": "PERCENT"
+  },
+  "telemetry": {
+    "role": "planner",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 1.6709999999998217,
+    "wait_s": 0.45400000000017826,
+    "input_tokens": 697,
+    "output_tokens": 169,
+    "source_id": null
+  }
+}

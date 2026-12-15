@@ -1,0 +1,29 @@
+{
+  "output": {
+    "items": [
+      {
+        "concept": "total_current_assets",
+        "fiscal_period": "FY2021",
+        "description": "Total current assets",
+        "key": "total_current_assets_FY2021"
+      },
+      {
+        "concept": "total_current_liabilities",
+        "fiscal_period": "FY2021",
+        "description": "Total current liabilities",
+        "key": "total_current_liabilities_FY2021"
+      }
+    ],
+    "formula": "total_current_assets_FY2021 - total_current_liabilities_FY2021",
+    "answer_unit": "USD_MILLIONS"
+  },
+  "telemetry": {
+    "role": "planner",
+    "model": "google:gemini-3.8-flash",
+    "latency_s": 219.10899999999674,
+    "wait_s": 1.9059999999881256,
+    "input_tokens": 680,
+    "output_tokens": 218,
+    "source_id": null
+  }
+}

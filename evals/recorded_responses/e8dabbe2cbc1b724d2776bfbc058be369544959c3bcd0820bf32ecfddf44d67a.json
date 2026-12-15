@@ -1,0 +1,17 @@
+{
+  "output": {
+    "answer": "4.18",
+    "divergences": [
+      "SOURCE_CONFLICT"
+    ]
+  },
+  "telemetry": {
+    "role": "baseline",
+    "model": "google:gemini-3.8-flash",
+    "latency_s": 51.453999999997905,
+    "wait_s": 0.0,
+    "input_tokens": 1940,
+    "output_tokens": 846,
+    "source_id": null
+  }
+}

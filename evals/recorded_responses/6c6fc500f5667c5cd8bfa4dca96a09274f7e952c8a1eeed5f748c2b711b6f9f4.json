@@ -1,0 +1,33 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "revenue_FY2015",
+        "value": "3991",
+        "unit": "USD_MILLIONS",
+        "source_label": "Net revenue",
+        "fiscal_period": "FY2015",
+        "page_or_section": "Page 55",
+        "evidence_quote": "Net revenue\n$\n3,991 $"
+      },
+      {
+        "key": "depreciation_amortization_FY2015",
+        "value": "167",
+        "unit": "USD_MILLIONS",
+        "source_label": "Depreciation and amortization",
+        "fiscal_period": "FY2015",
+        "page_or_section": "Page 59",
+        "evidence_quote": "Depreciation and amortization\n167"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 1.25,
+    "wait_s": 0.0,
+    "input_tokens": 2024,
+    "output_tokens": 177,
+    "source_id": null
+  }
+}

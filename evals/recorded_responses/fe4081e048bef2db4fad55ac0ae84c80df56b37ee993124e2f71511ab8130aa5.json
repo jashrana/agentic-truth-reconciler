@@ -1,0 +1,24 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "total_current_assets_FY2019",
+        "value": "16525",
+        "unit": "USD_MILLIONS",
+        "source_label": "Total current assets",
+        "fiscal_period": "FY2019",
+        "page_or_section": "null",
+        "evidence_quote": "Total current assets | 16525 | USD_MILLIONS | FY2019 | NIKE_2019_10K"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 1.172000000020489,
+    "wait_s": 4.4689999999827705,
+    "input_tokens": 698,
+    "output_tokens": 117,
+    "source_id": null
+  }
+}

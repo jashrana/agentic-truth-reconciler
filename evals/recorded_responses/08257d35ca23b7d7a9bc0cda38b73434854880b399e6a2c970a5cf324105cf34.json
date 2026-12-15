@@ -1,0 +1,33 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "net_income_FY2022",
+        "value": "2707.3",
+        "unit": "USD_MILLIONS",
+        "source_label": "Net earnings attributable to General Mills",
+        "fiscal_period": "FY2022",
+        "page_or_section": "[Page 44]",
+        "evidence_quote": "Net earnings attributable to General Mills\n$\n2,707.3"
+      },
+      {
+        "key": "dividends_paid_FY2022",
+        "value": "-1244.5",
+        "unit": "USD_MILLIONS",
+        "source_label": "Dividends paid",
+        "fiscal_period": "FY2022",
+        "page_or_section": "[Page 48]",
+        "evidence_quote": "Dividends paid\n(1,244.5)"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 3.7649999999998727,
+    "wait_s": 2.7660000000000764,
+    "input_tokens": 2424,
+    "output_tokens": 200,
+    "source_id": null
+  }
+}

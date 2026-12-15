@@ -1,0 +1,23 @@
+{
+  "output": {
+    "items": [
+      {
+        "concept": "cash_from_operations",
+        "fiscal_period": "FY2020",
+        "description": "Net cash provided by operating activities",
+        "key": "cash_from_operations_FY2020"
+      }
+    ],
+    "formula": "cash_from_operations_FY2020",
+    "answer_unit": "USD_MILLIONS"
+  },
+  "telemetry": {
+    "role": "planner",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 3.1720000000000255,
+    "wait_s": 1.1869999999998981,
+    "input_tokens": 669,
+    "output_tokens": 73,
+    "source_id": null
+  }
+}

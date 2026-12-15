@@ -1,0 +1,51 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "revenue_FY2019",
+        "value": "514405",
+        "unit": "USD_MILLIONS",
+        "source_label": "Total revenues",
+        "fiscal_period": "FY2019",
+        "page_or_section": "Page 47",
+        "evidence_quote": "Total revenues\n \n514,405\n \n500,343"
+      },
+      {
+        "key": "revenue_FY2018",
+        "value": "500343",
+        "unit": "USD_MILLIONS",
+        "source_label": "Total revenues",
+        "fiscal_period": "FY2018",
+        "page_or_section": "Page 47",
+        "evidence_quote": "Total revenues\n \n514,405\n \n500,343"
+      },
+      {
+        "key": "operating_income_FY2019",
+        "value": "21957",
+        "unit": "USD_MILLIONS",
+        "source_label": "Operatingincome",
+        "fiscal_period": "FY2019",
+        "page_or_section": "Page 47",
+        "evidence_quote": "Operatingincome\n \n21,957\n \n20,437"
+      },
+      {
+        "key": "operating_income_FY2018",
+        "value": "20437",
+        "unit": "USD_MILLIONS",
+        "source_label": "Operatingincome",
+        "fiscal_period": "FY2018",
+        "page_or_section": "Page 47",
+        "evidence_quote": "Operatingincome\n \n21,957\n \n20,437"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 4.061999999999898,
+    "wait_s": 2.157000000000153,
+    "input_tokens": 1464,
+    "output_tokens": 392,
+    "source_id": null
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "output": {
+    "items": [
+      {
+        "concept": "revenue",
+        "fiscal_period": "FY2020",
+        "description": "Net sales for FY2020",
+        "key": "revenue_FY2020"
+      },
+      {
+        "concept": "total_assets",
+        "fiscal_period": "FY2020",
+        "description": "Total assets as of December 31, 2020",
+        "key": "total_assets_FY2020"
+      },
+      {
+        "concept": "total_assets",
+        "fiscal_period": "FY2019",
+        "description": "Total assets as of December 31, 2019",
+        "key": "total_assets_FY2019"
+      }
+    ],
+    "formula": "revenue_FY2020 / ((total_assets_FY2020 + total_assets_FY2019) / 2)",
+    "answer_unit": "RATIO"
+  },
+  "telemetry": {
+    "role": "planner",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 1.2649999999998727,
+    "wait_s": 3.4850000000001273,
+    "input_tokens": 714,
+    "output_tokens": 169,
+    "source_id": null
+  }
+}

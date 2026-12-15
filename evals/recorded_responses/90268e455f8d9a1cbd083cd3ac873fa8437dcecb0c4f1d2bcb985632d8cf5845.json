@@ -1,0 +1,29 @@
+{
+  "output": {
+    "items": [
+      {
+        "concept": "total_current_assets",
+        "fiscal_period": "FY2020",
+        "description": "Total current assets",
+        "key": "total_current_assets_FY2020"
+      },
+      {
+        "concept": "total_current_liabilities",
+        "fiscal_period": "FY2020",
+        "description": "Total current liabilities",
+        "key": "total_current_liabilities_FY2020"
+      }
+    ],
+    "formula": "total_current_assets_FY2020 / total_current_liabilities_FY2020",
+    "answer_unit": "RATIO"
+  },
+  "telemetry": {
+    "role": "planner",
+    "model": "google:gemini-3.8-flash",
+    "latency_s": 32.625,
+    "wait_s": 0.0,
+    "input_tokens": 675,
+    "output_tokens": 217,
+    "source_id": null
+  }
+}

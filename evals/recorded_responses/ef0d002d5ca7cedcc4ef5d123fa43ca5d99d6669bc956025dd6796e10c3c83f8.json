@@ -1,0 +1,47 @@
+{
+  "output": {
+    "items": [
+      {
+        "concept": "accounts_payable",
+        "fiscal_period": "FY2020",
+        "description": "Accounts payable at end of fiscal year 2020",
+        "key": "accounts_payable_FY2020"
+      },
+      {
+        "concept": "accounts_payable",
+        "fiscal_period": "FY2019",
+        "description": "Accounts payable at end of fiscal year 2019",
+        "key": "accounts_payable_FY2019"
+      },
+      {
+        "concept": "cogs",
+        "fiscal_period": "FY2020",
+        "description": "Cost of sales for fiscal year 2020",
+        "key": "cogs_FY2020"
+      },
+      {
+        "concept": "inventory",
+        "fiscal_period": "FY2020",
+        "description": "Inventories at end of fiscal year 2020",
+        "key": "inventory_FY2020"
+      },
+      {
+        "concept": "inventory",
+        "fiscal_period": "FY2019",
+        "description": "Inventories at end of fiscal year 2019",
+        "key": "inventory_FY2019"
+      }
+    ],
+    "formula": "365 * (accounts_payable_FY2020 + accounts_payable_FY2019) / 2 / (cogs_FY2020 + inventory_FY2020 - inventory_FY2019)",
+    "answer_unit": "RATIO"
+  },
+  "telemetry": {
+    "role": "planner",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 1.344000000000051,
+    "wait_s": 3.5779999999999745,
+    "input_tokens": 718,
+    "output_tokens": 261,
+    "source_id": null
+  }
+}

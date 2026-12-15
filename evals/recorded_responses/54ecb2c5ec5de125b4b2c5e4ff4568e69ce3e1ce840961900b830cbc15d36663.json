@@ -1,0 +1,29 @@
+{
+  "output": {
+    "items": [
+      {
+        "concept": "dividends_paid",
+        "fiscal_period": "FY2022",
+        "description": "Dividends paid on common stock in the statement of cash flows",
+        "key": "dividends_paid_FY2022"
+      },
+      {
+        "concept": "net_income",
+        "fiscal_period": "FY2022",
+        "description": "Net income attributable to shareowners of The Coca-Cola Company in the income statement",
+        "key": "net_income_FY2022"
+      }
+    ],
+    "formula": "(dividends_paid_FY2022 / net_income_FY2022) * 100",
+    "answer_unit": "PERCENT"
+  },
+  "telemetry": {
+    "role": "planner",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 3.625,
+    "wait_s": 3.344000000000051,
+    "input_tokens": 681,
+    "output_tokens": 132,
+    "source_id": null
+  }
+}

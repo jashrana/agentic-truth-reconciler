@@ -1,0 +1,60 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "accounts_payable_FY2017",
+        "value": "34616",
+        "unit": "USD_MILLIONS",
+        "source_label": "Accounts payable",
+        "fiscal_period": "FY2017",
+        "page_or_section": "null",
+        "evidence_quote": "Accounts payable | 34616 | USD_MILLIONS | FY2017 | AMAZON_2017_10K"
+      },
+      {
+        "key": "accounts_payable_FY2016",
+        "value": "25309",
+        "unit": "USD_MILLIONS",
+        "source_label": "Accounts payable",
+        "fiscal_period": "FY2016",
+        "page_or_section": "null",
+        "evidence_quote": "Accounts payable | 25309 | USD_MILLIONS | FY2016 | AMAZON_2017_10K"
+      },
+      {
+        "key": "cogs_FY2017",
+        "value": "111934",
+        "unit": "USD_THOUSANDS",
+        "source_label": "Cost of sales",
+        "fiscal_period": "FY2017",
+        "page_or_section": "null",
+        "evidence_quote": "Cost of sales | 111934 | USD_THOUSANDS | FY2017 | AMAZON_2017_10K"
+      },
+      {
+        "key": "inventory_FY2017",
+        "value": "16047",
+        "unit": "USD_MILLIONS",
+        "source_label": "Inventories",
+        "fiscal_period": "FY2017",
+        "page_or_section": "null",
+        "evidence_quote": "Inventories | 16047 | USD_MILLIONS | FY2017 | AMAZON_2017_10K"
+      },
+      {
+        "key": "inventory_FY2016",
+        "value": "11461",
+        "unit": "USD_MILLIONS",
+        "source_label": "Inventories",
+        "fiscal_period": "FY2016",
+        "page_or_section": "null",
+        "evidence_quote": "Inventories | 11461 | USD_MILLIONS | FY2016 | AMAZON_2017_10K"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 2.1720000000000255,
+    "wait_s": 12.0,
+    "input_tokens": 944,
+    "output_tokens": 519,
+    "source_id": null
+  }
+}

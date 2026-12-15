@@ -1,0 +1,29 @@
+{
+  "output": {
+    "items": [
+      {
+        "concept": "operating_income",
+        "fiscal_period": "FY2021",
+        "description": "Operating income for FY2021 from the income statement",
+        "key": "operating_income_FY2021"
+      },
+      {
+        "concept": "depreciation_amortization",
+        "fiscal_period": "FY2021",
+        "description": "Depreciation and amortization from the cash flow statement for FY2021",
+        "key": "depreciation_amortization_FY2021"
+      }
+    ],
+    "formula": "operating_income_FY2021 + depreciation_amortization_FY2021",
+    "answer_unit": "USD_MILLIONS"
+  },
+  "telemetry": {
+    "role": "planner",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 1.4679999999998472,
+    "wait_s": 3.438000000000102,
+    "input_tokens": 672,
+    "output_tokens": 128,
+    "source_id": null
+  }
+}

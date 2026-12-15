@@ -1,0 +1,42 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "operating_income_FY2022",
+        "value": "11512",
+        "unit": "USD_MILLIONS",
+        "source_label": "Operating Profit",
+        "fiscal_period": "FY2022",
+        "page_or_section": "Page 61",
+        "evidence_quote": "Operating Profit\n11,512"
+      },
+      {
+        "key": "depreciation_amortization_FY2022",
+        "value": "2763",
+        "unit": "USD_MILLIONS",
+        "source_label": "Depreciation and amortization",
+        "fiscal_period": "FY2022",
+        "page_or_section": "Page 63",
+        "evidence_quote": "Depreciation and amortization\n2,763"
+      },
+      {
+        "key": "revenue_FY2022",
+        "value": "86392",
+        "unit": "USD_MILLIONS",
+        "source_label": "Net Revenue",
+        "fiscal_period": "FY2022",
+        "page_or_section": "Page 61",
+        "evidence_quote": "Net Revenue\n$ 86,392"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 3.407000000000153,
+    "wait_s": 3.2649999999998727,
+    "input_tokens": 2118,
+    "output_tokens": 263,
+    "source_id": null
+  }
+}

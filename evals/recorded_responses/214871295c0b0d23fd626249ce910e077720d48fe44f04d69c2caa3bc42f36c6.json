@@ -1,0 +1,69 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "operating_income_FY2019",
+        "value": "1306",
+        "unit": "USD_MILLIONS",
+        "source_label": "Operatingincome",
+        "fiscal_period": "FY2019",
+        "page_or_section": "[Page 64]",
+        "evidence_quote": "Operatingincome\n \n2,112 \n509 \n1,306"
+      },
+      {
+        "key": "operating_income_FY2020",
+        "value": "509",
+        "unit": "USD_MILLIONS",
+        "source_label": "Operatingincome",
+        "fiscal_period": "FY2020",
+        "page_or_section": "[Page 64]",
+        "evidence_quote": "Operatingincome\n \n2,112 \n509 \n1,306"
+      },
+      {
+        "key": "operating_income_FY2021",
+        "value": "2112",
+        "unit": "USD_MILLIONS",
+        "source_label": "Operatingincome",
+        "fiscal_period": "FY2021",
+        "page_or_section": "[Page 64]",
+        "evidence_quote": "Operatingincome\n \n2,112 \n509 \n1,306"
+      },
+      {
+        "key": "revenue_FY2019",
+        "value": "11503",
+        "unit": "USD_MILLIONS",
+        "source_label": "Netsales",
+        "fiscal_period": "FY2019",
+        "page_or_section": "[Page 64]",
+        "evidence_quote": "Netsales\n $\n14,082 $\n11,303 $\n11,503"
+      },
+      {
+        "key": "revenue_FY2020",
+        "value": "11303",
+        "unit": "USD_MILLIONS",
+        "source_label": "Netsales",
+        "fiscal_period": "FY2020",
+        "page_or_section": "[Page 64]",
+        "evidence_quote": "Netsales\n $\n14,082 $\n11,303 $\n11,503"
+      },
+      {
+        "key": "revenue_FY2021",
+        "value": "14082",
+        "unit": "USD_MILLIONS",
+        "source_label": "Netsales",
+        "fiscal_period": "FY2021",
+        "page_or_section": "[Page 64]",
+        "evidence_quote": "Netsales\n $\n14,082 $\n11,303 $\n11,503"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 2.672000000020489,
+    "wait_s": 0.0,
+    "input_tokens": 1505,
+    "output_tokens": 600,
+    "source_id": null
+  }
+}

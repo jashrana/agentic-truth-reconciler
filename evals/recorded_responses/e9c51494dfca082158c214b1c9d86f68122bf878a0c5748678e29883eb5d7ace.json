@@ -1,0 +1,33 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "dividends_paid_FY2022",
+        "value": "-7616",
+        "unit": "USD_MILLIONS",
+        "source_label": "Dividends",
+        "fiscal_period": "FY2022",
+        "page_or_section": "[Page 65]",
+        "evidence_quote": "Dividends\n(7,616)"
+      },
+      {
+        "key": "net_income_FY2022",
+        "value": "9542",
+        "unit": "USD_MILLIONS",
+        "source_label": "Net Income Attributable to Shareowners of The Coca-Cola Company",
+        "fiscal_period": "FY2022",
+        "page_or_section": "[Page 62]",
+        "evidence_quote": "Net Income Attributable to Shareowners of The Coca-Cola Company\n$\n9,542 $"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 4.1720000000000255,
+    "wait_s": 0.8899999999998727,
+    "input_tokens": 2286,
+    "output_tokens": 207,
+    "source_id": null
+  }
+}

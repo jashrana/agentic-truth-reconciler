@@ -1,0 +1,17 @@
+{
+  "output": {
+    "answer": "0.54",
+    "divergences": [
+      "SCHEMA_DRIFT"
+    ]
+  },
+  "telemetry": {
+    "role": "baseline",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 0.9369999999998981,
+    "wait_s": 3.4529999999999745,
+    "input_tokens": 2353,
+    "output_tokens": 28,
+    "source_id": null
+  }
+}

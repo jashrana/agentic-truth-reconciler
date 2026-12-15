@@ -1,0 +1,87 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "inventory_FY2018",
+        "value": "1642.2",
+        "unit": "USD_MILLIONS",
+        "source_label": "Inventories",
+        "fiscal_period": "FY2018",
+        "page_or_section": "54",
+        "evidence_quote": "Inventories\n \n \n1,559.3 \n \n1,642.2"
+      },
+      {
+        "key": "inventory_FY2019",
+        "value": "1559.3",
+        "unit": "USD_MILLIONS",
+        "source_label": "Inventories",
+        "fiscal_period": "FY2019",
+        "page_or_section": "54",
+        "evidence_quote": "Inventories\n \n \n1,559.3 \n \n1,642.2"
+      },
+      {
+        "key": "cogs_FY2019",
+        "value": "11108.4",
+        "unit": "USD_MILLIONS",
+        "source_label": "Cost of sales",
+        "fiscal_period": "FY2019",
+        "page_or_section": "52",
+        "evidence_quote": "Cost of sales\n \n \n11,108.4 \n \n10,304.8"
+      },
+      {
+        "key": "accounts_receivable_FY2018",
+        "value": "1684.2",
+        "unit": "USD_MILLIONS",
+        "source_label": "Receivables",
+        "fiscal_period": "FY2018",
+        "page_or_section": "54",
+        "evidence_quote": "Receivables\n \n \n1,679.7 \n \n1,684.2"
+      },
+      {
+        "key": "accounts_receivable_FY2019",
+        "value": "1679.7",
+        "unit": "USD_MILLIONS",
+        "source_label": "Receivables",
+        "fiscal_period": "FY2019",
+        "page_or_section": "54",
+        "evidence_quote": "Receivables\n \n \n1,679.7 \n \n1,684.2"
+      },
+      {
+        "key": "revenue_FY2019",
+        "value": "16865.2",
+        "unit": "USD_MILLIONS",
+        "source_label": "Net sales",
+        "fiscal_period": "FY2019",
+        "page_or_section": "52",
+        "evidence_quote": "Net sales\n \n $ 16,865.2"
+      },
+      {
+        "key": "accounts_payable_FY2018",
+        "value": "2746.2",
+        "unit": "USD_MILLIONS",
+        "source_label": "Accounts payable",
+        "fiscal_period": "FY2018",
+        "page_or_section": "54",
+        "evidence_quote": "Accounts payable\n \n$\n2,854.1 \n$\n2,746.2"
+      },
+      {
+        "key": "accounts_payable_FY2019",
+        "value": "2854.1",
+        "unit": "USD_MILLIONS",
+        "source_label": "Accounts payable",
+        "fiscal_period": "FY2019",
+        "page_or_section": "54",
+        "evidence_quote": "Accounts payable\n \n$\n2,854.1 \n$\n2,746.2"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 3.811999999999898,
+    "wait_s": 1.2660000000000764,
+    "input_tokens": 2820,
+    "output_tokens": 782,
+    "source_id": null
+  }
+}

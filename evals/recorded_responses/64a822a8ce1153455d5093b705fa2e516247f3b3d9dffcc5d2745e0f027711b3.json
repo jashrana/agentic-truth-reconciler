@@ -1,0 +1,24 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "total_assets_FY2021",
+        "value": "59268",
+        "unit": "USD_MILLIONS",
+        "source_label": "TOTAL ASSETS",
+        "fiscal_period": "FY2021",
+        "page_or_section": "Page 37",
+        "evidence_quote": "TOTAL ASSETS\n$\n59,268"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 4.875,
+    "wait_s": 3.3899999999998727,
+    "input_tokens": 1370,
+    "output_tokens": 98,
+    "source_id": null
+  }
+}

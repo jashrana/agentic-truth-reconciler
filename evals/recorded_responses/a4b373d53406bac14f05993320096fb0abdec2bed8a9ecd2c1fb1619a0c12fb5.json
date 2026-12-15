@@ -1,0 +1,33 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "revenue_FY2022",
+        "value": "65984",
+        "unit": "USD_MILLIONS",
+        "source_label": "Total net sales",
+        "fiscal_period": "FY2022",
+        "page_or_section": "null",
+        "evidence_quote": "Total net sales | 65984 | USD_MILLIONS | FY2022 | LOCKHEEDMARTIN_2022_10K"
+      },
+      {
+        "key": "revenue_FY2020",
+        "value": "65398",
+        "unit": "USD_MILLIONS",
+        "source_label": "Total net sales",
+        "fiscal_period": "FY2020",
+        "page_or_section": "null",
+        "evidence_quote": "Total net sales | 65398 | USD_MILLIONS | FY2020 | LOCKHEEDMARTIN_2022_10K"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 1.2029999999999745,
+    "wait_s": 7.735000000000127,
+    "input_tokens": 771,
+    "output_tokens": 219,
+    "source_id": null
+  }
+}

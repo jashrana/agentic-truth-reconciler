@@ -1,0 +1,29 @@
+{
+  "output": {
+    "items": [
+      {
+        "concept": "revenue",
+        "fiscal_period": "FY2019",
+        "description": "Total net revenue for FY2019",
+        "key": "revenue_FY2019"
+      },
+      {
+        "concept": "revenue",
+        "fiscal_period": "FY2020",
+        "description": "Total net revenue for FY2020",
+        "key": "revenue_FY2020"
+      }
+    ],
+    "formula": "((revenue_FY2020 - revenue_FY2019) / revenue_FY2019) * 100",
+    "answer_unit": "PERCENT"
+  },
+  "telemetry": {
+    "role": "planner",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 3.438000000000102,
+    "wait_s": 1.8899999999998727,
+    "input_tokens": 684,
+    "output_tokens": 121,
+    "source_id": null
+  }
+}

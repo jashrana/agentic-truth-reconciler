@@ -1,0 +1,33 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "cash_from_operations_FY2015",
+        "value": "1469502",
+        "unit": "USD_THOUSANDS",
+        "source_label": "Net cash provided by operating activities",
+        "fiscal_period": "FY2015",
+        "page_or_section": "None",
+        "evidence_quote": "Net cash provided by operating activities | 1469502 | USD_THOUSANDS | FY2015"
+      },
+      {
+        "key": "total_current_liabilities_FY2015",
+        "value": "2213556",
+        "unit": "USD_THOUSANDS",
+        "source_label": "Total current liabilities",
+        "fiscal_period": "FY2015",
+        "page_or_section": "None",
+        "evidence_quote": "Total current liabilities | 2213556 | USD_THOUSANDS | FY2015"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 2.7660000000000764,
+    "wait_s": 5.780999999999949,
+    "input_tokens": 781,
+    "output_tokens": 218,
+    "source_id": null
+  }
+}

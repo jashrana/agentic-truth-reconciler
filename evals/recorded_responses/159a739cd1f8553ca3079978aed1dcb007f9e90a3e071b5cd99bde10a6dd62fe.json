@@ -1,0 +1,29 @@
+{
+  "output": {
+    "items": [
+      {
+        "concept": "operating_income",
+        "fiscal_period": "FY2016",
+        "description": "Operating income for FY2016",
+        "key": "operating_income_FY2016"
+      },
+      {
+        "concept": "operating_income",
+        "fiscal_period": "FY2015",
+        "description": "Operating income for FY2015",
+        "key": "operating_income_FY2015"
+      }
+    ],
+    "formula": "(operating_income_FY2016 - operating_income_FY2015) / operating_income_FY2015 * 100",
+    "answer_unit": "PERCENT"
+  },
+  "telemetry": {
+    "role": "planner",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 1.155999999999949,
+    "wait_s": 1.375,
+    "input_tokens": 675,
+    "output_tokens": 128,
+    "source_id": null
+  }
+}

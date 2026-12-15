@@ -1,0 +1,24 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "net_income_FY2019",
+        "value": "11588",
+        "unit": "USD_MILLIONS",
+        "source_label": "Net income",
+        "fiscal_period": "FY2019",
+        "page_or_section": "None",
+        "evidence_quote": "Net income | 11588 | USD_MILLIONS | FY2019 | AMAZON_2019_10K"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 3.75,
+    "wait_s": 8.344000000000051,
+    "input_tokens": 735,
+    "output_tokens": 114,
+    "source_id": null
+  }
+}

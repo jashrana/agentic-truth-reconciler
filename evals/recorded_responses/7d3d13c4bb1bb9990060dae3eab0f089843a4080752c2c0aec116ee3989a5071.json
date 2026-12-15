@@ -1,0 +1,24 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "net_ppe_FY2018",
+        "value": "12645",
+        "unit": "USD_MILLIONS",
+        "source_label": "Net fixed assets",
+        "fiscal_period": "FY2018",
+        "page_or_section": "None",
+        "evidence_quote": "Net fixed assets | 12645 | USD_MILLIONS | FY2018"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 3.8910000000000764,
+    "wait_s": 7.530999999999949,
+    "input_tokens": 751,
+    "output_tokens": 104,
+    "source_id": null
+  }
+}

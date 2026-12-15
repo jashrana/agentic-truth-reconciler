@@ -1,0 +1,33 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "operating_income_FY2016",
+        "value": "1493602",
+        "unit": "USD_THOUSANDS",
+        "source_label": "Operating income",
+        "fiscal_period": "FY2016",
+        "page_or_section": "Page 61",
+        "evidence_quote": "Operating income\n1,493,602\n903,095"
+      },
+      {
+        "key": "operating_income_FY2015",
+        "value": "903095",
+        "unit": "USD_THOUSANDS",
+        "source_label": "Operating income",
+        "fiscal_period": "FY2015",
+        "page_or_section": "Page 61",
+        "evidence_quote": "Operating income\n1,493,602\n903,095"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 1.3119999999998981,
+    "wait_s": 3.3600000000001273,
+    "input_tokens": 1551,
+    "output_tokens": 206,
+    "source_id": null
+  }
+}

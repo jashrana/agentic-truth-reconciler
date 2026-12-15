@@ -1,0 +1,23 @@
+{
+  "output": {
+    "items": [
+      {
+        "concept": "capex",
+        "fiscal_period": "FY2018",
+        "description": "Purchases of property, plant and equipment (PP&E)",
+        "key": "capex_FY2018"
+      }
+    ],
+    "formula": "capex_FY2018",
+    "answer_unit": "USD_MILLIONS"
+  },
+  "telemetry": {
+    "role": "planner",
+    "model": "google:gemini-3.8-flash",
+    "latency_s": 27.671999999991385,
+    "wait_s": 0.0,
+    "input_tokens": 662,
+    "output_tokens": 195,
+    "source_id": null
+  }
+}

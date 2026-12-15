@@ -1,0 +1,35 @@
+{
+  "output": {
+    "items": [
+      {
+        "concept": "operating_income",
+        "fiscal_period": "FY2022",
+        "description": "Operating profit for FY2022",
+        "key": "operating_income_FY2022"
+      },
+      {
+        "concept": "depreciation_amortization",
+        "fiscal_period": "FY2022",
+        "description": "Depreciation, amortization and other operating non-cash charges for FY2022",
+        "key": "depreciation_amortization_FY2022"
+      },
+      {
+        "concept": "revenue",
+        "fiscal_period": "FY2022",
+        "description": "Net revenue for FY2022",
+        "key": "revenue_FY2022"
+      }
+    ],
+    "formula": "(operating_income_FY2022 + depreciation_amortization_FY2022) / revenue_FY2022 * 100",
+    "answer_unit": "PERCENT"
+  },
+  "telemetry": {
+    "role": "planner",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 1.25,
+    "wait_s": 1.1410000000000764,
+    "input_tokens": 684,
+    "output_tokens": 169,
+    "source_id": null
+  }
+}

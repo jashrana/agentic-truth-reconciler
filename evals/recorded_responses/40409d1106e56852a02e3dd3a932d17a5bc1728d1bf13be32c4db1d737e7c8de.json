@@ -1,0 +1,33 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "revenue_FY2017",
+        "value": null,
+        "unit": null,
+        "source_label": null,
+        "fiscal_period": null,
+        "page_or_section": null,
+        "evidence_quote": null
+      },
+      {
+        "key": "revenue_FY2016",
+        "value": null,
+        "unit": null,
+        "source_label": null,
+        "fiscal_period": null,
+        "page_or_section": null,
+        "evidence_quote": null
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 1.0470000000000255,
+    "wait_s": 5.264999999999873,
+    "input_tokens": 729,
+    "output_tokens": 105,
+    "source_id": null
+  }
+}

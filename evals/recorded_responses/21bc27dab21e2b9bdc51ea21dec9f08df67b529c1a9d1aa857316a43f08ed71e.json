@@ -1,0 +1,53 @@
+{
+  "output": {
+    "items": [
+      {
+        "concept": "capex",
+        "fiscal_period": "FY2018",
+        "description": "Payments for additions to property and equipment",
+        "key": "capex_FY2018"
+      },
+      {
+        "concept": "revenue",
+        "fiscal_period": "FY2018",
+        "description": "Total revenue",
+        "key": "revenue_FY2018"
+      },
+      {
+        "concept": "capex",
+        "fiscal_period": "FY2019",
+        "description": "Payments for additions to property and equipment",
+        "key": "capex_FY2019"
+      },
+      {
+        "concept": "revenue",
+        "fiscal_period": "FY2019",
+        "description": "Total revenue",
+        "key": "revenue_FY2019"
+      },
+      {
+        "concept": "capex",
+        "fiscal_period": "FY2020",
+        "description": "Payments for additions to property and equipment",
+        "key": "capex_FY2020"
+      },
+      {
+        "concept": "revenue",
+        "fiscal_period": "FY2020",
+        "description": "Total revenue",
+        "key": "revenue_FY2020"
+      }
+    ],
+    "formula": "((capex_FY2018 / revenue_FY2018 + capex_FY2019 / revenue_FY2019 + capex_FY2020 / revenue_FY2020) / 3) * 100",
+    "answer_unit": "PERCENT"
+  },
+  "telemetry": {
+    "role": "planner",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 3.344000000000051,
+    "wait_s": 1.4529999999999745,
+    "input_tokens": 682,
+    "output_tokens": 255,
+    "source_id": null
+  }
+}

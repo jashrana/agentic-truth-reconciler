@@ -1,0 +1,33 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "total_current_assets_FY2021",
+        "value": "19815",
+        "unit": "USD_MILLIONS",
+        "source_label": "Total current assets",
+        "fiscal_period": "FY2021",
+        "page_or_section": "[Page 67]",
+        "evidence_quote": "Total current assets\n19,815 \n19,378"
+      },
+      {
+        "key": "total_current_liabilities_FY2021",
+        "value": "13997",
+        "unit": "USD_MILLIONS",
+        "source_label": "Total current liabilities",
+        "fiscal_period": "FY2021",
+        "page_or_section": "[Page 67]",
+        "evidence_quote": "Total current liabilities\n13,997 \n13,933"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 1.2820000000065193,
+    "wait_s": 0.0,
+    "input_tokens": 1274,
+    "output_tokens": 206,
+    "source_id": null
+  }
+}

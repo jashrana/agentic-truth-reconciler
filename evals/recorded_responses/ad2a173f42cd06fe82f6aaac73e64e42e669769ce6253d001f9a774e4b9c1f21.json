@@ -1,0 +1,33 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "total_current_assets_FY2021",
+        "value": "19815",
+        "unit": "USD_MILLIONS",
+        "source_label": "Total current assets",
+        "fiscal_period": "FY2021",
+        "page_or_section": "None",
+        "evidence_quote": "Total current assets | 19815 | USD_MILLIONS | FY2021 | LOCKHEEDMARTIN_2021_10K"
+      },
+      {
+        "key": "total_current_liabilities_FY2021",
+        "value": "13997",
+        "unit": "USD_MILLIONS",
+        "source_label": "Total current liabilities",
+        "fiscal_period": "FY2021",
+        "page_or_section": "None",
+        "evidence_quote": "Total current liabilities | 13997 | USD_MILLIONS | FY2021 | LOCKHEEDMARTIN_2021_10K"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 7.421999999991385,
+    "wait_s": 4.48399999999674,
+    "input_tokens": 767,
+    "output_tokens": 228,
+    "source_id": null
+  }
+}

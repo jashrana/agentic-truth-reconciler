@@ -1,0 +1,35 @@
+{
+  "output": {
+    "items": [
+      {
+        "concept": "revenue",
+        "fiscal_period": "FY2018",
+        "description": "Total revenues for FY2018",
+        "key": "revenue_FY2018"
+      },
+      {
+        "concept": "net_ppe",
+        "fiscal_period": "FY2018",
+        "description": "Property and equipment, net for FY2018",
+        "key": "net_ppe_FY2018"
+      },
+      {
+        "concept": "net_ppe",
+        "fiscal_period": "FY2017",
+        "description": "Property and equipment, net for FY2017",
+        "key": "net_ppe_FY2017"
+      }
+    ],
+    "formula": "revenue_FY2018 / ((net_ppe_FY2018 + net_ppe_FY2017) / 2)",
+    "answer_unit": "RATIO"
+  },
+  "telemetry": {
+    "role": "planner",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 1.1100000000001273,
+    "wait_s": 7.811999999999898,
+    "input_tokens": 702,
+    "output_tokens": 163,
+    "source_id": null
+  }
+}

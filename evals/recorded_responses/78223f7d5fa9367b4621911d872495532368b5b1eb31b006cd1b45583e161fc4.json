@@ -1,0 +1,42 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "revenue_FY2018",
+        "value": null,
+        "unit": null,
+        "source_label": null,
+        "fiscal_period": null,
+        "page_or_section": null,
+        "evidence_quote": null
+      },
+      {
+        "key": "net_ppe_FY2018",
+        "value": "11349",
+        "unit": "USD_MILLIONS",
+        "source_label": "Property and equipment, net",
+        "fiscal_period": "FY2018",
+        "page_or_section": null,
+        "evidence_quote": "Property and equipment, net | 11349 | USD_MILLIONS | FY2018 | CVSHEALTH_2018_10K"
+      },
+      {
+        "key": "net_ppe_FY2017",
+        "value": "10292",
+        "unit": "USD_MILLIONS",
+        "source_label": "Property and equipment, net",
+        "fiscal_period": "FY2017",
+        "page_or_section": null,
+        "evidence_quote": "Property and equipment, net | 10292 | USD_MILLIONS | FY2017 | CVSHEALTH_2018_10K"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 7.235000000000127,
+    "wait_s": 7.875,
+    "input_tokens": 799,
+    "output_tokens": 269,
+    "source_id": null
+  }
+}

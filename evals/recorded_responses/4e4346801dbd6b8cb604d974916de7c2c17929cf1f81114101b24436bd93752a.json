@@ -1,0 +1,35 @@
+{
+  "output": {
+    "items": [
+      {
+        "concept": "net_income",
+        "fiscal_period": "FY2017",
+        "description": "Consolidated net income",
+        "key": "net_income_FY2017"
+      },
+      {
+        "concept": "total_assets",
+        "fiscal_period": "FY2016",
+        "description": "Total assets",
+        "key": "total_assets_FY2016"
+      },
+      {
+        "concept": "total_assets",
+        "fiscal_period": "FY2017",
+        "description": "Total assets",
+        "key": "total_assets_FY2017"
+      }
+    ],
+    "formula": "(net_income_FY2017 / ((total_assets_FY2016 + total_assets_FY2017) / 2)) * 100",
+    "answer_unit": "PERCENT"
+  },
+  "telemetry": {
+    "role": "planner",
+    "model": "google:gemini-3.8-flash",
+    "latency_s": 62.48399999999674,
+    "wait_s": 0.0,
+    "input_tokens": 704,
+    "output_tokens": 1320,
+    "source_id": null
+  }
+}

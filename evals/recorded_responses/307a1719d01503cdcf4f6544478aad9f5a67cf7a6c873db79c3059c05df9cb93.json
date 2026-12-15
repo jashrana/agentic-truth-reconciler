@@ -1,0 +1,23 @@
+{
+  "output": {
+    "items": [
+      {
+        "concept": "total_assets",
+        "fiscal_period": "FY2021",
+        "description": "Total assets at the end of the fiscal year",
+        "key": "total_assets_FY2021"
+      }
+    ],
+    "formula": "total_assets_FY2021",
+    "answer_unit": "USD_MILLIONS"
+  },
+  "telemetry": {
+    "role": "planner",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 1.094000000000051,
+    "wait_s": 11.733999999999924,
+    "input_tokens": 654,
+    "output_tokens": 72,
+    "source_id": null
+  }
+}

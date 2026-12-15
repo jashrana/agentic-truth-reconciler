@@ -1,0 +1,29 @@
+{
+  "output": {
+    "items": [
+      {
+        "concept": "revenue",
+        "fiscal_period": "FY2022",
+        "description": "Lockheed Martin net sales for FY2022",
+        "key": "revenue_FY2022"
+      },
+      {
+        "concept": "revenue",
+        "fiscal_period": "FY2020",
+        "description": "Lockheed Martin net sales for FY2020",
+        "key": "revenue_FY2020"
+      }
+    ],
+    "formula": "(((revenue_FY2022 / revenue_FY2020) ** (1 / 2)) - 1) * 100",
+    "answer_unit": "PERCENT"
+  },
+  "telemetry": {
+    "role": "planner",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 1.2649999999998727,
+    "wait_s": 3.1720000000000255,
+    "input_tokens": 673,
+    "output_tokens": 127,
+    "source_id": null
+  }
+}

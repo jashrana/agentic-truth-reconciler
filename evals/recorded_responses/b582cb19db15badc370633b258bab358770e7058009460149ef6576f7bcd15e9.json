@@ -1,0 +1,69 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "capex_FY2017",
+        "value": "-155",
+        "unit": "USD_MILLIONS",
+        "source_label": "Capital expenditures",
+        "fiscal_period": "FY2017",
+        "page_or_section": "[Page 72]",
+        "evidence_quote": "Capital expenditures\n(116) \n(131) \n(155)"
+      },
+      {
+        "key": "revenue_FY2017",
+        "value": "7017",
+        "unit": "USD_MILLIONS",
+        "source_label": "Total net revenues",
+        "fiscal_period": "FY2017",
+        "page_or_section": "[Page 69]",
+        "evidence_quote": "Total net revenues\n6,489\n \n7,500 \n7,017"
+      },
+      {
+        "key": "capex_FY2018",
+        "value": "-131",
+        "unit": "USD_MILLIONS",
+        "source_label": "Capital expenditures",
+        "fiscal_period": "FY2018",
+        "page_or_section": "[Page 72]",
+        "evidence_quote": "Capital expenditures\n(116) \n(131) \n(155)"
+      },
+      {
+        "key": "revenue_FY2018",
+        "value": "7500",
+        "unit": "USD_MILLIONS",
+        "source_label": "Total net revenues",
+        "fiscal_period": "FY2018",
+        "page_or_section": "[Page 69]",
+        "evidence_quote": "Total net revenues\n6,489\n \n7,500 \n7,017"
+      },
+      {
+        "key": "capex_FY2019",
+        "value": "-116",
+        "unit": "USD_MILLIONS",
+        "source_label": "Capital expenditures",
+        "fiscal_period": "FY2019",
+        "page_or_section": "[Page 72]",
+        "evidence_quote": "Capital expenditures\n(116) \n(131) \n(155)"
+      },
+      {
+        "key": "revenue_FY2019",
+        "value": "6489",
+        "unit": "USD_MILLIONS",
+        "source_label": "Total net revenues",
+        "fiscal_period": "FY2019",
+        "page_or_section": "[Page 69]",
+        "evidence_quote": "Total net revenues\n6,489\n \n7,500 \n7,017"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 2.0779999999999745,
+    "wait_s": 0.0,
+    "input_tokens": 2509,
+    "output_tokens": 580,
+    "source_id": null
+  }
+}

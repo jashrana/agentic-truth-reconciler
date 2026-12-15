@@ -1,0 +1,24 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "accounts_receivable_FY2020",
+        "value": "1615.9",
+        "unit": "USD_THOUSANDS",
+        "source_label": "Trade receivables, net",
+        "fiscal_period": "FY2020",
+        "page_or_section": "null",
+        "evidence_quote": "Trade receivables, net | 1615.9 | USD_THOUSANDS | FY2020 | AMCOR_2020_10K"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 2.157000000000153,
+    "wait_s": 6.608999999999924,
+    "input_tokens": 758,
+    "output_tokens": 123,
+    "source_id": null
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "net_income_FY2022",
+        "value": "-546",
+        "unit": "USD_MILLIONS",
+        "source_label": "Net income (loss) attributable to The AES Corporation",
+        "fiscal_period": "FY2022",
+        "page_or_section": "null",
+        "evidence_quote": "Net income (loss) attributable to The AES Corporation | -546 | USD_MILLIONS | FY2022 | AES_2022_10K"
+      },
+      {
+        "key": "total_assets_FY2022",
+        "value": "38363",
+        "unit": "USD_MILLIONS",
+        "source_label": "Total assets",
+        "fiscal_period": "FY2022",
+        "page_or_section": "null",
+        "evidence_quote": "Total assets | 38363 | USD_MILLIONS | FY2022 | AES_2022_10K"
+      },
+      {
+        "key": "total_assets_FY2021",
+        "value": "32963",
+        "unit": "USD_MILLIONS",
+        "source_label": "Total assets",
+        "fiscal_period": "FY2021",
+        "page_or_section": "null",
+        "evidence_quote": "Total assets | 32963 | USD_MILLIONS | FY2021 | AES_2022_10K"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 5.233999999999924,
+    "wait_s": 7.344000000000051,
+    "input_tokens": 827,
+    "output_tokens": 325,
+    "source_id": null
+  }
+}

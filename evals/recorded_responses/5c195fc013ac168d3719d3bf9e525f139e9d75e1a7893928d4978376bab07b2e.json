@@ -1,0 +1,60 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "accounts_payable_FY2018",
+        "value": "46092",
+        "unit": "USD_MILLIONS",
+        "source_label": "Accounts payable",
+        "fiscal_period": "FY2018",
+        "page_or_section": null,
+        "evidence_quote": "Accounts payable | 46092 | USD_MILLIONS | FY2018 | WALMART_2018_10K"
+      },
+      {
+        "key": "accounts_payable_FY2017",
+        "value": "41433",
+        "unit": "USD_MILLIONS",
+        "source_label": "Accounts payable",
+        "fiscal_period": "FY2017",
+        "page_or_section": null,
+        "evidence_quote": "Accounts payable | 41433 | USD_MILLIONS | FY2017 | WALMART_2018_10K"
+      },
+      {
+        "key": "cogs_FY2018",
+        "value": "373396",
+        "unit": "USD_MILLIONS",
+        "source_label": "Cost of sales",
+        "fiscal_period": "FY2018",
+        "page_or_section": null,
+        "evidence_quote": "Cost of sales | 373396 | USD_MILLIONS | FY2018 | WALMART_2018_10K"
+      },
+      {
+        "key": "inventory_FY2018",
+        "value": "43783",
+        "unit": "USD_MILLIONS",
+        "source_label": "Inventories",
+        "fiscal_period": "FY2018",
+        "page_or_section": null,
+        "evidence_quote": "Inventories | 43783 | USD_MILLIONS | FY2018 | WALMART_2018_10K"
+      },
+      {
+        "key": "inventory_FY2017",
+        "value": "43046",
+        "unit": "USD_MILLIONS",
+        "source_label": "Inventories",
+        "fiscal_period": "FY2017",
+        "page_or_section": null,
+        "evidence_quote": "Inventories | 43046 | USD_MILLIONS | FY2017 | WALMART_2018_10K"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 2.5470000000000255,
+    "wait_s": 7.438000000000102,
+    "input_tokens": 945,
+    "output_tokens": 507,
+    "source_id": null
+  }
+}

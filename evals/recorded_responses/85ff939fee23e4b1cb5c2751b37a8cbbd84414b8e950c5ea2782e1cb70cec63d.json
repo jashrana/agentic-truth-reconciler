@@ -1,0 +1,24 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "accounts_payable_FY2018",
+        "value": "302578",
+        "unit": "USD_THOUSANDS",
+        "source_label": "Accounts payable",
+        "fiscal_period": "FY2018",
+        "page_or_section": "null",
+        "evidence_quote": "Accounts payable | 302578 | USD_THOUSANDS | FY2018 | MGMRESORTS_2018_10K"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 1.0160000000000764,
+    "wait_s": 6.0779999999999745,
+    "input_tokens": 755,
+    "output_tokens": 119,
+    "source_id": null
+  }
+}

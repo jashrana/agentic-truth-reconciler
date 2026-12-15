@@ -1,0 +1,42 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "cogs_FY2019",
+        "value": "16830",
+        "unit": "USD_MILLIONS",
+        "source_label": "Cost of products sold",
+        "fiscal_period": "FY2019",
+        "page_or_section": "None",
+        "evidence_quote": "Cost of products sold | 16830 | USD_MILLIONS | FY2019 | KRAFTHEINZ_2019_10K"
+      },
+      {
+        "key": "inventory_FY2018",
+        "value": "2667",
+        "unit": "USD_MILLIONS",
+        "source_label": "Inventories",
+        "fiscal_period": "FY2018",
+        "page_or_section": "None",
+        "evidence_quote": "Inventories | 2667 | USD_MILLIONS | FY2018 | KRAFTHEINZ_2019_10K"
+      },
+      {
+        "key": "inventory_FY2019",
+        "value": null,
+        "unit": null,
+        "source_label": null,
+        "fiscal_period": null,
+        "page_or_section": null,
+        "evidence_quote": null
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 4.342999999999847,
+    "wait_s": 7.2970000000000255,
+    "input_tokens": 811,
+    "output_tokens": 266,
+    "source_id": null
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "cogs_FY2021",
+        "value": "15357",
+        "unit": "USD_MILLIONS",
+        "source_label": "Cost of goods sold",
+        "fiscal_period": "FY2021",
+        "page_or_section": "None",
+        "evidence_quote": "Cost of goods sold | 15357 | USD_MILLIONS | FY2021 | COCACOLA_2021_10K"
+      },
+      {
+        "key": "revenue_FY2021",
+        "value": "38655",
+        "unit": "USD_THOUSANDS",
+        "source_label": "Net Operating Revenues",
+        "fiscal_period": "FY2021",
+        "page_or_section": "None",
+        "evidence_quote": "Net Operating Revenues | 38655 | USD_THOUSANDS | FY2021 | COCACOLA_2021_10K"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 2.4220000000000255,
+    "wait_s": 8.0,
+    "input_tokens": 763,
+    "output_tokens": 224,
+    "source_id": null
+  }
+}

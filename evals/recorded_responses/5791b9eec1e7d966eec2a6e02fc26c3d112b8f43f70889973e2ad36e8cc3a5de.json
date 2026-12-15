@@ -1,0 +1,23 @@
+{
+  "output": {
+    "items": [
+      {
+        "concept": "net_ppe",
+        "fiscal_period": "FY2018",
+        "description": "Property, plant and equipment, net for fiscal year 2018",
+        "key": "net_ppe_FY2018"
+      }
+    ],
+    "formula": "net_ppe_FY2018",
+    "answer_unit": "USD_MILLIONS"
+  },
+  "telemetry": {
+    "role": "planner",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 1.469000000000051,
+    "wait_s": 3.5779999999999745,
+    "input_tokens": 670,
+    "output_tokens": 78,
+    "source_id": null
+  }
+}

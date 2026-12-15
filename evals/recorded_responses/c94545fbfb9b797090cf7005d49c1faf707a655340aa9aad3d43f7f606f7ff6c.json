@@ -1,0 +1,35 @@
+{
+  "output": {
+    "items": [
+      {
+        "concept": "cogs",
+        "fiscal_period": "FY2021",
+        "description": "Cost of sales for FY2021",
+        "key": "cogs_FY2021"
+      },
+      {
+        "concept": "inventory",
+        "fiscal_period": "FY2021",
+        "description": "Inventories at end of FY2021",
+        "key": "inventory_FY2021"
+      },
+      {
+        "concept": "inventory",
+        "fiscal_period": "FY2020",
+        "description": "Inventories at end of FY2020",
+        "key": "inventory_FY2020"
+      }
+    ],
+    "formula": "cogs_FY2021 / ((inventory_FY2021 + inventory_FY2020) / 2)",
+    "answer_unit": "RATIO"
+  },
+  "telemetry": {
+    "role": "planner",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 1.469000000000051,
+    "wait_s": 2.155999999999949,
+    "input_tokens": 691,
+    "output_tokens": 156,
+    "source_id": null
+  }
+}

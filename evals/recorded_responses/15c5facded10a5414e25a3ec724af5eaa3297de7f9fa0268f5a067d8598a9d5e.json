@@ -1,0 +1,42 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "cogs_FY2019",
+        "value": "16830",
+        "unit": "USD_MILLIONS",
+        "source_label": "Cost of products sold",
+        "fiscal_period": "FY2019",
+        "page_or_section": "[Page 49]",
+        "evidence_quote": "Cost of products sold\n16,830\n \n17,347"
+      },
+      {
+        "key": "inventory_FY2018",
+        "value": "2667",
+        "unit": "USD_MILLIONS",
+        "source_label": "Inventories",
+        "fiscal_period": "FY2018",
+        "page_or_section": "[Page 51]",
+        "evidence_quote": "Inventories\n2,721 \n2,667"
+      },
+      {
+        "key": "inventory_FY2019",
+        "value": "2721",
+        "unit": "USD_MILLIONS",
+        "source_label": "Inventories",
+        "fiscal_period": "FY2019",
+        "page_or_section": "[Page 51]",
+        "evidence_quote": "Inventories\n2,721 \n2,667"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 4.938000000000102,
+    "wait_s": 2.780999999999949,
+    "input_tokens": 2091,
+    "output_tokens": 284,
+    "source_id": null
+  }
+}

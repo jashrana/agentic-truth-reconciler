@@ -1,0 +1,53 @@
+{
+  "output": {
+    "items": [
+      {
+        "concept": "net_income",
+        "fiscal_period": "FY2015",
+        "description": "Net earnings attributable to Best Buy Co., Inc.",
+        "key": "net_income_FY2015"
+      },
+      {
+        "concept": "revenue",
+        "fiscal_period": "FY2015",
+        "description": "Revenue",
+        "key": "revenue_FY2015"
+      },
+      {
+        "concept": "net_income",
+        "fiscal_period": "FY2016",
+        "description": "Net earnings attributable to Best Buy Co., Inc.",
+        "key": "net_income_FY2016"
+      },
+      {
+        "concept": "revenue",
+        "fiscal_period": "FY2016",
+        "description": "Revenue",
+        "key": "revenue_FY2016"
+      },
+      {
+        "concept": "net_income",
+        "fiscal_period": "FY2017",
+        "description": "Net earnings attributable to Best Buy Co., Inc.",
+        "key": "net_income_FY2017"
+      },
+      {
+        "concept": "revenue",
+        "fiscal_period": "FY2017",
+        "description": "Revenue",
+        "key": "revenue_FY2017"
+      }
+    ],
+    "formula": "((net_income_FY2015 / revenue_FY2015) + (net_income_FY2016 / revenue_FY2016) + (net_income_FY2017 / revenue_FY2017)) / 3 * 100",
+    "answer_unit": "PERCENT"
+  },
+  "telemetry": {
+    "role": "planner",
+    "model": "google:gemini-3.8-flash",
+    "latency_s": 77.70300000000861,
+    "wait_s": 0.0,
+    "input_tokens": 675,
+    "output_tokens": 1454,
+    "source_id": null
+  }
+}

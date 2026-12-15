@@ -1,0 +1,3416 @@
+{
+  "cases": 50,
+  "failed": {},
+  "accuracy": {
+    "correct": 44,
+    "total": 50
+  },
+  "extraction": {
+    "correct": 276,
+    "total": 280
+  },
+  "divergence": {
+    "pooled": {
+      "CONFIRMED_MATCH": {
+        "precision": 1.0,
+        "recall": 0.9478260869565217,
+        "f1": 0.9732142857142857,
+        "support": 115
+      },
+      "SOURCE_CONFLICT": {
+        "precision": 0.9,
+        "recall": 1.0,
+        "f1": 0.9473684210526315,
+        "support": 9
+      },
+      "SILENT_OMISSION": {
+        "precision": 0.8888888888888888,
+        "recall": 1.0,
+        "f1": 0.9411764705882353,
+        "support": 8
+      },
+      "SCHEMA_DRIFT": {
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "f1": 0.8,
+        "support": 8
+      }
+    },
+    "dirty": {
+      "CONFIRMED_MATCH": {
+        "precision": 1.0,
+        "recall": 0.9285714285714286,
+        "f1": 0.9629629629629629,
+        "support": 42
+      },
+      "SOURCE_CONFLICT": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 9
+      },
+      "SILENT_OMISSION": {
+        "precision": 0.8888888888888888,
+        "recall": 1.0,
+        "f1": 0.9411764705882353,
+        "support": 8
+      },
+      "SCHEMA_DRIFT": {
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1": 0.8888888888888888,
+        "support": 8
+      }
+    }
+  },
+  "attribution": {
+    "EXTRACTION_ERROR": 5,
+    "RECONCILIATION_ERROR": 0,
+    "FORMULA_ERROR": 4
+  },
+  "grounding": {
+    "claims": 271,
+    "first_attempt": 0.966789667896679,
+    "after_retry": 1.0
+  },
+  "hitl": {
+    "routed": 10,
+    "precision": 0.9
+  },
+  "detection": {
+    "dirty": 25,
+    "detected": 25,
+    "clean": 25,
+    "false_alarms": 2
+  },
+  "performance": {
+    "calls": 152,
+    "p50_call_s": 2.5545000000026903,
+    "p95_call_s": 27.594449999989592,
+    "wait_s": 655.2959999999825,
+    "input_tokens": 178655,
+    "output_tokens": 40853,
+    "cost_usd": 0.1655049,
+    "p50_case_s": 6.6805000000001655,
+    "p95_case_s": 65.40705000000744,
+    "sequential_s": 996.910000000014,
+    "parallel_s": 888.6579999999758,
+    "speedup": 1.1218151414830464
+  },
+  "baseline": {
+    "accuracy": {
+      "correct": 36,
+      "total": 50
+    },
+    "detection": {
+      "dirty": 25,
+      "detected": 22,
+      "clean": 25,
+      "false_alarms": 3
+    },
+    "answered": 50,
+    "calls": 50,
+    "p50_call_s": 2.2035000000000764,
+    "p95_call_s": 101.05440000000381,
+    "wait_s": 101.15800000001855,
+    "input_tokens": 94403,
+    "output_tokens": 15079,
+    "cost_usd": 0.0908698
+  },
+  "per_case": [
+    {
+      "case_id": "financebench_id_02608",
+      "split": "clean",
+      "truth": "2.8%",
+      "answer": "2.8141",
+      "correct": true,
+      "attribution": null,
+      "error": null
+    },
+    {
+      "case_id": "financebench_id_02981",
+      "split": "dirty",
+      "truth": "10.3%",
+      "answer": "10.2849",
+      "correct": true,
+      "attribution": null,
+      "error": null
+    },
+    {
+      "case_id": "financebench_id_02987",
+      "split": "dirty",
+      "truth": "24.26",
+      "answer": "24.2579",
+      "correct": true,
+      "attribution": null,
+      "error": null
+    },
+    {
+      "case_id": "financebench_id_03029",
+      "split": "clean",
+      "truth": "$1577.00",
+      "answer": "1577.0000",
+      "correct": true,
+      "attribution": null,
+      "error": null
+    },
+    {
+      "case_id": "financebench_id_03031",
+      "split": "clean",
+      "truth": "$5818.00",
+      "answer": "5818.0000",
+      "correct": true,
+      "attribution": null,
+      "error": null
+    },
+    {
+      "case_id": "financebench_id_03069",
+      "split": "dirty",
+      "truth": "4.2%",
+      "answer": "4.1844",
+      "correct": true,
+      "attribution": null,
+      "error": null
+    },
+    {
+      "case_id": "financebench_id_03282",
+      "split": "dirty",
+      "truth": "$5466.00",
+      "answer": "5466.3120",
+      "correct": true,
+      "attribution": null,
+      "error": null
+    },
+    {
+      "case_id": "financebench_id_03471",
+      "split": "dirty",
+      "truth": "0.68",
+      "answer": "0.6836",
+      "correct": true,
+      "attribution": null,
+      "error": null
+    },
+    {
+      "case_id": "financebench_id_03473",
+      "split": "dirty",
+      "truth": "0.01",
+      "answer": "1.4649",
+      "correct": false,
+      "attribution": "EXTRACTION_ERROR",
+      "error": null
+    },
+    {
+      "case_id": "financebench_id_03531",
+      "split": "clean",
+      "truth": "$16525.00",
+      "answer": "16525.0000",
+      "correct": true,
+      "attribution": null,
+      "error": null
+    },
+    {
+      "case_id": "financebench_id_03620",
+      "split": "clean",
+      "truth": "$9068.00",
+      "answer": "9068.0000",
+      "correct": true,
+      "attribution": null,
+      "error": null
+    },
+    {
+      "case_id": "financebench_id_03718",
+      "split": "clean",
+      "truth": "0.4%",
+      "answer": "0.4470",
+      "correct": true,
+      "attribution": null,
+      "error": null
+    },
+    {
+      "case_id": "financebench_id_03838",
+      "split": "clean",
+      "truth": "101.5%",
+      "answer": "101.4974",
+      "correct": true,
+      "attribution": null,
+      "error": null
+    },
+    {
+      "case_id": "financebench_id_03849",
+      "split": "dirty",
+      "truth": "7.9%",
+      "answer": "7.8701",
+      "correct": true,
+      "attribution": "EXTRACTION_ERROR",
+      "error": null
+    },
+    {
+      "case_id": "financebench_id_03856",
+      "split": "dirty",
+      "truth": "0.83",
+      "answer": "0.8258",
+      "correct": true,
+      "attribution": null,
+      "error": null
+    },
+    {
+      "case_id": "financebench_id_03882",
+      "split": "dirty",
+      "truth": "$1616.00",
+      "answer": "1615.9000",
+      "correct": true,
+      "attribution": null,
+      "error": null
+    },
+    {
+      "case_id": "financebench_id_04080",
+      "split": "clean",
+      "truth": "3.46",
+      "answer": "3.4563",
+      "correct": true,
+      "attribution": null,
+      "error": null
+    },
+    {
+      "case_id": "financebench_id_04103",
+      "split": "dirty",
+      "truth": "-3.7",
+      "answer": "-3.7006",
+      "correct": true,
+      "attribution": null,
+      "error": null
+    },
+    {
+      "case_id": "financebench_id_04171",
+      "split": "clean",
+      "truth": "$303.00",
+      "answer": "302.5780",
+      "correct": true,
+      "attribution": null,
+      "error": null
+    },
+    {
+      "case_id": "financebench_id_04209",
+      "split": "clean",
+      "truth": "$59268.00",
+      "answer": "59268.0000",
+      "correct": true,
+      "attribution": null,
+      "error": null
+    },
+    {
+      "case_id": "financebench_id_04254",
+      "split": "dirty",
+      "truth": "$1832.00",
+      "answer": "1832.0000",
+      "correct": true,
+      "attribution": null,
+      "error": null
+    },
+    {
+      "case_id": "financebench_id_04302",
+      "split": "clean",
+      "truth": "55.1%",
+      "answer": "55.1146",
+      "correct": true,
+      "attribution": null,
+      "error": null
+    },
+    {
+      "case_id": "financebench_id_04412",
+      "split": "dirty",
+      "truth": "1.33",
+      "answer": "1.3314",
+      "correct": true,
+      "attribution": null,
+      "error": null
+    },
+    {
+      "case_id": "financebench_id_04417",
+      "split": "clean",
+      "truth": "$5409.00",
+      "answer": "5409.0000",
+      "correct": true,
+      "attribution": null,
+      "error": null
+    },
+    {
+      "case_id": "financebench_id_04458",
+      "split": "clean",
+      "truth": "5.4%",
+      "answer": "5.4297",
+      "correct": true,
+      "attribution": null,
+      "error": null
+    },
+    {
+      "case_id": "financebench_id_04481",
+      "split": "clean",
+      "truth": "16.5%",
+      "answer": "16.5235",
+      "correct": true,
+      "attribution": null,
+      "error": null
+    },
+    {
+      "case_id": "financebench_id_04660",
+      "split": "clean",
+      "truth": "1.73",
+      "answer": "1.7342",
+      "correct": true,
+      "attribution": null,
+      "error": null
+    },
+    {
+      "case_id": "financebench_id_04672",
+      "split": "dirty",
+      "truth": "$8.70",
+      "answer": "8.7380",
+      "correct": true,
+      "attribution": null,
+      "error": null
+    },
+    {
+      "case_id": "financebench_id_04700",
+      "split": "dirty",
+      "truth": "$32780.00",
+      "answer": "32780.0000",
+      "correct": true,
+      "attribution": null,
+      "error": null
+    },
+    {
+      "case_id": "financebench_id_04735",
+      "split": "clean",
+      "truth": "0.66",
+      "answer": "0.6639",
+      "correct": true,
+      "attribution": null,
+      "error": null
+    },
+    {
+      "case_id": "financebench_id_04784",
+      "split": "dirty",
+      "truth": "0.2%",
+      "answer": "0.1838",
+      "correct": true,
+      "attribution": null,
+      "error": null
+    },
+    {
+      "case_id": "financebench_id_04854",
+      "split": "clean",
+      "truth": "$3215.00",
+      "answer": "3215.4000",
+      "correct": true,
+      "attribution": null,
+      "error": null
+    },
+    {
+      "case_id": "financebench_id_04980",
+      "split": "dirty",
+      "truth": "$4.60",
+      "answer": "4.6250",
+      "correct": false,
+      "attribution": "FORMULA_ERROR",
+      "error": null
+    },
+    {
+      "case_id": "financebench_id_05718",
+      "split": "clean",
+      "truth": "$0.40",
+      "answer": "0.3890",
+      "correct": false,
+      "attribution": "FORMULA_ERROR",
+      "error": null
+    },
+    {
+      "case_id": "financebench_id_05915",
+      "split": "dirty",
+      "truth": "17.98",
+      "answer": "17.9824",
+      "correct": true,
+      "attribution": null,
+      "error": null
+    },
+    {
+      "case_id": "financebench_id_06247",
+      "split": "clean",
+      "truth": "42.69",
+      "answer": "42.6942",
+      "correct": true,
+      "attribution": null,
+      "error": null
+    },
+    {
+      "case_id": "financebench_id_06272",
+      "split": "dirty",
+      "truth": "0.8",
+      "answer": "79.8156",
+      "correct": false,
+      "attribution": "FORMULA_ERROR",
+      "error": null
+    },
+    {
+      "case_id": "financebench_id_06655",
+      "split": "dirty",
+      "truth": "93.86",
+      "answer": "93.8578",
+      "correct": true,
+      "attribution": null,
+      "error": null
+    },
+    {
+      "case_id": "financebench_id_06741",
+      "split": "clean",
+      "truth": "6.2%",
+      "answer": "6.1852",
+      "correct": true,
+      "attribution": null,
+      "error": null
+    },
+    {
+      "case_id": "financebench_id_07507",
+      "split": "clean",
+      "truth": "65.4%",
+      "answer": "65.3870",
+      "correct": true,
+      "attribution": null,
+      "error": null
+    },
+    {
+      "case_id": "financebench_id_07661",
+      "split": "dirty",
+      "truth": "$382.00",
+      "answer": "381.6030",
+      "correct": true,
+      "attribution": null,
+      "error": null
+    },
+    {
+      "case_id": "financebench_id_07966",
+      "split": "clean",
+      "truth": "1.9%",
+      "answer": "1.9144",
+      "correct": true,
+      "attribution": null,
+      "error": null
+    },
+    {
+      "case_id": "financebench_id_08135",
+      "split": "dirty",
+      "truth": "30.8%",
+      "answer": "30.7963",
+      "correct": true,
+      "attribution": "EXTRACTION_ERROR",
+      "error": null
+    },
+    {
+      "case_id": "financebench_id_08286",
+      "split": "clean",
+      "truth": "$11588.00",
+      "answer": "11588.0000",
+      "correct": true,
+      "attribution": null,
+      "error": null
+    },
+    {
+      "case_id": "financebench_id_09724",
+      "split": "dirty",
+      "truth": "39.7%",
+      "answer": "39.7284",
+      "correct": true,
+      "attribution": null,
+      "error": null
+    },
+    {
+      "case_id": "financebench_id_10130",
+      "split": "clean",
+      "truth": "63.86",
+      "answer": "63.8634",
+      "correct": true,
+      "attribution": "EXTRACTION_ERROR",
+      "error": null
+    },
+    {
+      "case_id": "financebench_id_10136",
+      "split": "dirty",
+      "truth": "0.54",
+      "answer": "54.0317",
+      "correct": false,
+      "attribution": "FORMULA_ERROR",
+      "error": null
+    },
+    {
+      "case_id": "financebench_id_10285",
+      "split": "dirty",
+      "truth": "$12645.00",
+      "answer": "12645.0000",
+      "correct": true,
+      "attribution": null,
+      "error": null
+    },
+    {
+      "case_id": "financebench_id_10420",
+      "split": "clean",
+      "truth": "-0.02",
+      "answer": "-1.4160",
+      "correct": false,
+      "attribution": "EXTRACTION_ERROR",
+      "error": null
+    },
+    {
+      "case_id": "financebench_id_10499",
+      "split": "dirty",
+      "truth": "6.25",
+      "answer": "6.2472",
+      "correct": true,
+      "attribution": null,
+      "error": null
+    }
+  ],
+  "retrieval": {
+    "cases": 50,
+    "filings": 44,
+    "methods": {
+      "flat_bm25": {
+        "mrr_at_5": 0.050666666666666665,
+        "ndcg_at_5": 0.0577634216852651,
+        "recall_at_5": 0.1
+      },
+      "helix_dense": {
+        "mrr_at_5": 0.5770000000000001,
+        "ndcg_at_5": 0.5890570141537083,
+        "recall_at_5": 0.72
+      },
+      "helix_hybrid": {
+        "mrr_at_5": 0.3373333333333333,
+        "ndcg_at_5": 0.32856482709997237,
+        "recall_at_5": 0.41
+      },
+      "stair_toc": {
+        "mrr_at_5": 0.98,
+        "ndcg_at_5": 0.9613147192765459,
+        "recall_at_5": 0.96
+      }
+    },
+    "toc_calls": {
+      "recorded": 50,
+      "input_tokens": 41218,
+      "output_tokens": 1652
+    },
+    "per_case": [
+      {
+        "case_id": "financebench_id_02608",
+        "gold_pages": [
+          55
+        ],
+        "methods": {
+          "flat_bm25": {
+            "top_5": [
+              73,
+              35,
+              80,
+              94,
+              95
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "helix_dense": {
+            "top_5": [
+              80,
+              55,
+              90,
+              24,
+              30
+            ],
+            "mrr_at_5": 0.5,
+            "ndcg_at_5": 0.6309297535714575,
+            "recall_at_5": 1.0
+          },
+          "helix_hybrid": {
+            "top_5": [
+              90,
+              80,
+              55,
+              26,
+              30
+            ],
+            "mrr_at_5": 0.3333333333333333,
+            "ndcg_at_5": 0.5,
+            "recall_at_5": 1.0
+          },
+          "stair_toc": {
+            "top_5": [
+              55,
+              51,
+              52,
+              53,
+              54
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          }
+        }
+      },
+      {
+        "case_id": "financebench_id_02981",
+        "gold_pages": [
+          64
+        ],
+        "methods": {
+          "flat_bm25": {
+            "top_5": [
+              88,
+              113,
+              110,
+              39,
+              111
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "helix_dense": {
+            "top_5": [
+              84,
+              101,
+              27,
+              29,
+              64
+            ],
+            "mrr_at_5": 0.2,
+            "ndcg_at_5": 0.38685280723454163,
+            "recall_at_5": 1.0
+          },
+          "helix_hybrid": {
+            "top_5": [
+              64,
+              29,
+              84,
+              27,
+              111
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          },
+          "stair_toc": {
+            "top_5": [
+              64,
+              49,
+              23,
+              24,
+              25
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          }
+        }
+      },
+      {
+        "case_id": "financebench_id_02987",
+        "gold_pages": [
+          68,
+          69
+        ],
+        "methods": {
+          "flat_bm25": {
+            "top_5": [
+              76,
+              33,
+              79,
+              174,
+              58
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "helix_dense": {
+            "top_5": [
+              68,
+              91,
+              101,
+              75,
+              94
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 0.6131471927654584,
+            "recall_at_5": 0.5
+          },
+          "helix_hybrid": {
+            "top_5": [
+              173,
+              174,
+              65,
+              96,
+              64
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "stair_toc": {
+            "top_5": [
+              36,
+              37,
+              38,
+              39,
+              40
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          }
+        }
+      },
+      {
+        "case_id": "financebench_id_03029",
+        "gold_pages": [
+          59
+        ],
+        "methods": {
+          "flat_bm25": {
+            "top_5": [
+              82,
+              48,
+              87,
+              42,
+              43
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "helix_dense": {
+            "top_5": [
+              43,
+              50,
+              25,
+              99,
+              42
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "helix_hybrid": {
+            "top_5": [
+              43,
+              48,
+              42,
+              25,
+              82
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "stair_toc": {
+            "top_5": [
+              59,
+              51,
+              52,
+              53,
+              54
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          }
+        }
+      },
+      {
+        "case_id": "financebench_id_03031",
+        "gold_pages": [
+          67
+        ],
+        "methods": {
+          "flat_bm25": {
+            "top_5": [
+              77,
+              50,
+              79,
+              67,
+              96
+            ],
+            "mrr_at_5": 0.25,
+            "ndcg_at_5": 0.43067655807339306,
+            "recall_at_5": 1.0
+          },
+          "helix_dense": {
+            "top_5": [
+              67,
+              68,
+              76,
+              39,
+              77
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          },
+          "helix_hybrid": {
+            "top_5": [
+              67,
+              77,
+              68,
+              76,
+              86
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          },
+          "stair_toc": {
+            "top_5": [
+              67,
+              62,
+              63,
+              64,
+              65
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          }
+        }
+      },
+      {
+        "case_id": "financebench_id_03069",
+        "gold_pages": [
+          55,
+          59
+        ],
+        "methods": {
+          "flat_bm25": {
+            "top_5": [
+              191,
+              156,
+              202,
+              2,
+              62
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "helix_dense": {
+            "top_5": [
+              33,
+              35,
+              31,
+              47,
+              36
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "helix_hybrid": {
+            "top_5": [
+              2,
+              47,
+              36,
+              38,
+              42
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "stair_toc": {
+            "top_5": [
+              55,
+              59,
+              56,
+              57,
+              58
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          }
+        }
+      },
+      {
+        "case_id": "financebench_id_03282",
+        "gold_pages": [
+          44
+        ],
+        "methods": {
+          "flat_bm25": {
+            "top_5": [
+              30,
+              50,
+              52,
+              29,
+              51
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "helix_dense": {
+            "top_5": [
+              44,
+              40,
+              43,
+              41,
+              34
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          },
+          "helix_hybrid": {
+            "top_5": [
+              44,
+              18,
+              30,
+              29,
+              43
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          },
+          "stair_toc": {
+            "top_5": [
+              44,
+              37,
+              38,
+              39,
+              40
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          }
+        }
+      },
+      {
+        "case_id": "financebench_id_03471",
+        "gold_pages": [
+          49
+        ],
+        "methods": {
+          "flat_bm25": {
+            "top_5": [
+              95,
+              94,
+              12,
+              26,
+              5
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "helix_dense": {
+            "top_5": [
+              49,
+              52,
+              26,
+              51,
+              50
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          },
+          "helix_hybrid": {
+            "top_5": [
+              49,
+              26,
+              45,
+              44,
+              96
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          },
+          "stair_toc": {
+            "top_5": [
+              49,
+              44,
+              45,
+              46,
+              47
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          }
+        }
+      },
+      {
+        "case_id": "financebench_id_03473",
+        "gold_pages": [
+          73,
+          75
+        ],
+        "methods": {
+          "flat_bm25": {
+            "top_5": [
+              168,
+              166,
+              63,
+              124,
+              42
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "helix_dense": {
+            "top_5": [
+              75,
+              81,
+              73,
+              29,
+              150
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 0.9197207891481876,
+            "recall_at_5": 1.0
+          },
+          "helix_hybrid": {
+            "top_5": [
+              81,
+              126,
+              29,
+              86,
+              150
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "stair_toc": {
+            "top_5": [
+              75,
+              48,
+              49,
+              50,
+              51
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 0.6131471927654584,
+            "recall_at_5": 0.5
+          }
+        }
+      },
+      {
+        "case_id": "financebench_id_03531",
+        "gold_pages": [
+          53
+        ],
+        "methods": {
+          "flat_bm25": {
+            "top_5": [
+              76,
+              63,
+              64,
+              71,
+              68
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "helix_dense": {
+            "top_5": [
+              53,
+              75,
+              39,
+              54,
+              51
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          },
+          "helix_hybrid": {
+            "top_5": [
+              53,
+              67,
+              63,
+              25,
+              75
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          },
+          "stair_toc": {
+            "top_5": [
+              53,
+              47,
+              48,
+              49,
+              50
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          }
+        }
+      },
+      {
+        "case_id": "financebench_id_03620",
+        "gold_pages": [
+          61,
+          63
+        ],
+        "methods": {
+          "flat_bm25": {
+            "top_5": [
+              63,
+              46,
+              53,
+              76,
+              104
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 0.6131471927654584,
+            "recall_at_5": 0.5
+          },
+          "helix_dense": {
+            "top_5": [
+              414,
+              53,
+              424,
+              79,
+              433
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "helix_hybrid": {
+            "top_5": [
+              53,
+              79,
+              104,
+              99,
+              76
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "stair_toc": {
+            "top_5": [
+              61,
+              63,
+              64
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          }
+        }
+      },
+      {
+        "case_id": "financebench_id_03718",
+        "gold_pages": [
+          62
+        ],
+        "methods": {
+          "flat_bm25": {
+            "top_5": [
+              105,
+              67,
+              93,
+              71,
+              96
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "helix_dense": {
+            "top_5": [
+              62,
+              64,
+              65,
+              63,
+              108
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          },
+          "helix_hybrid": {
+            "top_5": [
+              107,
+              106,
+              52,
+              105,
+              108
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "stair_toc": {
+            "top_5": [
+              62,
+              29,
+              30,
+              31,
+              32
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          }
+        }
+      },
+      {
+        "case_id": "financebench_id_03838",
+        "gold_pages": [
+          85
+        ],
+        "methods": {
+          "flat_bm25": {
+            "top_5": [
+              57,
+              72,
+              94,
+              19,
+              138
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "helix_dense": {
+            "top_5": [
+              16,
+              85,
+              21,
+              117,
+              62
+            ],
+            "mrr_at_5": 0.5,
+            "ndcg_at_5": 0.6309297535714575,
+            "recall_at_5": 1.0
+          },
+          "helix_hybrid": {
+            "top_5": [
+              69,
+              16,
+              138,
+              21,
+              56
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "stair_toc": {
+            "top_5": [
+              85,
+              56,
+              57,
+              58,
+              59
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          }
+        }
+      },
+      {
+        "case_id": "financebench_id_03849",
+        "gold_pages": [
+          64,
+          66
+        ],
+        "methods": {
+          "flat_bm25": {
+            "top_5": [
+              50,
+              40,
+              9,
+              75,
+              45
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "helix_dense": {
+            "top_5": [
+              64,
+              66,
+              63,
+              55,
+              37
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          },
+          "helix_hybrid": {
+            "top_5": [
+              50,
+              55,
+              66,
+              40,
+              74
+            ],
+            "mrr_at_5": 0.3333333333333333,
+            "ndcg_at_5": 0.3065735963827292,
+            "recall_at_5": 0.5
+          },
+          "stair_toc": {
+            "top_5": [
+              66,
+              64,
+              37,
+              38,
+              39
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          }
+        }
+      },
+      {
+        "case_id": "financebench_id_03856",
+        "gold_pages": [
+          56,
+          60
+        ],
+        "methods": {
+          "flat_bm25": {
+            "top_5": [
+              48,
+              53,
+              76,
+              74,
+              66
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "helix_dense": {
+            "top_5": [
+              60,
+              56,
+              73,
+              70,
+              48
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          },
+          "helix_hybrid": {
+            "top_5": [
+              60,
+              67,
+              76,
+              56,
+              48
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 0.8772153153380493,
+            "recall_at_5": 1.0
+          },
+          "stair_toc": {
+            "top_5": [
+              60,
+              61,
+              56
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 0.9197207891481876,
+            "recall_at_5": 1.0
+          }
+        }
+      },
+      {
+        "case_id": "financebench_id_03882",
+        "gold_pages": [
+          49
+        ],
+        "methods": {
+          "flat_bm25": {
+            "top_5": [
+              140,
+              36,
+              112,
+              152,
+              55
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "helix_dense": {
+            "top_5": [
+              8,
+              49,
+              30,
+              111,
+              123
+            ],
+            "mrr_at_5": 0.5,
+            "ndcg_at_5": 0.6309297535714575,
+            "recall_at_5": 1.0
+          },
+          "helix_hybrid": {
+            "top_5": [
+              123,
+              145,
+              58,
+              113,
+              115
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "stair_toc": {
+            "top_5": [
+              49,
+              43,
+              44,
+              45,
+              46
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          }
+        }
+      },
+      {
+        "case_id": "financebench_id_04080",
+        "gold_pages": [
+          58,
+          60
+        ],
+        "methods": {
+          "flat_bm25": {
+            "top_5": [
+              69,
+              83,
+              50,
+              36,
+              43
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "helix_dense": {
+            "top_5": [
+              61,
+              60,
+              58,
+              62,
+              89
+            ],
+            "mrr_at_5": 0.5,
+            "ndcg_at_5": 0.6934264036172708,
+            "recall_at_5": 1.0
+          },
+          "helix_hybrid": {
+            "top_5": [
+              58,
+              56,
+              30,
+              89,
+              37
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 0.6131471927654584,
+            "recall_at_5": 0.5
+          },
+          "stair_toc": {
+            "top_5": [
+              58,
+              60,
+              54,
+              55,
+              56
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          }
+        }
+      },
+      {
+        "case_id": "financebench_id_04103",
+        "gold_pages": [
+          52,
+          54
+        ],
+        "methods": {
+          "flat_bm25": {
+            "top_5": [
+              106,
+              61,
+              57,
+              102,
+              108
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "helix_dense": {
+            "top_5": [
+              57,
+              56,
+              54,
+              83,
+              119
+            ],
+            "mrr_at_5": 0.3333333333333333,
+            "ndcg_at_5": 0.3065735963827292,
+            "recall_at_5": 0.5
+          },
+          "helix_hybrid": {
+            "top_5": [
+              57,
+              54,
+              31,
+              50,
+              36
+            ],
+            "mrr_at_5": 0.5,
+            "ndcg_at_5": 0.38685280723454163,
+            "recall_at_5": 0.5
+          },
+          "stair_toc": {
+            "top_5": [
+              52,
+              54,
+              49,
+              50,
+              51
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          }
+        }
+      },
+      {
+        "case_id": "financebench_id_04171",
+        "gold_pages": [
+          56
+        ],
+        "methods": {
+          "flat_bm25": {
+            "top_5": [
+              48,
+              47,
+              114,
+              178,
+              175
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "helix_dense": {
+            "top_5": [
+              56,
+              187,
+              57,
+              59,
+              55
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          },
+          "helix_hybrid": {
+            "top_5": [
+              59,
+              47,
+              56,
+              178,
+              48
+            ],
+            "mrr_at_5": 0.3333333333333333,
+            "ndcg_at_5": 0.5,
+            "recall_at_5": 1.0
+          },
+          "stair_toc": {
+            "top_5": [
+              56,
+              53,
+              54,
+              55,
+              57
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          }
+        }
+      },
+      {
+        "case_id": "financebench_id_04209",
+        "gold_pages": [
+          37
+        ],
+        "methods": {
+          "flat_bm25": {
+            "top_5": [
+              29,
+              50,
+              44,
+              4,
+              46
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "helix_dense": {
+            "top_5": [
+              37,
+              38,
+              40,
+              39,
+              35
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          },
+          "helix_hybrid": {
+            "top_5": [
+              37,
+              38,
+              59,
+              18,
+              44
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          },
+          "stair_toc": {
+            "top_5": [
+              37,
+              32,
+              33,
+              34,
+              35
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          }
+        }
+      },
+      {
+        "case_id": "financebench_id_04254",
+        "gold_pages": [
+          85,
+          87
+        ],
+        "methods": {
+          "flat_bm25": {
+            "top_5": [
+              68,
+              87,
+              85,
+              89,
+              66
+            ],
+            "mrr_at_5": 0.5,
+            "ndcg_at_5": 0.6934264036172708,
+            "recall_at_5": 1.0
+          },
+          "helix_dense": {
+            "top_5": [
+              87,
+              85,
+              84,
+              83,
+              86
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          },
+          "helix_hybrid": {
+            "top_5": [
+              87,
+              85,
+              86,
+              83,
+              142
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          },
+          "stair_toc": {
+            "top_5": [
+              85,
+              87,
+              80,
+              81,
+              82
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          }
+        }
+      },
+      {
+        "case_id": "financebench_id_04302",
+        "gold_pages": [
+          45
+        ],
+        "methods": {
+          "flat_bm25": {
+            "top_5": [
+              74,
+              12,
+              15,
+              39,
+              37
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "helix_dense": {
+            "top_5": [
+              71,
+              21,
+              24,
+              26,
+              45
+            ],
+            "mrr_at_5": 0.2,
+            "ndcg_at_5": 0.38685280723454163,
+            "recall_at_5": 1.0
+          },
+          "helix_hybrid": {
+            "top_5": [
+              71,
+              21,
+              37,
+              24,
+              55
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "stair_toc": {
+            "top_5": [
+              45,
+              42,
+              43,
+              44,
+              46
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          }
+        }
+      },
+      {
+        "case_id": "financebench_id_04412",
+        "gold_pages": [
+          66,
+          68
+        ],
+        "methods": {
+          "flat_bm25": {
+            "top_5": [
+              57,
+              76,
+              102,
+              21,
+              91
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "helix_dense": {
+            "top_5": [
+              68,
+              69,
+              66,
+              49,
+              92
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 0.9197207891481876,
+            "recall_at_5": 1.0
+          },
+          "helix_hybrid": {
+            "top_5": [
+              74,
+              109,
+              57,
+              27,
+              21
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "stair_toc": {
+            "top_5": [
+              66,
+              68,
+              63,
+              64,
+              65
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          }
+        }
+      },
+      {
+        "case_id": "financebench_id_04417",
+        "gold_pages": [
+          51
+        ],
+        "methods": {
+          "flat_bm25": {
+            "top_5": [
+              42,
+              34,
+              66,
+              80,
+              43
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "helix_dense": {
+            "top_5": [
+              51,
+              25,
+              81,
+              24,
+              26
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          },
+          "helix_hybrid": {
+            "top_5": [
+              81,
+              51,
+              31,
+              80,
+              34
+            ],
+            "mrr_at_5": 0.5,
+            "ndcg_at_5": 0.6309297535714575,
+            "recall_at_5": 1.0
+          },
+          "stair_toc": {
+            "top_5": [
+              51,
+              48,
+              49,
+              50,
+              52
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          }
+        }
+      },
+      {
+        "case_id": "financebench_id_04458",
+        "gold_pages": [
+          39,
+          41
+        ],
+        "methods": {
+          "flat_bm25": {
+            "top_5": [
+              26,
+              29,
+              46,
+              11,
+              2
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "helix_dense": {
+            "top_5": [
+              26,
+              41,
+              46,
+              29,
+              30
+            ],
+            "mrr_at_5": 0.5,
+            "ndcg_at_5": 0.38685280723454163,
+            "recall_at_5": 0.5
+          },
+          "helix_hybrid": {
+            "top_5": [
+              26,
+              29,
+              41,
+              38,
+              46
+            ],
+            "mrr_at_5": 0.3333333333333333,
+            "ndcg_at_5": 0.3065735963827292,
+            "recall_at_5": 0.5
+          },
+          "stair_toc": {
+            "top_5": [
+              39,
+              41
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          }
+        }
+      },
+      {
+        "case_id": "financebench_id_04481",
+        "gold_pages": [
+          61,
+          63
+        ],
+        "methods": {
+          "flat_bm25": {
+            "top_5": [
+              53,
+              46,
+              110,
+              39,
+              99
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "helix_dense": {
+            "top_5": [
+              31,
+              414,
+              433,
+              53,
+              256
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "helix_hybrid": {
+            "top_5": [
+              53,
+              46,
+              99,
+              106,
+              52
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "stair_toc": {
+            "top_5": [
+              61,
+              63,
+              64,
+              30,
+              31
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          }
+        }
+      },
+      {
+        "case_id": "financebench_id_04660",
+        "gold_pages": [
+          67
+        ],
+        "methods": {
+          "flat_bm25": {
+            "top_5": [
+              40,
+              79,
+              67,
+              91,
+              60
+            ],
+            "mrr_at_5": 0.3333333333333333,
+            "ndcg_at_5": 0.5,
+            "recall_at_5": 1.0
+          },
+          "helix_dense": {
+            "top_5": [
+              67,
+              75,
+              38,
+              78,
+              83
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          },
+          "helix_hybrid": {
+            "top_5": [
+              67,
+              92,
+              80,
+              75,
+              82
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          },
+          "stair_toc": {
+            "top_5": [
+              67,
+              68,
+              64,
+              65,
+              66
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          }
+        }
+      },
+      {
+        "case_id": "financebench_id_04672",
+        "gold_pages": [
+          57
+        ],
+        "methods": {
+          "flat_bm25": {
+            "top_5": [
+              98,
+              86,
+              105,
+              93,
+              96
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "helix_dense": {
+            "top_5": [
+              99,
+              43,
+              50,
+              12,
+              30
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "helix_hybrid": {
+            "top_5": [
+              43,
+              106,
+              86,
+              98,
+              105
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "stair_toc": {
+            "top_5": [
+              57,
+              51,
+              52,
+              53,
+              54
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          }
+        }
+      },
+      {
+        "case_id": "financebench_id_04700",
+        "gold_pages": [
+          51
+        ],
+        "methods": {
+          "flat_bm25": {
+            "top_5": [
+              21,
+              75,
+              20,
+              3,
+              76
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "helix_dense": {
+            "top_5": [
+              15,
+              41,
+              40,
+              43,
+              51
+            ],
+            "mrr_at_5": 0.2,
+            "ndcg_at_5": 0.38685280723454163,
+            "recall_at_5": 1.0
+          },
+          "helix_hybrid": {
+            "top_5": [
+              75,
+              0,
+              80,
+              43,
+              29
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "stair_toc": {
+            "top_5": [
+              51,
+              52,
+              53,
+              54,
+              55
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          }
+        }
+      },
+      {
+        "case_id": "financebench_id_04735",
+        "gold_pages": [
+          58,
+          62
+        ],
+        "methods": {
+          "flat_bm25": {
+            "top_5": [
+              104,
+              2,
+              52,
+              75,
+              73
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "helix_dense": {
+            "top_5": [
+              58,
+              62,
+              77,
+              71,
+              75
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          },
+          "helix_hybrid": {
+            "top_5": [
+              58,
+              75,
+              72,
+              103,
+              52
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 0.6131471927654584,
+            "recall_at_5": 0.5
+          },
+          "stair_toc": {
+            "top_5": [
+              58,
+              62
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          }
+        }
+      },
+      {
+        "case_id": "financebench_id_04784",
+        "gold_pages": [
+          47
+        ],
+        "methods": {
+          "flat_bm25": {
+            "top_5": [
+              76,
+              17,
+              32,
+              19,
+              28
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "helix_dense": {
+            "top_5": [
+              34,
+              33,
+              28,
+              79,
+              60
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "helix_hybrid": {
+            "top_5": [
+              60,
+              28,
+              34,
+              35,
+              32
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "stair_toc": {
+            "top_5": [
+              47,
+              44,
+              45,
+              46,
+              48
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          }
+        }
+      },
+      {
+        "case_id": "financebench_id_04854",
+        "gold_pages": [
+          51
+        ],
+        "methods": {
+          "flat_bm25": {
+            "top_5": [
+              36,
+              12,
+              16,
+              94,
+              51
+            ],
+            "mrr_at_5": 0.2,
+            "ndcg_at_5": 0.38685280723454163,
+            "recall_at_5": 1.0
+          },
+          "helix_dense": {
+            "top_5": [
+              51,
+              49,
+              94,
+              83,
+              50
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          },
+          "helix_hybrid": {
+            "top_5": [
+              94,
+              51,
+              17,
+              45,
+              36
+            ],
+            "mrr_at_5": 0.5,
+            "ndcg_at_5": 0.6309297535714575,
+            "recall_at_5": 1.0
+          },
+          "stair_toc": {
+            "top_5": [
+              51,
+              17,
+              18,
+              19,
+              20
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          }
+        }
+      },
+      {
+        "case_id": "financebench_id_04980",
+        "gold_pages": [
+          62
+        ],
+        "methods": {
+          "flat_bm25": {
+            "top_5": [
+              53,
+              73,
+              52,
+              15,
+              56
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "helix_dense": {
+            "top_5": [
+              31,
+              52,
+              12,
+              51,
+              82
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "helix_hybrid": {
+            "top_5": [
+              52,
+              53,
+              46,
+              3,
+              51
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "stair_toc": {
+            "top_5": [
+              62,
+              63
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          }
+        }
+      },
+      {
+        "case_id": "financebench_id_05718",
+        "gold_pages": [
+          85
+        ],
+        "methods": {
+          "flat_bm25": {
+            "top_5": [
+              38,
+              64,
+              105,
+              65,
+              67
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "helix_dense": {
+            "top_5": [
+              85,
+              82,
+              81,
+              83,
+              65
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          },
+          "helix_hybrid": {
+            "top_5": [
+              105,
+              65,
+              85,
+              67,
+              37
+            ],
+            "mrr_at_5": 0.3333333333333333,
+            "ndcg_at_5": 0.5,
+            "recall_at_5": 1.0
+          },
+          "stair_toc": {
+            "top_5": [
+              85,
+              78,
+              79,
+              80,
+              81
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          }
+        }
+      },
+      {
+        "case_id": "financebench_id_05915",
+        "gold_pages": [
+          301,
+          303
+        ],
+        "methods": {
+          "flat_bm25": {
+            "top_5": [
+              112,
+              327,
+              95,
+              322,
+              349
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "helix_dense": {
+            "top_5": [
+              303,
+              326,
+              331,
+              373,
+              143
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 0.6131471927654584,
+            "recall_at_5": 0.5
+          },
+          "helix_hybrid": {
+            "top_5": [
+              326,
+              143,
+              0,
+              325,
+              95
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "stair_toc": {
+            "top_5": [
+              301,
+              303,
+              63,
+              61,
+              67
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          }
+        }
+      },
+      {
+        "case_id": "financebench_id_06247",
+        "gold_pages": [
+          56,
+          58
+        ],
+        "methods": {
+          "flat_bm25": {
+            "top_5": [
+              48,
+              39,
+              30,
+              173,
+              266
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "helix_dense": {
+            "top_5": [
+              222,
+              63,
+              236,
+              129,
+              32
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "helix_hybrid": {
+            "top_5": [
+              63,
+              131,
+              222,
+              233,
+              213
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "stair_toc": {
+            "top_5": [
+              56,
+              58,
+              59,
+              52,
+              53
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          }
+        }
+      },
+      {
+        "case_id": "financebench_id_06272",
+        "gold_pages": [
+          62,
+          65
+        ],
+        "methods": {
+          "flat_bm25": {
+            "top_5": [
+              131,
+              55,
+              95,
+              66,
+              160
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "helix_dense": {
+            "top_5": [
+              68,
+              62,
+              66,
+              33,
+              64
+            ],
+            "mrr_at_5": 0.5,
+            "ndcg_at_5": 0.38685280723454163,
+            "recall_at_5": 0.5
+          },
+          "helix_hybrid": {
+            "top_5": [
+              66,
+              68,
+              107,
+              63,
+              65
+            ],
+            "mrr_at_5": 0.2,
+            "ndcg_at_5": 0.23719771276929622,
+            "recall_at_5": 0.5
+          },
+          "stair_toc": {
+            "top_5": [
+              62,
+              65,
+              66,
+              61,
+              63
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          }
+        }
+      },
+      {
+        "case_id": "financebench_id_06655",
+        "gold_pages": [
+          37,
+          39
+        ],
+        "methods": {
+          "flat_bm25": {
+            "top_5": [
+              19,
+              0,
+              41,
+              18,
+              81
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "helix_dense": {
+            "top_5": [
+              62,
+              36,
+              39,
+              76,
+              37
+            ],
+            "mrr_at_5": 0.3333333333333333,
+            "ndcg_at_5": 0.5437713091520254,
+            "recall_at_5": 1.0
+          },
+          "helix_hybrid": {
+            "top_5": [
+              39,
+              48,
+              61,
+              19,
+              41
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 0.6131471927654584,
+            "recall_at_5": 0.5
+          },
+          "stair_toc": {
+            "top_5": [
+              39,
+              37,
+              34,
+              35,
+              36
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          }
+        }
+      },
+      {
+        "case_id": "financebench_id_06741",
+        "gold_pages": [
+          50,
+          55
+        ],
+        "methods": {
+          "flat_bm25": {
+            "top_5": [
+              34,
+              33,
+              80,
+              55,
+              69
+            ],
+            "mrr_at_5": 0.25,
+            "ndcg_at_5": 0.2640681225725909,
+            "recall_at_5": 0.5
+          },
+          "helix_dense": {
+            "top_5": [
+              72,
+              41,
+              34,
+              55,
+              152
+            ],
+            "mrr_at_5": 0.25,
+            "ndcg_at_5": 0.2640681225725909,
+            "recall_at_5": 0.5
+          },
+          "helix_hybrid": {
+            "top_5": [
+              34,
+              55,
+              63,
+              72,
+              80
+            ],
+            "mrr_at_5": 0.5,
+            "ndcg_at_5": 0.38685280723454163,
+            "recall_at_5": 0.5
+          },
+          "stair_toc": {
+            "top_5": [
+              50,
+              55,
+              56,
+              46,
+              47
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          }
+        }
+      },
+      {
+        "case_id": "financebench_id_07507",
+        "gold_pages": [
+          61
+        ],
+        "methods": {
+          "flat_bm25": {
+            "top_5": [
+              72,
+              10,
+              88,
+              37,
+              93
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "helix_dense": {
+            "top_5": [
+              61,
+              100,
+              62,
+              86,
+              51
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          },
+          "helix_hybrid": {
+            "top_5": [
+              51,
+              2,
+              101,
+              88,
+              91
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "stair_toc": {
+            "top_5": [
+              61,
+              59,
+              60,
+              62,
+              63
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          }
+        }
+      },
+      {
+        "case_id": "financebench_id_07661",
+        "gold_pages": [
+          89
+        ],
+        "methods": {
+          "flat_bm25": {
+            "top_5": [
+              52,
+              73,
+              137,
+              10,
+              133
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "helix_dense": {
+            "top_5": [
+              16,
+              89,
+              85,
+              58,
+              66
+            ],
+            "mrr_at_5": 0.5,
+            "ndcg_at_5": 0.6309297535714575,
+            "recall_at_5": 1.0
+          },
+          "helix_hybrid": {
+            "top_5": [
+              73,
+              89,
+              11,
+              10,
+              16
+            ],
+            "mrr_at_5": 0.5,
+            "ndcg_at_5": 0.6309297535714575,
+            "recall_at_5": 1.0
+          },
+          "stair_toc": {
+            "top_5": [
+              89,
+              78,
+              79,
+              80,
+              81
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          }
+        }
+      },
+      {
+        "case_id": "financebench_id_07966",
+        "gold_pages": [
+          69,
+          72
+        ],
+        "methods": {
+          "flat_bm25": {
+            "top_5": [
+              58,
+              59,
+              93,
+              119,
+              94
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "helix_dense": {
+            "top_5": [
+              39,
+              100,
+              72,
+              69,
+              99
+            ],
+            "mrr_at_5": 0.3333333333333333,
+            "ndcg_at_5": 0.5706417189553201,
+            "recall_at_5": 1.0
+          },
+          "helix_hybrid": {
+            "top_5": [
+              99,
+              75,
+              93,
+              94,
+              172
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "stair_toc": {
+            "top_5": [
+              72,
+              36,
+              37,
+              38,
+              39
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 0.6131471927654584,
+            "recall_at_5": 0.5
+          }
+        }
+      },
+      {
+        "case_id": "financebench_id_08135",
+        "gold_pages": [
+          37
+        ],
+        "methods": {
+          "flat_bm25": {
+            "top_5": [
+              46,
+              42,
+              48,
+              47,
+              61
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "helix_dense": {
+            "top_5": [
+              25,
+              37,
+              36,
+              70,
+              68
+            ],
+            "mrr_at_5": 0.5,
+            "ndcg_at_5": 0.6309297535714575,
+            "recall_at_5": 1.0
+          },
+          "helix_hybrid": {
+            "top_5": [
+              42,
+              18,
+              48,
+              25,
+              28
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "stair_toc": {
+            "top_5": [
+              37,
+              34,
+              35,
+              36,
+              38
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          }
+        }
+      },
+      {
+        "case_id": "financebench_id_08286",
+        "gold_pages": [
+          37
+        ],
+        "methods": {
+          "flat_bm25": {
+            "top_5": [
+              72,
+              0,
+              69,
+              79,
+              80
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "helix_dense": {
+            "top_5": [
+              37,
+              39,
+              36,
+              1,
+              2
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          },
+          "helix_hybrid": {
+            "top_5": [
+              36,
+              72,
+              73,
+              78,
+              66
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "stair_toc": {
+            "top_5": [
+              37,
+              33,
+              34,
+              35,
+              36
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          }
+        }
+      },
+      {
+        "case_id": "financebench_id_09724",
+        "gold_pages": [
+          61
+        ],
+        "methods": {
+          "flat_bm25": {
+            "top_5": [
+              46,
+              48,
+              76,
+              41,
+              74
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "helix_dense": {
+            "top_5": [
+              67,
+              33,
+              61,
+              65,
+              63
+            ],
+            "mrr_at_5": 0.3333333333333333,
+            "ndcg_at_5": 0.5,
+            "recall_at_5": 1.0
+          },
+          "helix_hybrid": {
+            "top_5": [
+              67,
+              41,
+              48,
+              76,
+              107
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "stair_toc": {
+            "top_5": [
+              61,
+              60,
+              62,
+              63,
+              64
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          }
+        }
+      },
+      {
+        "case_id": "financebench_id_10130",
+        "gold_pages": [
+          69,
+          71
+        ],
+        "methods": {
+          "flat_bm25": {
+            "top_5": [
+              42,
+              76,
+              44,
+              45,
+              121
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "helix_dense": {
+            "top_5": [
+              71,
+              92,
+              109,
+              95,
+              72
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 0.6131471927654584,
+            "recall_at_5": 0.5
+          },
+          "helix_hybrid": {
+            "top_5": [
+              44,
+              72,
+              95,
+              71,
+              92
+            ],
+            "mrr_at_5": 0.25,
+            "ndcg_at_5": 0.2640681225725909,
+            "recall_at_5": 0.5
+          },
+          "stair_toc": {
+            "top_5": [
+              71,
+              69,
+              23,
+              24,
+              25
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          }
+        }
+      },
+      {
+        "case_id": "financebench_id_10136",
+        "gold_pages": [
+          44,
+          48
+        ],
+        "methods": {
+          "flat_bm25": {
+            "top_5": [
+              17,
+              27,
+              34,
+              70,
+              35
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "helix_dense": {
+            "top_5": [
+              46,
+              27,
+              72,
+              87,
+              47
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "helix_hybrid": {
+            "top_5": [
+              27,
+              17,
+              24,
+              34,
+              47
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "stair_toc": {
+            "top_5": [
+              44,
+              48,
+              41,
+              42,
+              43
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          }
+        }
+      },
+      {
+        "case_id": "financebench_id_10285",
+        "gold_pages": [
+          51
+        ],
+        "methods": {
+          "flat_bm25": {
+            "top_5": [
+              52,
+              109,
+              63,
+              71,
+              48
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "helix_dense": {
+            "top_5": [
+              56,
+              1,
+              51,
+              52,
+              55
+            ],
+            "mrr_at_5": 0.3333333333333333,
+            "ndcg_at_5": 0.5,
+            "recall_at_5": 1.0
+          },
+          "helix_hybrid": {
+            "top_5": [
+              52,
+              109,
+              84,
+              51,
+              37
+            ],
+            "mrr_at_5": 0.25,
+            "ndcg_at_5": 0.43067655807339306,
+            "recall_at_5": 1.0
+          },
+          "stair_toc": {
+            "top_5": [
+              51,
+              48,
+              49,
+              50,
+              52
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          }
+        }
+      },
+      {
+        "case_id": "financebench_id_10420",
+        "gold_pages": [
+          129,
+          131
+        ],
+        "methods": {
+          "flat_bm25": {
+            "top_5": [
+              110,
+              170,
+              194,
+              161,
+              83
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "helix_dense": {
+            "top_5": [
+              213,
+              83,
+              215,
+              180,
+              141
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "helix_hybrid": {
+            "top_5": [
+              141,
+              110,
+              217,
+              216,
+              170
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "stair_toc": {
+            "top_5": [
+              129,
+              130,
+              131,
+              125,
+              126
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 0.9197207891481876,
+            "recall_at_5": 1.0
+          }
+        }
+      },
+      {
+        "case_id": "financebench_id_10499",
+        "gold_pages": [
+          49,
+          51
+        ],
+        "methods": {
+          "flat_bm25": {
+            "top_5": [
+              54,
+              78,
+              37,
+              136,
+              65
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "helix_dense": {
+            "top_5": [
+              113,
+              114,
+              51,
+              25,
+              110
+            ],
+            "mrr_at_5": 0.3333333333333333,
+            "ndcg_at_5": 0.3065735963827292,
+            "recall_at_5": 0.5
+          },
+          "helix_hybrid": {
+            "top_5": [
+              136,
+              54,
+              135,
+              122,
+              127
+            ],
+            "mrr_at_5": 0.0,
+            "ndcg_at_5": 0.0,
+            "recall_at_5": 0.0
+          },
+          "stair_toc": {
+            "top_5": [
+              49,
+              51,
+              54,
+              55,
+              56
+            ],
+            "mrr_at_5": 1.0,
+            "ndcg_at_5": 1.0,
+            "recall_at_5": 1.0
+          }
+        }
+      }
+    ],
+    "embedding_model": "BAAI/bge-small-en-v1.5"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "accounts_payable_FY2020",
+        "value": "1174",
+        "unit": "USD_MILLIONS",
+        "source_label": "Accounts payable",
+        "fiscal_period": "FY2020",
+        "page_or_section": "null",
+        "evidence_quote": "Accounts payable | 1174 | USD_MILLIONS | FY2020"
+      },
+      {
+        "key": "accounts_payable_FY2019",
+        "value": "1587",
+        "unit": "USD_MILLIONS",
+        "source_label": "Accounts payable",
+        "fiscal_period": "FY2019",
+        "page_or_section": "null",
+        "evidence_quote": "Accounts payable | 1587 | USD_MILLIONS | FY2019"
+      },
+      {
+        "key": "cogs_FY2020",
+        "value": "7772",
+        "unit": "USD_MILLIONS",
+        "source_label": "Cost of sales",
+        "fiscal_period": "FY2020",
+        "page_or_section": "null",
+        "evidence_quote": "Cost of sales | 7772 | USD_MILLIONS | FY2020"
+      },
+      {
+        "key": "inventory_FY2020",
+        "value": "2438",
+        "unit": "USD_MILLIONS",
+        "source_label": "Inventories, net",
+        "fiscal_period": "FY2020",
+        "page_or_section": "null",
+        "evidence_quote": "Inventories, net | 2438 | USD_MILLIONS | FY2020"
+      },
+      {
+        "key": "inventory_FY2019",
+        "value": "2320",
+        "unit": "USD_MILLIONS",
+        "source_label": "Inventories, net",
+        "fiscal_period": "FY2019",
+        "page_or_section": "null",
+        "evidence_quote": "Inventories, net | 2320 | USD_MILLIONS | FY2019"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 3.9529999999999745,
+    "wait_s": 7.657000000000153,
+    "input_tokens": 954,
+    "output_tokens": 453,
+    "source_id": null
+  }
+}

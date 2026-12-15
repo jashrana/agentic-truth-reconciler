@@ -1,0 +1,24 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "capex_FY2018",
+        "value": "-1577",
+        "unit": "USD_MILLIONS",
+        "source_label": "Purchases of property, plant and equipment (PP&E)",
+        "fiscal_period": "FY2018",
+        "page_or_section": "None",
+        "evidence_quote": "Purchases of property, plant and equipment (PP&E) | -1577 | USD_MILLIONS | FY2018 | 3M_2018_10K"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 1.7030000000086147,
+    "wait_s": 4.469000000011874,
+    "input_tokens": 769,
+    "output_tokens": 134,
+    "source_id": null
+  }
+}

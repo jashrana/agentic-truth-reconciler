@@ -1,0 +1,33 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "revenue_FY2019",
+        "value": "4713500",
+        "unit": "USD_THOUSANDS",
+        "source_label": "Total net revenue",
+        "fiscal_period": "FY2019",
+        "page_or_section": "None",
+        "evidence_quote": "Total net revenue | 4713500 | USD_THOUSANDS | FY2019"
+      },
+      {
+        "key": "revenue_FY2020",
+        "value": "9497578",
+        "unit": "USD_THOUSANDS",
+        "source_label": "Total net revenue",
+        "fiscal_period": "FY2020",
+        "page_or_section": "None",
+        "evidence_quote": "Total net revenue | 9497578 | USD_THOUSANDS | FY2020"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 1.2820000000001528,
+    "wait_s": 5.592999999999847,
+    "input_tokens": 771,
+    "output_tokens": 203,
+    "source_id": null
+  }
+}

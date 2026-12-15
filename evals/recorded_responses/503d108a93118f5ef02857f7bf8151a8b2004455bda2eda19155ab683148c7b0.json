@@ -1,0 +1,47 @@
+{
+  "output": {
+    "items": [
+      {
+        "concept": "accounts_payable",
+        "fiscal_period": "FY2017",
+        "description": "Accounts payable for FY2017",
+        "key": "accounts_payable_FY2017"
+      },
+      {
+        "concept": "accounts_payable",
+        "fiscal_period": "FY2016",
+        "description": "Accounts payable for FY2016",
+        "key": "accounts_payable_FY2016"
+      },
+      {
+        "concept": "cogs",
+        "fiscal_period": "FY2017",
+        "description": "Cost of sales for FY2017",
+        "key": "cogs_FY2017"
+      },
+      {
+        "concept": "inventory",
+        "fiscal_period": "FY2017",
+        "description": "Inventories for FY2017",
+        "key": "inventory_FY2017"
+      },
+      {
+        "concept": "inventory",
+        "fiscal_period": "FY2016",
+        "description": "Inventories for FY2016",
+        "key": "inventory_FY2016"
+      }
+    ],
+    "formula": "365 * (accounts_payable_FY2017 + accounts_payable_FY2016) / (2 * (cogs_FY2017 + inventory_FY2017 - inventory_FY2016))",
+    "answer_unit": "RATIO"
+  },
+  "telemetry": {
+    "role": "planner",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 1.5160000000000764,
+    "wait_s": 3.405999999999949,
+    "input_tokens": 724,
+    "output_tokens": 243,
+    "source_id": null
+  }
+}

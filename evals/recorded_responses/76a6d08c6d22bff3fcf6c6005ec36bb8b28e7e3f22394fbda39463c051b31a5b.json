@@ -1,0 +1,23 @@
+{
+  "output": {
+    "items": [
+      {
+        "concept": "capex",
+        "fiscal_period": "FY2021",
+        "description": "Capital expenditures or purchases of property, plant and equipment from the statement of cash flows",
+        "key": "capex_FY2021"
+      }
+    ],
+    "formula": "capex_FY2021",
+    "answer_unit": "USD_BILLIONS"
+  },
+  "telemetry": {
+    "role": "planner",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 0.6410000000000764,
+    "wait_s": 12.641000000000076,
+    "input_tokens": 669,
+    "output_tokens": 77,
+    "source_id": null
+  }
+}

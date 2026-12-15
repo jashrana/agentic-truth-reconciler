@@ -1,0 +1,24 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "dividends_paid_FY2020",
+        "value": "-389",
+        "unit": "USD_MILLIONS",
+        "source_label": "Dividends paid",
+        "fiscal_period": "FY2020",
+        "page_or_section": "None",
+        "evidence_quote": "Dividends paid | -389 | USD_MILLIONS | FY2020 | AMERICANWATERWORKS_2020_10K"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 1.0470000000000255,
+    "wait_s": 5.344000000000051,
+    "input_tokens": 712,
+    "output_tokens": 114,
+    "source_id": null
+  }
+}

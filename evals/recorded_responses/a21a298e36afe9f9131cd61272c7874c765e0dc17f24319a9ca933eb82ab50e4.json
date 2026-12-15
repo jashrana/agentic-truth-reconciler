@@ -1,0 +1,29 @@
+{
+  "output": {
+    "items": [
+      {
+        "concept": "cash_from_operations",
+        "fiscal_period": "FY2020",
+        "description": "Net cash provided by operating activities",
+        "key": "cash_from_operations_FY2020"
+      },
+      {
+        "concept": "capex",
+        "fiscal_period": "FY2020",
+        "description": "Purchases of land, buildings and equipment",
+        "key": "capex_FY2020"
+      }
+    ],
+    "formula": "cash_from_operations_FY2020 - capex_FY2020",
+    "answer_unit": "USD_MILLIONS"
+  },
+  "telemetry": {
+    "role": "planner",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 3.1399999999998727,
+    "wait_s": 3.530999999999949,
+    "input_tokens": 674,
+    "output_tokens": 114,
+    "source_id": null
+  }
+}

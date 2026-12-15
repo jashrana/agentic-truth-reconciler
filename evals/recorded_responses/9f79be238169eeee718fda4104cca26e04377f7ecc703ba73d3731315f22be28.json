@@ -1,0 +1,24 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "total_current_liabilities_FY2017",
+        "value": "5466312",
+        "unit": "USD_THOUSANDS",
+        "source_label": "Total current liabilities",
+        "fiscal_period": "FY2017",
+        "page_or_section": "Page 44",
+        "evidence_quote": "Total current liabilities\n \n5,466,312 \n4,586,657"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 10.577999999979511,
+    "wait_s": 0.0,
+    "input_tokens": 1500,
+    "output_tokens": 119,
+    "source_id": null
+  }
+}

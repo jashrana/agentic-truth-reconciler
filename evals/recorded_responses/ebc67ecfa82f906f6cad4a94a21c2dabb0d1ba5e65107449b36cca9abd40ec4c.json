@@ -1,0 +1,69 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "capex_FY2018",
+        "value": "-1486843",
+        "unit": "USD_THOUSANDS",
+        "source_label": "Capital expenditures, net of construction payable",
+        "fiscal_period": "FY2018",
+        "page_or_section": "66",
+        "evidence_quote": "Capitalexpenditures,netofconstructionpayable\n\n\n(270,579)\n\n(739,006)\n\n(1,486,843)"
+      },
+      {
+        "key": "revenue_FY2018",
+        "value": "11763096",
+        "unit": "USD_THOUSANDS",
+        "source_label": "Total revenue",
+        "fiscal_period": "FY2018",
+        "page_or_section": "64",
+        "evidence_quote": "5,162,082\n\n12,899,672\n\n11,763,096"
+      },
+      {
+        "key": "capex_FY2019",
+        "value": "-739006",
+        "unit": "USD_THOUSANDS",
+        "source_label": "Capital expenditures, net of construction payable",
+        "fiscal_period": "FY2019",
+        "page_or_section": "66",
+        "evidence_quote": "Capitalexpenditures,netofconstructionpayable\n\n\n(270,579)\n\n(739,006)\n\n(1,486,843)"
+      },
+      {
+        "key": "revenue_FY2019",
+        "value": "12899672",
+        "unit": "USD_THOUSANDS",
+        "source_label": "Total revenue",
+        "fiscal_period": "FY2019",
+        "page_or_section": "64",
+        "evidence_quote": "5,162,082\n\n12,899,672\n\n11,763,096"
+      },
+      {
+        "key": "capex_FY2020",
+        "value": "-270579",
+        "unit": "USD_THOUSANDS",
+        "source_label": "Capital expenditures, net of construction payable",
+        "fiscal_period": "FY2020",
+        "page_or_section": "66",
+        "evidence_quote": "Capitalexpenditures,netofconstructionpayable\n\n\n(270,579)\n\n(739,006)\n\n(1,486,843)"
+      },
+      {
+        "key": "revenue_FY2020",
+        "value": "5162082",
+        "unit": "USD_THOUSANDS",
+        "source_label": "Total revenue",
+        "fiscal_period": "FY2020",
+        "page_or_section": "64",
+        "evidence_quote": "5,162,082\n\n12,899,672\n\n11,763,096"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 3.344000000000051,
+    "wait_s": 1.0,
+    "input_tokens": 3705,
+    "output_tokens": 718,
+    "source_id": null
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "output": {
+    "items": [
+      {
+        "concept": "total_current_liabilities",
+        "fiscal_period": "FY2017",
+        "description": "Total current liabilities",
+        "key": "total_current_liabilities_FY2017"
+      }
+    ],
+    "formula": "total_current_liabilities_FY2017",
+    "answer_unit": "USD_MILLIONS"
+  },
+  "telemetry": {
+    "role": "planner",
+    "model": "google:gemini-3.8-flash",
+    "latency_s": 6.046999999991385,
+    "wait_s": 4.51500000001397,
+    "input_tokens": 656,
+    "output_tokens": 163,
+    "source_id": null
+  }
+}

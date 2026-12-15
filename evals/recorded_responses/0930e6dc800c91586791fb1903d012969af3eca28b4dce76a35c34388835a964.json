@@ -1,0 +1,33 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "cash_from_operations_FY2020",
+        "value": "3676.2",
+        "unit": "USD_MILLIONS",
+        "source_label": "Net cash provided by operating activities",
+        "fiscal_period": "FY2020",
+        "page_or_section": "None",
+        "evidence_quote": "Net cash provided by operating activities | 3676.2 | USD_MILLIONS | FY2020"
+      },
+      {
+        "key": "capex_FY2020",
+        "value": "-460.8",
+        "unit": "USD_MILLIONS",
+        "source_label": "Purchases of land, buildings, and equipment",
+        "fiscal_period": "FY2020",
+        "page_or_section": "None",
+        "evidence_quote": "Purchases of land, buildings, and equipment | -460.8 | USD_MILLIONS | FY2020"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 3.7970000000000255,
+    "wait_s": 5.844000000000051,
+    "input_tokens": 781,
+    "output_tokens": 216,
+    "source_id": null
+  }
+}

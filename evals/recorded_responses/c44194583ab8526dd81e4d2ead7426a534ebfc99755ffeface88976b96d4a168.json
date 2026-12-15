@@ -1,0 +1,24 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "inventory_FY2019",
+        "value": "5409",
+        "unit": "USD_MILLIONS",
+        "source_label": "Merchandise inventories",
+        "fiscal_period": "FY2019",
+        "page_or_section": "None",
+        "evidence_quote": "Merchandise inventories | 5409 | USD_MILLIONS | FY2019 | BESTBUY_2019_10K"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 2.375,
+    "wait_s": 8.016000000000076,
+    "input_tokens": 735,
+    "output_tokens": 112,
+    "source_id": null
+  }
+}

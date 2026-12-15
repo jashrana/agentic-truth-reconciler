@@ -1,0 +1,69 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "capex_FY2018",
+        "value": "-1486843",
+        "unit": "USD_THOUSANDS",
+        "source_label": "Capital expenditures, net of construction payable",
+        "fiscal_period": "FY2018",
+        "page_or_section": null,
+        "evidence_quote": "Capital expenditures, net of construction payable | -1486843 | USD_THOUSANDS | FY2018 | MGMRESORTS_2020_10K"
+      },
+      {
+        "key": "revenue_FY2018",
+        "value": "11763096",
+        "unit": "USD_THOUSANDS",
+        "source_label": "Revenues",
+        "fiscal_period": "FY2018",
+        "page_or_section": null,
+        "evidence_quote": "Revenues | 11763096 | USD_THOUSANDS | FY2018 | MGMRESORTS_2020_10K"
+      },
+      {
+        "key": "capex_FY2019",
+        "value": "-739006",
+        "unit": "USD_THOUSANDS",
+        "source_label": "Capital expenditures, net of construction payable",
+        "fiscal_period": "FY2019",
+        "page_or_section": null,
+        "evidence_quote": "Capital expenditures, net of construction payable | -739006 | USD_THOUSANDS | FY2019 | MGMRESORTS_2020_10K"
+      },
+      {
+        "key": "revenue_FY2019",
+        "value": "12899672",
+        "unit": "USD_THOUSANDS",
+        "source_label": "Revenues",
+        "fiscal_period": "FY2019",
+        "page_or_section": null,
+        "evidence_quote": "Revenues | 12899672 | USD_THOUSANDS | FY2019 | MGMRESORTS_2020_10K"
+      },
+      {
+        "key": "capex_FY2020",
+        "value": "-270579",
+        "unit": "USD_THOUSANDS",
+        "source_label": "Capital expenditures, net of construction payable",
+        "fiscal_period": "FY2020",
+        "page_or_section": null,
+        "evidence_quote": "Capital expenditures, net of construction payable | -270579 | USD_THOUSANDS | FY2020 | MGMRESORTS_2020_10K"
+      },
+      {
+        "key": "revenue_FY2020",
+        "value": "5385600",
+        "unit": "USD_THOUSANDS",
+        "source_label": "Revenues",
+        "fiscal_period": "FY2020",
+        "page_or_section": null,
+        "evidence_quote": "Revenues | 5385600 | USD_THOUSANDS | FY2020 | MGMRESORTS_2020_10K"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 2.030999999999949,
+    "wait_s": 5.516000000000076,
+    "input_tokens": 1056,
+    "output_tokens": 670,
+    "source_id": null
+  }
+}

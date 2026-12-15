@@ -1,0 +1,29 @@
+{
+  "output": {
+    "items": [
+      {
+        "concept": "cogs",
+        "fiscal_period": "FY2021",
+        "description": "Cost of goods sold",
+        "key": "cogs_FY2021"
+      },
+      {
+        "concept": "revenue",
+        "fiscal_period": "FY2021",
+        "description": "Net operating revenues",
+        "key": "revenue_FY2021"
+      }
+    ],
+    "formula": "(cogs_FY2021 / revenue_FY2021) * 100",
+    "answer_unit": "PERCENT"
+  },
+  "telemetry": {
+    "role": "planner",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 0.9839999999999236,
+    "wait_s": 1.0160000000000764,
+    "input_tokens": 655,
+    "output_tokens": 103,
+    "source_id": null
+  }
+}

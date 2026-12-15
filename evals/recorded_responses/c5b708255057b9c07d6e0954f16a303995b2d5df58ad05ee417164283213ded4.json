@@ -1,0 +1,17 @@
+{
+  "output": {
+    "sections": [
+      "S16",
+      "S12"
+    ]
+  },
+  "telemetry": {
+    "role": "retriever",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 3.39000000001397,
+    "wait_s": 1.452999999979511,
+    "input_tokens": 902,
+    "output_tokens": 24,
+    "source_id": null
+  }
+}

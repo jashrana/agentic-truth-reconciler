@@ -1,0 +1,24 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "cogs_FY2016",
+        "value": null,
+        "unit": null,
+        "source_label": null,
+        "fiscal_period": null,
+        "page_or_section": null,
+        "evidence_quote": null
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 3.4220000000000255,
+    "wait_s": 12.405999999999949,
+    "input_tokens": 709,
+    "output_tokens": 60,
+    "source_id": null
+  }
+}

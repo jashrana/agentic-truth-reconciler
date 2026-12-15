@@ -1,0 +1,96 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "operating_income_FY2018",
+        "value": "20437",
+        "unit": "USD_MILLIONS",
+        "source_label": "Operating income",
+        "fiscal_period": "FY2018",
+        "page_or_section": "None",
+        "evidence_quote": "Operating income | 20437 | USD_MILLIONS | FY2018 | WALMART_2020_10K"
+      },
+      {
+        "key": "depreciation_amortization_FY2018",
+        "value": "10529",
+        "unit": "USD_MILLIONS",
+        "source_label": "Depreciation and amortization",
+        "fiscal_period": "FY2018",
+        "page_or_section": "None",
+        "evidence_quote": "Depreciation and amortization | 10529 | USD_MILLIONS | FY2018 | WALMART_2020_10K"
+      },
+      {
+        "key": "revenue_FY2018",
+        "value": "500343",
+        "unit": "USD_MILLIONS",
+        "source_label": "Total revenues",
+        "fiscal_period": "FY2018",
+        "page_or_section": "None",
+        "evidence_quote": "Total revenues | 500343 | USD_MILLIONS | FY2018 | WALMART_2020_10K"
+      },
+      {
+        "key": "operating_income_FY2019",
+        "value": "21957",
+        "unit": "USD_MILLIONS",
+        "source_label": "Operating income",
+        "fiscal_period": "FY2019",
+        "page_or_section": "None",
+        "evidence_quote": "Operating income | 21957 | USD_MILLIONS | FY2019 | WALMART_2020_10K"
+      },
+      {
+        "key": "depreciation_amortization_FY2019",
+        "value": "10678",
+        "unit": "USD_MILLIONS",
+        "source_label": "Depreciation and amortization",
+        "fiscal_period": "FY2019",
+        "page_or_section": "None",
+        "evidence_quote": "Depreciation and amortization | 10678 | USD_MILLIONS | FY2019 | WALMART_2020_10K"
+      },
+      {
+        "key": "revenue_FY2019",
+        "value": "514405",
+        "unit": "USD_MILLIONS",
+        "source_label": "Total revenues",
+        "fiscal_period": "FY2019",
+        "page_or_section": "None",
+        "evidence_quote": "Total revenues | 514405 | USD_MILLIONS | FY2019 | WALMART_2020_10K"
+      },
+      {
+        "key": "operating_income_FY2020",
+        "value": "20568",
+        "unit": "USD_MILLIONS",
+        "source_label": "Operating income",
+        "fiscal_period": "FY2020",
+        "page_or_section": "None",
+        "evidence_quote": "Operating income | 20568 | USD_MILLIONS | FY2020 | WALMART_2020_10K"
+      },
+      {
+        "key": "depreciation_amortization_FY2020",
+        "value": "10987",
+        "unit": "USD_MILLIONS",
+        "source_label": "Depreciation and amortization",
+        "fiscal_period": "FY2020",
+        "page_or_section": "None",
+        "evidence_quote": "Depreciation and amortization | 10987 | USD_MILLIONS | FY2020 | WALMART_2020_10K"
+      },
+      {
+        "key": "revenue_FY2020",
+        "value": "523964",
+        "unit": "USD_MILLIONS",
+        "source_label": "Total revenues",
+        "fiscal_period": "FY2020",
+        "page_or_section": "None",
+        "evidence_quote": "Total revenues | 523964 | USD_MILLIONS | FY2020 | WALMART_2020_10K"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 4.25,
+    "wait_s": 7.094000000000051,
+    "input_tokens": 1237,
+    "output_tokens": 940,
+    "source_id": null
+  }
+}

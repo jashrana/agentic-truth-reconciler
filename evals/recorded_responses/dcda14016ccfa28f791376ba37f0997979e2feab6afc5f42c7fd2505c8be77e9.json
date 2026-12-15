@@ -1,0 +1,33 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "operating_income_FY2021",
+        "value": "1196",
+        "unit": "USD_MILLIONS",
+        "source_label": "Income from operations",
+        "fiscal_period": "FY2021",
+        "page_or_section": "None",
+        "evidence_quote": "Income from operations | 1196 | USD_MILLIONS | FY2021 | AMERICANWATERWORKS_2021_10K"
+      },
+      {
+        "key": "depreciation_amortization_FY2021",
+        "value": "636",
+        "unit": "USD_MILLIONS",
+        "source_label": "Depreciation and amortization",
+        "fiscal_period": "FY2021",
+        "page_or_section": "None",
+        "evidence_quote": "Depreciation and amortization | 636 | USD_MILLIONS | FY2021 | AMERICANWATERWORKS_2021_10K"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 3.5,
+    "wait_s": 7.5470000000000255,
+    "input_tokens": 780,
+    "output_tokens": 219,
+    "source_id": null
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "output": {
+    "items": [
+      {
+        "concept": "dividends_paid",
+        "fiscal_period": "FY2020",
+        "description": "Dividends paid on common stock in the statement of cash flows",
+        "key": "dividends_paid_FY2020"
+      }
+    ],
+    "formula": "dividends_paid_FY2020",
+    "answer_unit": "USD_BILLIONS"
+  },
+  "telemetry": {
+    "role": "planner",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 3.6720000000000255,
+    "wait_s": 3.3279999999999745,
+    "input_tokens": 664,
+    "output_tokens": 77,
+    "source_id": null
+  }
+}

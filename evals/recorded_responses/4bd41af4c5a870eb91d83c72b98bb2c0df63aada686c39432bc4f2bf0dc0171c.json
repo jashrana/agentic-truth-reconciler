@@ -1,0 +1,29 @@
+{
+  "output": {
+    "items": [
+      {
+        "concept": "revenue",
+        "fiscal_period": "FY2017",
+        "description": "Net sales for FY2017",
+        "key": "revenue_FY2017"
+      },
+      {
+        "concept": "revenue",
+        "fiscal_period": "FY2016",
+        "description": "Net sales for FY2016",
+        "key": "revenue_FY2016"
+      }
+    ],
+    "formula": "(revenue_FY2017 - revenue_FY2016) / revenue_FY2016 * 100",
+    "answer_unit": "PERCENT"
+  },
+  "telemetry": {
+    "role": "planner",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 3.7339999999999236,
+    "wait_s": 3.25,
+    "input_tokens": 677,
+    "output_tokens": 118,
+    "source_id": null
+  }
+}

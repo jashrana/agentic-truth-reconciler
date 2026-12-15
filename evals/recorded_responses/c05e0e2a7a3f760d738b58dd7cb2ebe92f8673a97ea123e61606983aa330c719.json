@@ -1,0 +1,23 @@
+{
+  "output": {
+    "items": [
+      {
+        "concept": "accounts_payable",
+        "fiscal_period": "FY2018",
+        "description": "Accounts payable at year end FY2018",
+        "key": "accounts_payable_FY2018"
+      }
+    ],
+    "formula": "accounts_payable_FY2018",
+    "answer_unit": "USD_MILLIONS"
+  },
+  "telemetry": {
+    "role": "planner",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 2.938000000000102,
+    "wait_s": 3.0779999999999745,
+    "input_tokens": 656,
+    "output_tokens": 73,
+    "source_id": null
+  }
+}

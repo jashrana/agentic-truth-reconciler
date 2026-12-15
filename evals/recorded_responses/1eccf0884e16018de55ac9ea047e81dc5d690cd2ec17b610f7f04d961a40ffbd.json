@@ -1,0 +1,23 @@
+{
+  "output": {
+    "items": [
+      {
+        "concept": "net_income",
+        "fiscal_period": "FY2019",
+        "description": "Net income",
+        "key": "net_income_FY2019"
+      }
+    ],
+    "formula": "net_income_FY2019",
+    "answer_unit": "USD_MILLIONS"
+  },
+  "telemetry": {
+    "role": "planner",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 0.6869999999998981,
+    "wait_s": 3.655999999999949,
+    "input_tokens": 656,
+    "output_tokens": 65,
+    "source_id": null
+  }
+}

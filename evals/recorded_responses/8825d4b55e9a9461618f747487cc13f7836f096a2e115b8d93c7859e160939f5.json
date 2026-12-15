@@ -1,0 +1,29 @@
+{
+  "output": {
+    "items": [
+      {
+        "concept": "net_income",
+        "fiscal_period": "FY2022",
+        "description": "Net income attributable to General Mills",
+        "key": "net_income_FY2022"
+      },
+      {
+        "concept": "dividends_paid",
+        "fiscal_period": "FY2022",
+        "description": "Dividends paid on common stock",
+        "key": "dividends_paid_FY2022"
+      }
+    ],
+    "formula": "((net_income_FY2022 - dividends_paid_FY2022) / net_income_FY2022) * 100",
+    "answer_unit": "PERCENT"
+  },
+  "telemetry": {
+    "role": "planner",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 1.7339999999999236,
+    "wait_s": 0.45299999999997453,
+    "input_tokens": 691,
+    "output_tokens": 126,
+    "source_id": null
+  }
+}

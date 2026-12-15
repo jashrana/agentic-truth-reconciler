@@ -1,0 +1,35 @@
+{
+  "output": {
+    "items": [
+      {
+        "concept": "operating_income",
+        "fiscal_period": "FY2022",
+        "description": "Operating profit for FY2022",
+        "key": "operating_income_FY2022"
+      },
+      {
+        "concept": "depreciation_amortization",
+        "fiscal_period": "FY2022",
+        "description": "Depreciation and amortization from cash flows for FY2022",
+        "key": "depreciation_amortization_FY2022"
+      },
+      {
+        "concept": "capex",
+        "fiscal_period": "FY2022",
+        "description": "Capital spending or property, plant and equipment additions from cash flows for FY2022",
+        "key": "capex_FY2022"
+      }
+    ],
+    "formula": "operating_income_FY2022 + depreciation_amortization_FY2022 - capex_FY2022",
+    "answer_unit": "USD_MILLIONS"
+  },
+  "telemetry": {
+    "role": "planner",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 1.905999999999949,
+    "wait_s": 0.0,
+    "input_tokens": 695,
+    "output_tokens": 173,
+    "source_id": null
+  }
+}

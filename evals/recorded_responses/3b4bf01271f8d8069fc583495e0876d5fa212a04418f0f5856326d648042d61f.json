@@ -1,0 +1,33 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "cogs_FY2021",
+        "value": "15357",
+        "unit": "USD_MILLIONS",
+        "source_label": "Cost of goods sold",
+        "fiscal_period": "FY2021",
+        "page_or_section": "[Page 61]",
+        "evidence_quote": "15,357"
+      },
+      {
+        "key": "revenue_FY2021",
+        "value": "38655",
+        "unit": "USD_MILLIONS",
+        "source_label": "Net Operating Revenues",
+        "fiscal_period": "FY2021",
+        "page_or_section": "[Page 61]",
+        "evidence_quote": "38,655"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 2.9220000000000255,
+    "wait_s": 3.5,
+    "input_tokens": 1214,
+    "output_tokens": 173,
+    "source_id": null
+  }
+}

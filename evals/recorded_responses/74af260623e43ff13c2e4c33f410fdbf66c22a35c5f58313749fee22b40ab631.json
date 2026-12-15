@@ -1,0 +1,51 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "operating_income_FY2019",
+        "value": "21957",
+        "unit": "USD_MILLIONS",
+        "source_label": "Operating income",
+        "fiscal_period": "FY2019",
+        "page_or_section": null,
+        "evidence_quote": "Operating income | 21957 | USD_MILLIONS | FY2019"
+      },
+      {
+        "key": "revenue_FY2019",
+        "value": "514405",
+        "unit": "USD_MILLIONS",
+        "source_label": "Total revenues",
+        "fiscal_period": "FY2019",
+        "page_or_section": null,
+        "evidence_quote": "Total revenues | 514405 | USD_MILLIONS | FY2019"
+      },
+      {
+        "key": "operating_income_FY2018",
+        "value": "21669",
+        "unit": "USD_MILLIONS",
+        "source_label": "Operating income",
+        "fiscal_period": "FY2018",
+        "page_or_section": null,
+        "evidence_quote": "Operating income | 21669 | USD_MILLIONS | FY2018"
+      },
+      {
+        "key": "revenue_FY2018",
+        "value": "500343",
+        "unit": "USD_MILLIONS",
+        "source_label": "Total revenues",
+        "fiscal_period": "FY2018",
+        "page_or_section": null,
+        "evidence_quote": "Total revenues | 500343 | USD_MILLIONS | FY2018"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 1.405999999999949,
+    "wait_s": 6.6720000000000255,
+    "input_tokens": 882,
+    "output_tokens": 361,
+    "source_id": null
+  }
+}

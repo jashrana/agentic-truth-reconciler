@@ -1,0 +1,24 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "cogs_FY2016",
+        "value": "32780",
+        "unit": "USD_MILLIONS",
+        "source_label": "Total cost of revenue",
+        "fiscal_period": "FY2016",
+        "page_or_section": "51",
+        "evidence_quote": "Total cost of revenue\n \n \n 32,780"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 1.5790000000001783,
+    "wait_s": 3.3899999999998727,
+    "input_tokens": 1522,
+    "output_tokens": 102,
+    "source_id": null
+  }
+}

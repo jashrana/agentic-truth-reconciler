@@ -1,0 +1,42 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "operating_income_FY2015",
+        "value": "305826",
+        "unit": "USD_THOUSANDS",
+        "source_label": "Operating income",
+        "fiscal_period": "FY2015",
+        "page_or_section": null,
+        "evidence_quote": "Operating income | 305826 | USD_THOUSANDS | FY2015 | NETFLIX_2015_10K"
+      },
+      {
+        "key": "depreciation_amortization_FY2015",
+        "value": "62283",
+        "unit": "USD_THOUSANDS",
+        "source_label": "Depreciation and amortization of property, equipment and intangibles",
+        "fiscal_period": "FY2015",
+        "page_or_section": null,
+        "evidence_quote": "Depreciation and amortization of property, equipment and intangibles | 62283 | USD_THOUSANDS | FY2015 | NETFLIX_2015_10K"
+      },
+      {
+        "key": "revenue_FY2015",
+        "value": "6779511",
+        "unit": "USD_THOUSANDS",
+        "source_label": "Revenues",
+        "fiscal_period": "FY2015",
+        "page_or_section": null,
+        "evidence_quote": "Revenues | 6779511 | USD_THOUSANDS | FY2015 | NETFLIX_2015_10K"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 3.9850000000001273,
+    "wait_s": 6.061999999999898,
+    "input_tokens": 852,
+    "output_tokens": 343,
+    "source_id": null
+  }
+}

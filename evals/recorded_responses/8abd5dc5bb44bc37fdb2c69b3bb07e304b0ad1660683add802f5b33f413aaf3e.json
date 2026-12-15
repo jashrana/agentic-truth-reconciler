@@ -1,0 +1,60 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "accounts_payable_FY2020",
+        "value": "1174",
+        "unit": "USD_MILLIONS",
+        "source_label": "Accountspayable",
+        "fiscal_period": "FY2020",
+        "page_or_section": "Page 71",
+        "evidence_quote": "Accountspayable \n 1,174 \n 1,587"
+      },
+      {
+        "key": "accounts_payable_FY2019",
+        "value": "1587",
+        "unit": "USD_MILLIONS",
+        "source_label": "Accountspayable",
+        "fiscal_period": "FY2019",
+        "page_or_section": "Page 71",
+        "evidence_quote": "Accountspayable \n 1,174 \n 1,587"
+      },
+      {
+        "key": "cogs_FY2020",
+        "value": "7772",
+        "unit": "USD_MILLIONS",
+        "source_label": "Costofsales",
+        "fiscal_period": "FY2020",
+        "page_or_section": "Page 69",
+        "evidence_quote": "Costofsales \n 7,772 \n 7,468"
+      },
+      {
+        "key": "inventory_FY2020",
+        "value": "2438",
+        "unit": "USD_MILLIONS",
+        "source_label": "Inventories,net(Note6)",
+        "fiscal_period": "FY2020",
+        "page_or_section": "Page 71",
+        "evidence_quote": "Inventories,net(Note6) \n 2,438 \n 2,320"
+      },
+      {
+        "key": "inventory_FY2019",
+        "value": "2320",
+        "unit": "USD_MILLIONS",
+        "source_label": "Inventories,net(Note6)",
+        "fiscal_period": "FY2019",
+        "page_or_section": "Page 71",
+        "evidence_quote": "Inventories,net(Note6) \n 2,438 \n 2,320"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 4.0,
+    "wait_s": 3.1410000000000764,
+    "input_tokens": 2192,
+    "output_tokens": 487,
+    "source_id": null
+  }
+}

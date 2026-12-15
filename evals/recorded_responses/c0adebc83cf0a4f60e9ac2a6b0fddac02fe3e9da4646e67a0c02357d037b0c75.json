@@ -1,0 +1,53 @@
+{
+  "output": {
+    "items": [
+      {
+        "concept": "operating_income",
+        "fiscal_period": "FY2019",
+        "description": "Operating income",
+        "key": "operating_income_FY2019"
+      },
+      {
+        "concept": "operating_income",
+        "fiscal_period": "FY2020",
+        "description": "Operating income",
+        "key": "operating_income_FY2020"
+      },
+      {
+        "concept": "operating_income",
+        "fiscal_period": "FY2021",
+        "description": "Operating income",
+        "key": "operating_income_FY2021"
+      },
+      {
+        "concept": "revenue",
+        "fiscal_period": "FY2019",
+        "description": "Net sales",
+        "key": "revenue_FY2019"
+      },
+      {
+        "concept": "revenue",
+        "fiscal_period": "FY2020",
+        "description": "Net sales",
+        "key": "revenue_FY2020"
+      },
+      {
+        "concept": "revenue",
+        "fiscal_period": "FY2021",
+        "description": "Net sales",
+        "key": "revenue_FY2021"
+      }
+    ],
+    "formula": "((operating_income_FY2019 / revenue_FY2019 + operating_income_FY2020 / revenue_FY2020 + operating_income_FY2021 / revenue_FY2021) / 3) * 100",
+    "answer_unit": "PERCENT"
+  },
+  "telemetry": {
+    "role": "planner",
+    "model": "google:gemini-3.8-flash",
+    "latency_s": 27.530999999988126,
+    "wait_s": 0.0,
+    "input_tokens": 673,
+    "output_tokens": 868,
+    "source_id": null
+  }
+}

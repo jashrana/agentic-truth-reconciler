@@ -1,0 +1,69 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "revenue_FY2017",
+        "value": "39403",
+        "unit": "USD_MILLIONS",
+        "source_label": "Revenue",
+        "fiscal_period": "FY2017",
+        "page_or_section": "Page 55",
+        "evidence_quote": "$ \n39,403 \n $ \n39,528 \n $ \n40,339"
+      },
+      {
+        "key": "revenue_FY2016",
+        "value": "39528",
+        "unit": "USD_MILLIONS",
+        "source_label": "Revenue",
+        "fiscal_period": "FY2016",
+        "page_or_section": "Page 55",
+        "evidence_quote": "$ \n39,403 \n $ \n39,528 \n $ \n40,339"
+      },
+      {
+        "key": "revenue_FY2015",
+        "value": "40339",
+        "unit": "USD_MILLIONS",
+        "source_label": "Revenue",
+        "fiscal_period": "FY2015",
+        "page_or_section": "Page 55",
+        "evidence_quote": "$ \n39,403 \n $ \n39,528 \n $ \n40,339"
+      },
+      {
+        "key": "net_income_FY2017",
+        "value": "1228",
+        "unit": "USD_MILLIONS",
+        "source_label": "NetearningsattributabletoBestBuyCo.,Inc.shareholders",
+        "fiscal_period": "FY2017",
+        "page_or_section": "Page 55",
+        "evidence_quote": "$ \n1,228 \n $ \n897 \n $ \n1,233"
+      },
+      {
+        "key": "net_income_FY2016",
+        "value": "897",
+        "unit": "USD_MILLIONS",
+        "source_label": "NetearningsattributabletoBestBuyCo.,Inc.shareholders",
+        "fiscal_period": "FY2016",
+        "page_or_section": "Page 55",
+        "evidence_quote": "$ \n1,228 \n $ \n897 \n $ \n1,233"
+      },
+      {
+        "key": "net_income_FY2015",
+        "value": "1233",
+        "unit": "USD_MILLIONS",
+        "source_label": "NetearningsattributabletoBestBuyCo.,Inc.shareholders",
+        "fiscal_period": "FY2015",
+        "page_or_section": "Page 55",
+        "evidence_quote": "$ \n1,228 \n $ \n897 \n $ \n1,233"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 2.1719999999913853,
+    "wait_s": 0.0,
+    "input_tokens": 1441,
+    "output_tokens": 639,
+    "source_id": null
+  }
+}

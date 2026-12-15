@@ -1,0 +1,42 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "net_income_FY2017",
+        "value": "1283",
+        "unit": "USD_MILLIONS",
+        "source_label": "Consolidated net income",
+        "fiscal_period": "FY2017",
+        "page_or_section": "None",
+        "evidence_quote": "Consolidated net income | 1283 | USD_MILLIONS | FY2017 | COCACOLA_2017_10K"
+      },
+      {
+        "key": "total_assets_FY2016",
+        "value": "87270",
+        "unit": "USD_MILLIONS",
+        "source_label": "Total assets",
+        "fiscal_period": "FY2016",
+        "page_or_section": "None",
+        "evidence_quote": "Total assets | 87270 | USD_MILLIONS | FY2016 | COCACOLA_2017_10K"
+      },
+      {
+        "key": "total_assets_FY2017",
+        "value": "82561",
+        "unit": "USD_MILLIONS",
+        "source_label": "Total assets",
+        "fiscal_period": "FY2017",
+        "page_or_section": "None",
+        "evidence_quote": "Total assets | 82561 | USD_MILLIONS | FY2017 | COCACOLA_2017_10K"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 4.062000000005355,
+    "wait_s": 14.23499999998603,
+    "input_tokens": 826,
+    "output_tokens": 324,
+    "source_id": null
+  }
+}

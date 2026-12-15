@@ -1,0 +1,15 @@
+{
+  "output": {
+    "answer": "16525",
+    "divergences": []
+  },
+  "telemetry": {
+    "role": "baseline",
+    "model": "google:gemini-3.8-flash",
+    "latency_s": 137.25,
+    "wait_s": 3.312999999994645,
+    "input_tokens": 1043,
+    "output_tokens": 235,
+    "source_id": null
+  }
+}

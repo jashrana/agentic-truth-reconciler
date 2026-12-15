@@ -1,0 +1,23 @@
+{
+  "output": {
+    "items": [
+      {
+        "concept": "total_current_assets",
+        "fiscal_period": "FY2019",
+        "description": "Total current assets",
+        "key": "total_current_assets_FY2019"
+      }
+    ],
+    "formula": "total_current_assets_FY2019",
+    "answer_unit": "USD_MILLIONS"
+  },
+  "telemetry": {
+    "role": "planner",
+    "model": "google:gemini-3.8-flash",
+    "latency_s": 45.265999999974156,
+    "wait_s": 0.0,
+    "input_tokens": 657,
+    "output_tokens": 172,
+    "source_id": null
+  }
+}

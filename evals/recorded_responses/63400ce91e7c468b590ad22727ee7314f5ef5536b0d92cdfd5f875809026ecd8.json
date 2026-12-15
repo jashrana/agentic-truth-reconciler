@@ -1,0 +1,23 @@
+{
+  "output": {
+    "items": [
+      {
+        "concept": "inventory",
+        "fiscal_period": "FY2019",
+        "description": "Merchandise inventories at end of fiscal year",
+        "key": "inventory_FY2019"
+      }
+    ],
+    "formula": "inventory_FY2019",
+    "answer_unit": "USD_MILLIONS"
+  },
+  "telemetry": {
+    "role": "planner",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 0.9850000000001273,
+    "wait_s": 2.1399999999998727,
+    "input_tokens": 659,
+    "output_tokens": 67,
+    "source_id": null
+  }
+}

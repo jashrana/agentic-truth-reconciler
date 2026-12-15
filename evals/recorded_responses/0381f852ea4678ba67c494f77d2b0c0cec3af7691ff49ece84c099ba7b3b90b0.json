@@ -1,0 +1,42 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "net_income_FY2017",
+        "value": "1283",
+        "unit": "USD_MILLIONS",
+        "source_label": "CONSOLIDATED NET INCOME",
+        "fiscal_period": "FY2017",
+        "page_or_section": "Page 73",
+        "evidence_quote": "CONSOLIDATED NET INCOME\n1,283"
+      },
+      {
+        "key": "total_assets_FY2016",
+        "value": "87270",
+        "unit": "USD_MILLIONS",
+        "source_label": "TOTAL ASSETS",
+        "fiscal_period": "FY2016",
+        "page_or_section": "Page 75",
+        "evidence_quote": "TOTAL ASSETS\n$ 87,896\n $ 87,270"
+      },
+      {
+        "key": "total_assets_FY2017",
+        "value": "87896",
+        "unit": "USD_MILLIONS",
+        "source_label": "TOTAL ASSETS",
+        "fiscal_period": "FY2017",
+        "page_or_section": "Page 75",
+        "evidence_quote": "TOTAL ASSETS\n$ 87,896"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 2.3589999999967404,
+    "wait_s": 0.0,
+    "input_tokens": 2474,
+    "output_tokens": 281,
+    "source_id": null
+  }
+}

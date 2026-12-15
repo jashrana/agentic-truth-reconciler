@@ -1,0 +1,24 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "accounts_payable_FY2018",
+        "value": "302578",
+        "unit": "USD_THOUSANDS",
+        "source_label": "Accounts payable",
+        "fiscal_period": "FY2018",
+        "page_or_section": "[Page 56]",
+        "evidence_quote": "Accounts payable\n $ 302,578"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 3.125,
+    "wait_s": 1.5779999999999745,
+    "input_tokens": 1753,
+    "output_tokens": 102,
+    "source_id": null
+  }
+}

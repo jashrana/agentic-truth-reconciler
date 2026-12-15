@@ -1,0 +1,69 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "operating_income_FY2019",
+        "value": "1306",
+        "unit": "USD_MILLIONS",
+        "source_label": "Operating income",
+        "fiscal_period": "FY2019",
+        "page_or_section": "null",
+        "evidence_quote": "Operating income | 1306 | USD_MILLIONS | FY2019 | CORNING_2021_10K"
+      },
+      {
+        "key": "operating_income_FY2020",
+        "value": "509",
+        "unit": "USD_MILLIONS",
+        "source_label": "Operating income",
+        "fiscal_period": "FY2020",
+        "page_or_section": "null",
+        "evidence_quote": "Operating income | 509 | USD_MILLIONS | FY2020 | CORNING_2021_10K"
+      },
+      {
+        "key": "operating_income_FY2021",
+        "value": "2112",
+        "unit": "USD_MILLIONS",
+        "source_label": "Operating income",
+        "fiscal_period": "FY2021",
+        "page_or_section": "null",
+        "evidence_quote": "Operating income | 2112 | USD_MILLIONS | FY2021 | CORNING_2021_10K"
+      },
+      {
+        "key": "revenue_FY2019",
+        "value": "11503",
+        "unit": "USD_MILLIONS",
+        "source_label": "Net sales",
+        "fiscal_period": "FY2019",
+        "page_or_section": "null",
+        "evidence_quote": "Net sales | 11503 | USD_MILLIONS | FY2019 | CORNING_2021_10K"
+      },
+      {
+        "key": "revenue_FY2020",
+        "value": null,
+        "unit": "USD_MILLIONS",
+        "source_label": "null",
+        "fiscal_period": "FY2020",
+        "page_or_section": "null",
+        "evidence_quote": "Net sales | 11503 | USD_MILLIONS | FY2019 | CORNING_2021_10K"
+      },
+      {
+        "key": "revenue_FY2021",
+        "value": "14082",
+        "unit": "USD_MILLIONS",
+        "source_label": "Net sales",
+        "fiscal_period": "FY2021",
+        "page_or_section": "null",
+        "evidence_quote": "Net sales | 14082 | USD_MILLIONS | FY2021 | CORNING_2021_10K"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 1.875,
+    "wait_s": 8.952999999979511,
+    "input_tokens": 953,
+    "output_tokens": 600,
+    "source_id": null
+  }
+}

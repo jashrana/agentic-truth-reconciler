@@ -1,0 +1,69 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "net_income_FY2015",
+        "value": "1233",
+        "unit": "USD_MILLIONS",
+        "source_label": "Net earnings attributable to Best Buy Co., Inc. shareholders",
+        "fiscal_period": "FY2015",
+        "page_or_section": null,
+        "evidence_quote": "Net earnings attributable to Best Buy Co., Inc. shareholders | 1233 | USD_MILLIONS | FY2015 | BESTBUY_2017_10K"
+      },
+      {
+        "key": "revenue_FY2015",
+        "value": "40339",
+        "unit": "USD_MILLIONS",
+        "source_label": "Revenue",
+        "fiscal_period": "FY2015",
+        "page_or_section": null,
+        "evidence_quote": "Revenue | 40339 | USD_MILLIONS | FY2015 | BESTBUY_2017_10K"
+      },
+      {
+        "key": "net_income_FY2016",
+        "value": "897",
+        "unit": "USD_MILLIONS",
+        "source_label": "Net earnings attributable to Best Buy Co., Inc. shareholders",
+        "fiscal_period": "FY2016",
+        "page_or_section": null,
+        "evidence_quote": "Net earnings attributable to Best Buy Co., Inc. shareholders | 897 | USD_MILLIONS | FY2016 | BESTBUY_2017_10K"
+      },
+      {
+        "key": "revenue_FY2016",
+        "value": "39528",
+        "unit": "USD_MILLIONS",
+        "source_label": "Revenue",
+        "fiscal_period": "FY2016",
+        "page_or_section": null,
+        "evidence_quote": "Revenue | 39528 | USD_MILLIONS | FY2016 | BESTBUY_2017_10K"
+      },
+      {
+        "key": "net_income_FY2017",
+        "value": "1228",
+        "unit": "USD_MILLIONS",
+        "source_label": "Net earnings attributable to Best Buy Co., Inc. shareholders",
+        "fiscal_period": "FY2017",
+        "page_or_section": null,
+        "evidence_quote": "Net earnings attributable to Best Buy Co., Inc. shareholders | 1228 | USD_MILLIONS | FY2017 | BESTBUY_2017_10K"
+      },
+      {
+        "key": "revenue_FY2017",
+        "value": "39403",
+        "unit": "USD_MILLIONS",
+        "source_label": "Revenue",
+        "fiscal_period": "FY2017",
+        "page_or_section": null,
+        "evidence_quote": "Revenue | 39403 | USD_MILLIONS | FY2017 | BESTBUY_2017_10K"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 2.0780000000086147,
+    "wait_s": 4.469000000011874,
+    "input_tokens": 1031,
+    "output_tokens": 641,
+    "source_id": null
+  }
+}

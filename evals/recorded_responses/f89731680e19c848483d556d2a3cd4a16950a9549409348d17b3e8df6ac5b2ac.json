@@ -1,0 +1,33 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "cash_from_operations_FY2017",
+        "value": "2912853",
+        "unit": "USD_THOUSANDS",
+        "source_label": "Net cash provided by operating activities",
+        "fiscal_period": "FY2017",
+        "page_or_section": "[Page 60]",
+        "evidence_quote": "Net cash provided by operating activities\n2,912,853\n2,199,728\n1,469,502"
+      },
+      {
+        "key": "total_current_liabilities_FY2017",
+        "value": "3527457",
+        "unit": "USD_THOUSANDS",
+        "source_label": "Total current liabilities",
+        "fiscal_period": "FY2017",
+        "page_or_section": "[Page 56]",
+        "evidence_quote": "Total current liabilities\n3,527,457\n2,811,635"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 1.5470000000000255,
+    "wait_s": 0.0,
+    "input_tokens": 2949,
+    "output_tokens": 241,
+    "source_id": null
+  }
+}

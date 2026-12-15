@@ -1,0 +1,24 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "capex_FY2021",
+        "value": "-4625",
+        "unit": "USD_MILLIONS",
+        "source_label": "Capital spending",
+        "fiscal_period": "FY2021",
+        "page_or_section": "62",
+        "evidence_quote": "Capital spending\n(4,625)"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 1.5929999999998472,
+    "wait_s": 3.875,
+    "input_tokens": 1419,
+    "output_tokens": 92,
+    "source_id": null
+  }
+}

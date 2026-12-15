@@ -1,0 +1,33 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "total_current_assets_FY2020",
+        "value": "5121.3",
+        "unit": "USD_MILLIONS",
+        "source_label": "Total current assets",
+        "fiscal_period": "FY2020",
+        "page_or_section": "Page 49",
+        "evidence_quote": "Total current assets\n \n5,121.3\n4,186.5"
+      },
+      {
+        "key": "total_current_liabilities_FY2020",
+        "value": "7491.5",
+        "unit": "USD_MILLIONS",
+        "source_label": "Total current liabilities",
+        "fiscal_period": "FY2020",
+        "page_or_section": "Page 49",
+        "evidence_quote": "Total current liabilities\n \n7,491.5\n7,087.1"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 5.828000000008615,
+    "wait_s": 18.030999999988126,
+    "input_tokens": 1536,
+    "output_tokens": 212,
+    "source_id": null
+  }
+}

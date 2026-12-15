@@ -1,0 +1,60 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "accounts_payable_FY2018",
+        "value": "46092",
+        "unit": "USD_MILLIONS",
+        "source_label": "Accounts payable",
+        "fiscal_period": "FY2018",
+        "page_or_section": "58",
+        "evidence_quote": "Accounts payable\n \n46,092"
+      },
+      {
+        "key": "accounts_payable_FY2017",
+        "value": "41433",
+        "unit": "USD_MILLIONS",
+        "source_label": "Accounts payable",
+        "fiscal_period": "FY2017",
+        "page_or_section": "58",
+        "evidence_quote": "Accounts payable\n \n46,092\n \n41,433"
+      },
+      {
+        "key": "cogs_FY2018",
+        "value": "373396",
+        "unit": "USD_MILLIONS",
+        "source_label": "Cost of sales",
+        "fiscal_period": "FY2018",
+        "page_or_section": "56",
+        "evidence_quote": "Cost of sales\n \n373,396"
+      },
+      {
+        "key": "inventory_FY2018",
+        "value": "43783",
+        "unit": "USD_MILLIONS",
+        "source_label": "Inventories",
+        "fiscal_period": "FY2018",
+        "page_or_section": "58",
+        "evidence_quote": "Inventories\n \n43,783"
+      },
+      {
+        "key": "inventory_FY2017",
+        "value": "43046",
+        "unit": "USD_MILLIONS",
+        "source_label": "Inventories",
+        "fiscal_period": "FY2017",
+        "page_or_section": "58",
+        "evidence_quote": "Inventories\n \n43,783\n \n43,046"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 1.875,
+    "wait_s": 2.938000000000102,
+    "input_tokens": 2327,
+    "output_tokens": 443,
+    "source_id": null
+  }
+}

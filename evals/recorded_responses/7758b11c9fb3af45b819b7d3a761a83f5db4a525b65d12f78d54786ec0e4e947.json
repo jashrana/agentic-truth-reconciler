@@ -1,0 +1,42 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "revenue_FY2019",
+        "value": "6489",
+        "unit": "USD_MILLIONS",
+        "source_label": "Total net revenues",
+        "fiscal_period": "FY2019",
+        "page_or_section": "None",
+        "evidence_quote": "Total net revenues | 6489 | USD_MILLIONS | FY2019 | ACTIVISIONBLIZZARD_2019_10K"
+      },
+      {
+        "key": "net_ppe_FY2018",
+        "value": "282",
+        "unit": "USD_MILLIONS",
+        "source_label": "Property and equipment, net",
+        "fiscal_period": "FY2018",
+        "page_or_section": "None",
+        "evidence_quote": "Property and equipment, net | 282 | USD_MILLIONS | FY2018 | ACTIVISIONBLIZZARD_2019_10K"
+      },
+      {
+        "key": "net_ppe_FY2019",
+        "value": "262",
+        "unit": "USD_MILLIONS",
+        "source_label": "Property and equipment, net",
+        "fiscal_period": "FY2019",
+        "page_or_section": "None",
+        "evidence_quote": "Property and equipment, net | 262 | USD_MILLIONS | FY2019 | ACTIVISIONBLIZZARD_2019_10K"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 1.75,
+    "wait_s": 9.0,
+    "input_tokens": 861,
+    "output_tokens": 327,
+    "source_id": null
+  }
+}

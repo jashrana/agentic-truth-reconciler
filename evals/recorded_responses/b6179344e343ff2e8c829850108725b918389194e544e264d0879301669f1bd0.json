@@ -1,0 +1,42 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "revenue_FY2018",
+        "value": "194579",
+        "unit": "USD_MILLIONS",
+        "source_label": "Totalrevenues",
+        "fiscal_period": "FY2018",
+        "page_or_section": "Page 301",
+        "evidence_quote": "Totalrevenues\n194,579 "
+      },
+      {
+        "key": "net_ppe_FY2018",
+        "value": "11349",
+        "unit": "USD_MILLIONS",
+        "source_label": "Propertyandequipment,net",
+        "fiscal_period": "FY2018",
+        "page_or_section": "Page 303",
+        "evidence_quote": "Propertyandequipment,net\n11,349 "
+      },
+      {
+        "key": "net_ppe_FY2017",
+        "value": "10292",
+        "unit": "USD_MILLIONS",
+        "source_label": "Propertyandequipment,net",
+        "fiscal_period": "FY2017",
+        "page_or_section": "Page 303",
+        "evidence_quote": "Propertyandequipment,net\n11,349 \n10,292"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 3.7350000000001273,
+    "wait_s": 3.375,
+    "input_tokens": 2462,
+    "output_tokens": 283,
+    "source_id": null
+  }
+}

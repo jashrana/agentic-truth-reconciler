@@ -1,0 +1,24 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "capex_FY2021",
+        "value": null,
+        "unit": null,
+        "source_label": null,
+        "fiscal_period": null,
+        "page_or_section": null,
+        "evidence_quote": null
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 3.530999999999949,
+    "wait_s": 8.389999999999873,
+    "input_tokens": 685,
+    "output_tokens": 60,
+    "source_id": null
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "net_ppe_FY2018",
+        "value": null,
+        "unit": null,
+        "source_label": "null",
+        "fiscal_period": null,
+        "page_or_section": "null",
+        "evidence_quote": null
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 1.75,
+    "wait_s": 12.063000000000102,
+    "input_tokens": 679,
+    "output_tokens": 65,
+    "source_id": null
+  }
+}

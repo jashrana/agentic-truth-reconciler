@@ -1,0 +1,23 @@
+{
+  "output": {
+    "items": [
+      {
+        "concept": "cogs",
+        "fiscal_period": "FY2016",
+        "description": "Cost of product and other revenues and Cost of service and other revenues combined",
+        "key": "cogs_FY2016"
+      }
+    ],
+    "formula": "cogs_FY2016",
+    "answer_unit": "USD_MILLIONS"
+  },
+  "telemetry": {
+    "role": "planner",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 1.094000000000051,
+    "wait_s": 2.1709999999998217,
+    "input_tokens": 657,
+    "output_tokens": 75,
+    "source_id": null
+  }
+}

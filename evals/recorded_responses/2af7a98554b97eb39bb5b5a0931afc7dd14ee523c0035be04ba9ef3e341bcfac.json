@@ -1,0 +1,29 @@
+{
+  "output": {
+    "items": [
+      {
+        "concept": "cash_from_operations",
+        "fiscal_period": "FY2015",
+        "description": "Cash flows from operating activities",
+        "key": "cash_from_operations_FY2015"
+      },
+      {
+        "concept": "total_current_liabilities",
+        "fiscal_period": "FY2015",
+        "description": "Total current liabilities",
+        "key": "total_current_liabilities_FY2015"
+      }
+    ],
+    "formula": "cash_from_operations_FY2015 / total_current_liabilities_FY2015",
+    "answer_unit": "RATIO"
+  },
+  "telemetry": {
+    "role": "planner",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 3.217999999999847,
+    "wait_s": 6.938000000000102,
+    "input_tokens": 700,
+    "output_tokens": 114,
+    "source_id": null
+  }
+}

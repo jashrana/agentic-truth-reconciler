@@ -1,0 +1,24 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "cash_from_operations_FY2020",
+        "value": "381603",
+        "unit": "USD_THOUSANDS",
+        "source_label": "Net cash provided by operating activities",
+        "fiscal_period": "FY2020",
+        "page_or_section": "89",
+        "evidence_quote": "Netcashprovidedbyoperatingactivities\n381,603\n465,699\n295,080"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 1.7970000000000255,
+    "wait_s": 1.3279999999999745,
+    "input_tokens": 2153,
+    "output_tokens": 121,
+    "source_id": null
+  }
+}

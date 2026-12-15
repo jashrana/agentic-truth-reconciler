@@ -1,0 +1,24 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "dividends_paid_FY2020",
+        "value": "-389",
+        "unit": "USD_MILLIONS",
+        "source_label": "Dividends paid",
+        "fiscal_period": "FY2020",
+        "page_or_section": "[Page 85]",
+        "evidence_quote": "Dividends paid\n(389)\n(353)\n(319)"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 3.75,
+    "wait_s": 0.8279999999999745,
+    "input_tokens": 1735,
+    "output_tokens": 109,
+    "source_id": null
+  }
+}

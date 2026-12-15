@@ -1,0 +1,24 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "net_ppe_FY2018",
+        "value": "8738",
+        "unit": "USD_MILLIONS",
+        "source_label": "Property, plant and equipment net",
+        "fiscal_period": "FY2018",
+        "page_or_section": "57",
+        "evidence_quote": "Property, plant and equipment net\n 8,738"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 2.8899999999998727,
+    "wait_s": 3.063000000000102,
+    "input_tokens": 1794,
+    "output_tokens": 100,
+    "source_id": null
+  }
+}

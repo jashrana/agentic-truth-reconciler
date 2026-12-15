@@ -1,0 +1,96 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "operating_income_FY2018",
+        "value": "20437",
+        "unit": "USD_MILLIONS",
+        "source_label": "Operating income",
+        "fiscal_period": "FY2018",
+        "page_or_section": "50",
+        "evidence_quote": "Operating income\n \n20,568\n \n21,957 \n20,437"
+      },
+      {
+        "key": "depreciation_amortization_FY2018",
+        "value": "10529",
+        "unit": "USD_MILLIONS",
+        "source_label": "Depreciation and amortization",
+        "fiscal_period": "FY2018",
+        "page_or_section": "55",
+        "evidence_quote": "Depreciation and amortization\n \n10,987\n \n10,678 \n10,529"
+      },
+      {
+        "key": "revenue_FY2018",
+        "value": "500343",
+        "unit": "USD_MILLIONS",
+        "source_label": "Total revenues",
+        "fiscal_period": "FY2018",
+        "page_or_section": "50",
+        "evidence_quote": "Total revenues\n \n523,964\n \n514,405 \n500,343"
+      },
+      {
+        "key": "operating_income_FY2019",
+        "value": "21957",
+        "unit": "USD_MILLIONS",
+        "source_label": "Operating income",
+        "fiscal_period": "FY2019",
+        "page_or_section": "50",
+        "evidence_quote": "Operating income\n \n20,568\n \n21,957 \n20,437"
+      },
+      {
+        "key": "depreciation_amortization_FY2019",
+        "value": "10678",
+        "unit": "USD_MILLIONS",
+        "source_label": "Depreciation and amortization",
+        "fiscal_period": "FY2019",
+        "page_or_section": "55",
+        "evidence_quote": "Depreciation and amortization\n \n10,987\n \n10,678 \n10,529"
+      },
+      {
+        "key": "revenue_FY2019",
+        "value": "514405",
+        "unit": "USD_MILLIONS",
+        "source_label": "Total revenues",
+        "fiscal_period": "FY2019",
+        "page_or_section": "50",
+        "evidence_quote": "Total revenues\n \n523,964\n \n514,405 \n500,343"
+      },
+      {
+        "key": "operating_income_FY2020",
+        "value": "20568",
+        "unit": "USD_MILLIONS",
+        "source_label": "Operating income",
+        "fiscal_period": "FY2020",
+        "page_or_section": "50",
+        "evidence_quote": "Operating income\n \n20,568\n \n21,957 \n20,437"
+      },
+      {
+        "key": "depreciation_amortization_FY2020",
+        "value": "10987",
+        "unit": "USD_MILLIONS",
+        "source_label": "Depreciation and amortization",
+        "fiscal_period": "FY2020",
+        "page_or_section": "55",
+        "evidence_quote": "Depreciation and amortization\n \n10,987\n \n10,678 \n10,529"
+      },
+      {
+        "key": "revenue_FY2020",
+        "value": "523964",
+        "unit": "USD_MILLIONS",
+        "source_label": "Total revenues",
+        "fiscal_period": "FY2020",
+        "page_or_section": "50",
+        "evidence_quote": "Total revenues\n \n523,964\n \n514,405 \n500,343"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 5.7970000000000255,
+    "wait_s": 11.594000000000051,
+    "input_tokens": 2828,
+    "output_tokens": 937,
+    "source_id": null
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "cogs_FY2016",
+        "value": "17405",
+        "unit": "USD_MILLIONS",
+        "source_label": "Cost of sales",
+        "fiscal_period": "FY2016",
+        "page_or_section": "Page 45",
+        "evidence_quote": "17,405"
+      },
+      {
+        "key": "revenue_FY2016",
+        "value": "32376",
+        "unit": "USD_MILLIONS",
+        "source_label": "Revenues",
+        "fiscal_period": "FY2016",
+        "page_or_section": "Page 45",
+        "evidence_quote": "32,376"
+      },
+      {
+        "key": "cogs_FY2017",
+        "value": "19038",
+        "unit": "USD_MILLIONS",
+        "source_label": "Cost of sales",
+        "fiscal_period": "FY2017",
+        "page_or_section": "Page 45",
+        "evidence_quote": "19,038"
+      },
+      {
+        "key": "revenue_FY2017",
+        "value": "34350",
+        "unit": "USD_MILLIONS",
+        "source_label": "Revenues",
+        "fiscal_period": "FY2017",
+        "page_or_section": "Page 45",
+        "evidence_quote": "34,350"
+      },
+      {
+        "key": "cogs_FY2018",
+        "value": "20441",
+        "unit": "USD_MILLIONS",
+        "source_label": "Cost of sales",
+        "fiscal_period": "FY2018",
+        "page_or_section": "Page 45",
+        "evidence_quote": "20,441"
+      },
+      {
+        "key": "revenue_FY2018",
+        "value": "36397",
+        "unit": "USD_MILLIONS",
+        "source_label": "Revenues",
+        "fiscal_period": "FY2018",
+        "page_or_section": "Page 45",
+        "evidence_quote": "36,397"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 4.125,
+    "wait_s": 1.344000000000051,
+    "input_tokens": 1195,
+    "output_tokens": 475,
+    "source_id": null
+  }
+}

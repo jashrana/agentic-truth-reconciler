@@ -1,0 +1,33 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "total_current_assets_FY2016",
+        "value": "1001425",
+        "unit": "USD_THOUSANDS",
+        "source_label": "Total current assets",
+        "fiscal_period": "FY2016",
+        "page_or_section": "null",
+        "evidence_quote": "Total current assets | 1001425 | USD_THOUSANDS | FY2016"
+      },
+      {
+        "key": "total_current_liabilities_FY2016",
+        "value": "577464",
+        "unit": "USD_THOUSANDS",
+        "source_label": "Total current liabilities",
+        "fiscal_period": "FY2016",
+        "page_or_section": "null",
+        "evidence_quote": "Total current liabilities | 577464 | USD_THOUSANDS | FY2016"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 1.625,
+    "wait_s": 8.985000000000127,
+    "input_tokens": 778,
+    "output_tokens": 210,
+    "source_id": null
+  }
+}

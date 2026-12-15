@@ -1,0 +1,24 @@
+{
+  "output": {
+    "claims": [
+      {
+        "key": "accounts_receivable_FY2020",
+        "value": "1615.9",
+        "unit": "USD_MILLIONS",
+        "source_label": "Trade receivables, net",
+        "fiscal_period": "FY2020",
+        "page_or_section": "49",
+        "evidence_quote": "Trade receivables, net\n1,615.9"
+      }
+    ]
+  },
+  "telemetry": {
+    "role": "worker",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 1.2339999999999236,
+    "wait_s": 2.094000000000051,
+    "input_tokens": 1580,
+    "output_tokens": 100,
+    "source_id": null
+  }
+}

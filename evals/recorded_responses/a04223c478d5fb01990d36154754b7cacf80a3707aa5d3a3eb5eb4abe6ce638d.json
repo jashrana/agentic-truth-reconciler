@@ -1,0 +1,71 @@
+{
+  "output": {
+    "items": [
+      {
+        "concept": "operating_income",
+        "fiscal_period": "FY2018",
+        "description": "Operating income for FY2018",
+        "key": "operating_income_FY2018"
+      },
+      {
+        "concept": "depreciation_amortization",
+        "fiscal_period": "FY2018",
+        "description": "Depreciation and amortization from cash flow statement for FY2018",
+        "key": "depreciation_amortization_FY2018"
+      },
+      {
+        "concept": "revenue",
+        "fiscal_period": "FY2018",
+        "description": "Total revenue for FY2018",
+        "key": "revenue_FY2018"
+      },
+      {
+        "concept": "operating_income",
+        "fiscal_period": "FY2019",
+        "description": "Operating income for FY2019",
+        "key": "operating_income_FY2019"
+      },
+      {
+        "concept": "depreciation_amortization",
+        "fiscal_period": "FY2019",
+        "description": "Depreciation and amortization from cash flow statement for FY2019",
+        "key": "depreciation_amortization_FY2019"
+      },
+      {
+        "concept": "revenue",
+        "fiscal_period": "FY2019",
+        "description": "Total revenue for FY2019",
+        "key": "revenue_FY2019"
+      },
+      {
+        "concept": "operating_income",
+        "fiscal_period": "FY2020",
+        "description": "Operating income for FY2020",
+        "key": "operating_income_FY2020"
+      },
+      {
+        "concept": "depreciation_amortization",
+        "fiscal_period": "FY2020",
+        "description": "Depreciation and amortization from cash flow statement for FY2020",
+        "key": "depreciation_amortization_FY2020"
+      },
+      {
+        "concept": "revenue",
+        "fiscal_period": "FY2020",
+        "description": "Total revenue for FY2020",
+        "key": "revenue_FY2020"
+      }
+    ],
+    "formula": "((operating_income_FY2018 + depreciation_amortization_FY2018) / revenue_FY2018 + (operating_income_FY2019 + depreciation_amortization_FY2019) / revenue_FY2019 + (operating_income_FY2020 + depreciation_amortization_FY2020) / revenue_FY2020) / 3 * 100",
+    "answer_unit": "PERCENT"
+  },
+  "telemetry": {
+    "role": "planner",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 1.9220000000000255,
+    "wait_s": 5.25,
+    "input_tokens": 703,
+    "output_tokens": 442,
+    "source_id": null
+  }
+}

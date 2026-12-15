@@ -1,0 +1,35 @@
+{
+  "output": {
+    "items": [
+      {
+        "concept": "operating_income",
+        "fiscal_period": "FY2015",
+        "description": "Operating income for FY2015",
+        "key": "operating_income_FY2015"
+      },
+      {
+        "concept": "depreciation_amortization",
+        "fiscal_period": "FY2015",
+        "description": "Depreciation and amortization for FY2015",
+        "key": "depreciation_amortization_FY2015"
+      },
+      {
+        "concept": "revenue",
+        "fiscal_period": "FY2015",
+        "description": "Total revenues for FY2015",
+        "key": "revenue_FY2015"
+      }
+    ],
+    "formula": "(operating_income_FY2015 + depreciation_amortization_FY2015) / revenue_FY2015 * 100",
+    "answer_unit": "PERCENT"
+  },
+  "telemetry": {
+    "role": "planner",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 2.969000000000051,
+    "wait_s": 3.344000000000051,
+    "input_tokens": 694,
+    "output_tokens": 162,
+    "source_id": null
+  }
+}

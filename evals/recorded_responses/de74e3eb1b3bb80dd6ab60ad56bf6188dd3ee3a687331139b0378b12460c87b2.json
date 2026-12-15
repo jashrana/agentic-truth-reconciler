@@ -1,0 +1,65 @@
+{
+  "output": {
+    "items": [
+      {
+        "concept": "inventory",
+        "fiscal_period": "FY2018",
+        "description": "Inventories FY2018",
+        "key": "inventory_FY2018"
+      },
+      {
+        "concept": "inventory",
+        "fiscal_period": "FY2019",
+        "description": "Inventories FY2019",
+        "key": "inventory_FY2019"
+      },
+      {
+        "concept": "cogs",
+        "fiscal_period": "FY2019",
+        "description": "Cost of sales FY2019",
+        "key": "cogs_FY2019"
+      },
+      {
+        "concept": "accounts_receivable",
+        "fiscal_period": "FY2018",
+        "description": "Receivables FY2018",
+        "key": "accounts_receivable_FY2018"
+      },
+      {
+        "concept": "accounts_receivable",
+        "fiscal_period": "FY2019",
+        "description": "Receivables FY2019",
+        "key": "accounts_receivable_FY2019"
+      },
+      {
+        "concept": "revenue",
+        "fiscal_period": "FY2019",
+        "description": "Net sales FY2019",
+        "key": "revenue_FY2019"
+      },
+      {
+        "concept": "accounts_payable",
+        "fiscal_period": "FY2018",
+        "description": "Accounts payable FY2018",
+        "key": "accounts_payable_FY2018"
+      },
+      {
+        "concept": "accounts_payable",
+        "fiscal_period": "FY2019",
+        "description": "Accounts payable FY2019",
+        "key": "accounts_payable_FY2019"
+      }
+    ],
+    "formula": "365 * (0.5 * inventory_FY2018 + 0.5 * inventory_FY2019) / cogs_FY2019 + 365 * (0.5 * accounts_receivable_FY2018 + 0.5 * accounts_receivable_FY2019) / revenue_FY2019 - 365 * (0.5 * accounts_payable_FY2018 + 0.5 * accounts_payable_FY2019) / (cogs_FY2019 + inventory_FY2019 - inventory_FY2018)",
+    "answer_unit": "RATIO"
+  },
+  "telemetry": {
+    "role": "planner",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 3.25,
+    "wait_s": 1.5630000000001019,
+    "input_tokens": 807,
+    "output_tokens": 427,
+    "source_id": null
+  }
+}

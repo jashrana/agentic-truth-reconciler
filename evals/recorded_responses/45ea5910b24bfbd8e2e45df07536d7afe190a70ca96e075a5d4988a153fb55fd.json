@@ -1,0 +1,29 @@
+{
+  "output": {
+    "items": [
+      {
+        "concept": "total_current_assets",
+        "fiscal_period": "FY2016",
+        "description": "Total current assets for FY2016",
+        "key": "total_current_assets_FY2016"
+      },
+      {
+        "concept": "total_current_liabilities",
+        "fiscal_period": "FY2016",
+        "description": "Total current liabilities for FY2016",
+        "key": "total_current_liabilities_FY2016"
+      }
+    ],
+    "formula": "total_current_assets_FY2016 / total_current_liabilities_FY2016",
+    "answer_unit": "RATIO"
+  },
+  "telemetry": {
+    "role": "planner",
+    "model": "google:gemini-3.5-flash-lite",
+    "latency_s": 5.188000000000102,
+    "wait_s": 3.75,
+    "input_tokens": 673,
+    "output_tokens": 124,
+    "source_id": null
+  }
+}
