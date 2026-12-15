@@ -1,12 +1,14 @@
 # Agentic Truth Reconciler
 
-A multi-source reconciliation engine for financial facts, benchmarked on FinanceBench.
+Compares an SEC annual report (10-K) with a second record, lets ordinary code decide whether the numbers disagree, and sends real conflicts to a human reviewer. The model plans, reads and quotes; code makes every verdict.
 
-[Live demo](<STREAMLIT_URL>) · [Results page](https://jashrana.github.io/agentic-truth-reconciler/) · [Walkthrough notebook](notebooks/architecture_and_eval_walkthrough.ipynb)
+For example: the filing says Lockheed Martin's FY2020 net sales were $65,398M; the second record says $62,789M (an error we planted in a synthetic ledger). The tool flags the 4% gap, shows both verbatim quotes (the filing's with its page number), and asks a person which is right.
 
-Given a financial question, it plans the line items it needs, extracts each from two sources in parallel with a page-cited verbatim quote, lets code rather than a model classify every disagreement, and sends real conflicts to a person. It is a portfolio and research demo, not a production system.
+[Live demo](<STREAMLIT_URL>) (may take about 30 seconds to wake) · [Results page](https://jashrana.github.io/agentic-truth-reconciler/) · [Walkthrough notebook](notebooks/architecture_and_eval_walkthrough.ipynb)
 
-On 50 FinanceBench questions it answered 44 correctly against 36 for a single-prompt baseline (35/40 against 27/40 on the 40 cases that ran on one model) and caught all 25 planted errors against 22. The second source is a synthetic ledger we built, so these are not real-world disagreements.
+On 50 FinanceBench questions it answered 44 correctly against 36 for one prompt to one model (35/40 against 27/40 on the 40 cases that ran on a single model) and caught all 25 planted errors against 22. Read these with the limits: the second source is a synthetic ledger we built, we planted the errors ourselves, and there are only 8-9 cases per error type.
+
+It is a portfolio and research demo, not a production system.
 
 ![The dashboard's overview: accuracy, error detection, cost and grounding, each beside its caveat](docs/img/overview.png)
 
