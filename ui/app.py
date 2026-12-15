@@ -5,6 +5,7 @@ uv run streamlit run ui/app.py
 
 import os
 import re
+import sys
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
@@ -15,12 +16,22 @@ from agentic_truth_reconciler.models import Unit, to_base
 from agentic_truth_reconciler.store import Store
 
 ROOT = Path(__file__).resolve().parents[1]
-FLAGS = {
-    "SOURCE_CONFLICT": ("red", "The sources disagree beyond 0.5%. A person decides."),
-    "SILENT_OMISSION": ("orange", "The ledger is missing a line the filing has."),
-    "SCHEMA_DRIFT": ("violet", "Same fact under another label, period or unit scale."),
-    "CONFIRMED_MATCH": ("green", "The sources agree."),
-}
+sys.path.insert(0, str(ROOT))  # streamlit puts only ui/ on the path, and evals is not an installed package
+from evals import page
+
+NOT_RECORDED = {"", "null", "n/a"}
+# The queue's look: our tokens, verdict colours only on the verdict spans, one dashed element.
+CSS = """
+.rq-badge{display:inline-block;border:1px solid;border-radius:4px;padding:1px 8px;font:400 13px var(--mono)}
+.rq-provisional{border-style:dashed;border-color:var(--ink);color:var(--ink)}
+.rq-provisional svg{margin-right:6px}
+.rq-amount{font:600 28px var(--serif);font-variant-numeric:tabular-nums}
+.rq-unit,.rq-where{color:var(--muted);font-size:14px}
+.rq-missing{color:var(--muted);font-size:20px}
+.rq-quote{display:block;background:var(--panel);border-radius:4px;padding:8px 12px;margin-top:8px;
+font:400 14px var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+"""
+PROVISIONAL = f'<span class="rq-badge rq-provisional">{page.HOURGLASS}PROVISIONAL</span>'
 
 
 @st.cache_data
@@ -40,8 +51,15 @@ def store() -> Store:
     return Store(Path(os.getenv("RECONCILER_DB") or ROOT / "data" / "reconciler.db"))
 
 
-def badge(text: str, colour: str) -> str:
-    return f":{colour}-badge[{text}]"
+def badge(kind: str) -> str:
+    text, tint = page._COLOURS[kind]
+    return f'<span class="rq-badge" style="color:{text};background:{tint};border-color:{text}">{esc(kind)}</span>'
+
+
+def recorded(value) -> str | None:
+    """The text a source really recorded. None, "", "null" and "n/a" all mean it did not."""
+    text = "" if value is None else str(value).strip()
+    return None if text.casefold() in NOT_RECORDED else text
 
 
 def esc(text) -> str:
@@ -54,17 +72,29 @@ def normalized(claim) -> str:
     return f"{base:,} {'' if claim.unit in (Unit.PERCENT, Unit.RATIO, Unit.COUNT) else 'USD'}".strip()
 
 
-def source_panel(title: str, claim) -> None:
-    st.markdown(f"**{title}** · `{claim.source_id}`")
+def source_card(title: str, claim) -> None:
+    where = [
+        f"{esc(claim.source_id)} · page or section: {esc(recorded(claim.page_or_section) or 'not recorded')}",
+        (
+            f"Label: {esc(recorded(claim.source_label) or 'not recorded')} · "
+            f"period: {esc(recorded(claim.fiscal_period) or 'not recorded')}"
+        ),
+    ]
     if claim.value is None:
-        st.warning("This source does not report the line.")
-        return
-    st.markdown(f"{esc(claim.source_label)}: **{claim.value:,} {claim.unit}**")
-    st.caption(
-        f"Normalized {normalized(claim)} · {claim.fiscal_period} · "
-        f"page or section {claim.page_or_section or 'n/a'}"
+        amount = '<span class="rq-missing">value not recorded</span>'
+    else:
+        unit = page._UNITS.get(str(claim.unit), str(claim.unit))
+        amount = f'<span class="rq-amount">{claim.value:,}</span> <span class="rq-unit">{esc(unit)}</span>'
+        where.append(f"Normalized {esc(normalized(claim))}")
+    # One inline run on one line: a blank line or a leading "1." or "---" in a quote cannot split it.
+    lines = [line.strip() for line in (claim.evidence_quote or "").splitlines() if line.strip()]
+    quote = (
+        f'<span class="rq-quote">{"<br>".join(esc(line) for line in lines)}</span>'
+        if lines and recorded(claim.evidence_quote)
+        else '<span class="rq-where">No quote recorded.</span>'
     )
-    st.code(claim.evidence_quote, language=None)
+    with st.container(border=True):
+        st.markdown("\n\n".join([f"**{title}**", amount, f'<span class="rq-where">{"<br>".join(where)}</span>', quote]), unsafe_allow_html=True)
 
 
 def apply(db: Store, review, value: Decimal, unit: Unit) -> None:
@@ -80,6 +110,7 @@ def apply(db: Store, review, value: Decimal, unit: Unit) -> None:
 
 def review_queue(db: Store) -> None:
     reviews = db.pending_reviews()
+    st.markdown(f"<style>{page.TOKENS}{CSS}</style>", unsafe_allow_html=True)
     st.metric("Reviews waiting", len(reviews))
     if done := st.session_state.pop("done", None):
         st.success(done)
@@ -89,19 +120,16 @@ def review_queue(db: Store) -> None:
         result = db.load_result(review.run_id)
         item = next(i for i in result.items if i.key == review.key)
         a, b = item.claims
-        colour, meaning = FLAGS[item.divergence]
-        with st.container(border=True):
-            st.markdown(
-                f"### {esc(review.key)} · {esc(review.case_id)}  \n"
-                f"{badge(item.divergence, colour)} "
-                f"{badge('provisional answer', 'orange') if result.is_provisional else ''}"
-            )
-            st.caption(meaning)
+        with st.container():
+            st.divider()
+            st.markdown(f"### {esc(review.key)} · {esc(review.case_id)}")
+            st.markdown(f"{badge(item.divergence)} {PROVISIONAL if result.is_provisional else ''}", unsafe_allow_html=True)
+            st.caption(page.VERDICTS[item.divergence])
             left, right = st.columns(2)
             with left:
-                source_panel("Source A: SEC filing", a)
+                source_card("Source A: SEC filing", a)
             with right:
-                source_panel("Source B: internal ledger", b)
+                source_card("Source B: internal ledger", b)
             provisional = "none" if review.provisional_value is None else f"{review.provisional_value:,}"
             st.caption(f"The provisional answer uses Source A's value, {provisional} (normalized).")
             approve_a, approve_b, typed, unit, override = st.columns([1, 1, 2, 2, 1])

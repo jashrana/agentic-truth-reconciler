@@ -52,6 +52,16 @@ def wait_until_healthy(server: subprocess.Popen, seconds: int = 90) -> None:
     raise TimeoutError("streamlit did not become healthy")
 
 
+def listener() -> str | None:
+    """PID listening on our port (Windows), for when killing uv's process tree misses streamlit."""
+    out = subprocess.run(["netstat", "-ano", "-p", "TCP"], capture_output=True, text=True, check=False).stdout
+    for line in out.splitlines():
+        parts = line.split()
+        if len(parts) >= 5 and parts[1].endswith(f":{PORT}") and parts[3] == "LISTENING":
+            return parts[4]
+    return None
+
+
 def stop(server: subprocess.Popen) -> None:
     if server.poll() is None:
         if sys.platform == "win32":  # uv starts streamlit as a child, so end the whole tree
@@ -59,6 +69,8 @@ def stop(server: subprocess.Popen) -> None:
         else:
             server.terminate()
     server.wait(timeout=15)
+    if sys.platform == "win32" and (pid := listener()):
+        subprocess.run(["taskkill", "/PID", pid, "/F"], capture_output=True, check=False)
 
 
 def run_checks(cli: str, work: Path) -> list[list]:

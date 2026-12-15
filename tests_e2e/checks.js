@@ -18,6 +18,22 @@ async (page) => {
   const dash = () => page.frameLocator("iframe").first();
   const shot = (name) => page.screenshot({ path: `${OUT}/${name}.png` });
   const rows = () => dash().locator("#panel-cases tbody tr").count();
+  // Every quote in the review queue must fit inside its card: wrapped, not scrolled and not cut off.
+  const clippedQuotes = () => page.evaluate(() => {
+    const problems = [], quotes = [...document.querySelectorAll(".rq-quote")];
+    if (!quotes.length) return ["no .rq-quote on the page"];
+    for (const q of quotes) {
+      const r = q.getBoundingClientRect(), s = getComputedStyle(q);
+      let card = q.parentElement;
+      while (card && parseFloat(getComputedStyle(card).borderLeftWidth) === 0) card = card.parentElement;
+      const c = card ? card.getBoundingClientRect() : { left: 0, right: innerWidth };
+      if (s.whiteSpace !== "pre-wrap" || s.overflowWrap !== "anywhere") problems.push(`wrap style ${s.whiteSpace}/${s.overflowWrap}`);
+      if (q.scrollWidth > q.clientWidth + 1) problems.push(`scrolls: ${q.scrollWidth} > ${q.clientWidth}`);
+      if (r.left < c.left - 0.5 || r.right > c.right + 0.5) problems.push(`outside its card: ${Math.round(r.left)}-${Math.round(r.right)} vs ${Math.round(c.left)}-${Math.round(c.right)}`);
+      if (r.right > innerWidth + 0.5) problems.push(`past the viewport: ${Math.round(r.right)} > ${innerWidth}`);
+    }
+    return problems.length ? problems : [`${quotes.length} quotes fit`];
+  });
   const tab = async (name) => { await dash().getByRole("tab", { name, exact: true }).click(); await settle(); };
 
   await page.setViewportSize({ width: 1280, height: 1300 });
@@ -92,6 +108,18 @@ async (page) => {
     await shot("review-queue");
   });
 
+  await check("1280px: the queue uses our verdict spans, the Provisional Ink span and two cards", async () => {
+    const badge = await page.locator(".rq-badge").first().evaluate((e) => [getComputedStyle(e).color, getComputedStyle(e).backgroundColor]);
+    same(badge.join(" | "), "rgb(164, 38, 44) | rgb(251, 234, 234)", "SOURCE_CONFLICT colours");
+    same(await page.locator(".rq-provisional svg").count(), 1, "hourglass");
+    same(await page.locator(".rq-provisional").evaluate((e) => getComputedStyle(e).borderTopStyle), "dashed", "provisional outline");
+    same(await page.locator(".rq-amount").count(), 2, "source cards");
+    same(await page.locator("[data-testid=stAlert]").count(), 0, "streamlit alerts");
+    const problems = await clippedQuotes();
+    if (problems.some((p) => !p.endsWith("quotes fit"))) throw new Error(problems.join("; "));
+    return problems[0];
+  });
+
   await check("390px: the page and the dashboard do not scroll sideways", async () => {
     await page.setViewportSize({ width: 390, height: 900 });
     await page.goto(BASE);
@@ -114,6 +142,21 @@ async (page) => {
     await page.evaluate(() => document.querySelector("[data-testid=stMain]").scrollTo(0, 0));
     await shot("mobile-case-conflict");
     return views.join(", ");
+  });
+
+  await check("390px: the review queue shows no clipped quote and does not scroll sideways", async () => {
+    await page.setViewportSize({ width: 390, height: 900 });
+    await page.goto(BASE);
+    await page.getByRole("tab", { name: "Review queue", exact: true }).click();
+    await page.getByText("Reviews waiting").waitFor({ timeout: 15000 });
+    await settle();
+    const problems = await clippedQuotes();
+    if (problems.some((p) => !p.endsWith("quotes fit"))) throw new Error(problems.join("; "));
+    const [sw, w] = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
+    if (sw > w) throw new Error(`page is ${sw}px wide in a ${w}px window`);
+    const main = await page.evaluate(() => { const m = document.querySelector("[data-testid=stMain]"); return [m.scrollWidth, m.clientWidth]; });
+    if (main[0] > main[1]) throw new Error(`main area is ${main[0]}px wide in ${main[1]}px`);
+    return `${problems[0]}, page ${sw}/${w}`;
   });
 
   await check("zero console errors", async () => same(errors.length, 0, `console errors ${JSON.stringify(errors.slice(0, 3))}`));

@@ -1,5 +1,9 @@
 """The Streamlit app (dashboard page and review queue), driven headless with no model key set."""
 
+import os
+import re
+import subprocess
+import sys
 import tomllib
 from pathlib import Path
 
@@ -8,6 +12,7 @@ from streamlit.testing.v1 import AppTest
 from test_pipeline import CONFLICT, changed, margin, row, run
 
 from agentic_truth_reconciler.store import Store
+from evals import page
 
 APP = Path(__file__).resolve().parents[1] / "ui" / "app.py"
 DASHBOARD = APP.parents[1] / "docs" / "dashboard.html"
@@ -65,11 +70,9 @@ def test_the_empty_queue_says_so(db):
 async def test_review_shows_both_sources_with_their_quotes(tmp_path, db):
     await queued(tmp_path, db)
     at = start()
-    quotes = [code.value for code in at.tabs[1].code]
-    assert "Operating income | 1854" in quotes
-    assert "Operating income | 1950" in quotes
-    shown = " ".join(markdown.value for markdown in at.markdown)
-    assert "SOURCE_CONFLICT" in shown and "provisional" in shown
+    shown = markdown(at)
+    assert "Operating income \\| 1854" in shown and "Operating income \\| 1950" in shown
+    assert "SOURCE\\_CONFLICT" in shown and "PROVISIONAL" in shown
 
 
 @pytest.mark.parametrize(("button", "income"), [("A", "1854"), ("B", "1950")])
@@ -118,6 +121,118 @@ async def test_resolving_a_pending_review_empties_the_queue_and_says_so(tmp_path
     assert not at.exception
     assert any("Resolved" in success.value for success in at.tabs[1].success)
     assert store.pending_reviews() == []
+
+
+def markdown(at) -> str:
+    return " ".join(m.value for m in at.tabs[1].markdown)
+
+
+def queue_css(at) -> str:
+    return next(m.value for m in at.tabs[1].markdown if "<style>" in m.value)
+
+
+def bordered(block):
+    """Bordered containers anywhere below a block."""
+    found = []
+    for child in getattr(block, "children", {}).values():
+        container = getattr(getattr(child, "proto", None), "flex_container", None)
+        if container is not None and container.border:
+            found.append(child)
+        found += bordered(child)
+    return found
+
+
+async def queued_with(tmp_path, db, **on_b):
+    """The conflict queued, with fields of Source B's claim replaced after the run."""
+    result = await run(tmp_path, ledger=CONFLICT)
+    items = [
+        item.model_copy(update={"claims": [item.claims[0], item.claims[1].model_copy(update=on_b)]})
+        if item.requires_hitl
+        else item
+        for item in result.items
+    ]
+    Store(db).save_result(result.model_copy(update={"items": items}))
+
+
+async def test_verdicts_use_our_colours_not_streamlit_badges(tmp_path, db):
+    await queued(tmp_path, db)
+    shown = markdown(start())
+    text, tint = page._COLOURS["SOURCE_CONFLICT"]
+    assert "-badge[" not in shown
+    assert f"color:{text};background:{tint};border-color:{text}" in shown and "SOURCE\\_CONFLICT" in shown
+
+
+async def test_provisional_is_the_dashed_ink_span_with_the_hourglass(tmp_path, db):
+    await queued(tmp_path, db)
+    at = start()
+    shown = markdown(at)
+    assert f'<span class="rq-badge rq-provisional">{page.HOURGLASS}PROVISIONAL</span>' in shown
+    css = queue_css(at)
+    assert css.count("dashed") == 1 and re.search(r"\.rq-provisional\{[^}]*dashed", css)
+    assert page.TOKENS in css
+
+
+def test_the_queue_takes_colours_from_evals_page_and_copies_no_hex_value():
+    source = APP.read_text(encoding="utf-8")
+    assert "page.TOKENS" in source and "page._COLOURS" in source and "page.HOURGLASS" in source
+    assert not re.search(r"#[0-9a-fA-F]{6}\b", source)
+
+
+async def test_a_quote_wraps_instead_of_clipping_or_scrolling(tmp_path, db):
+    await queued(tmp_path, db)
+    at = start()
+    rule = re.search(r"\.rq-quote\{([^}]*)\}", queue_css(at))[1]
+    assert "white-space:pre-wrap" in rule and "overflow-wrap:anywhere" in rule
+    assert not at.tabs[1].code
+
+
+async def test_a_multi_line_quote_stays_one_inline_run_so_markdown_cannot_split_it(tmp_path, db):
+    await queued_with(tmp_path, db, evidence_quote="Total net sales\n\n65,398\n---\n1. <b>59,812</b>")
+    quotes = re.findall(r'<span class="rq-quote">(.*?)</span>', markdown(start()), re.DOTALL)
+    wrapped = next(q for q in quotes if "Total net sales" in q)
+    assert "\n" not in wrapped and wrapped.count("<br>") == 3
+    assert "<b>" not in wrapped and "\\<b\\>" in wrapped
+
+
+@pytest.mark.parametrize("unrecorded", [None, "", "null", "n/a", " N/A "])
+async def test_an_unrecorded_page_reads_as_not_recorded(tmp_path, db, unrecorded):
+    await queued_with(tmp_path, db, page_or_section=unrecorded)
+    shown = markdown(start())
+    assert "page or section: not recorded" in shown
+    assert "n/a" not in shown.lower() and "null" not in shown.lower()
+
+
+async def test_a_recorded_page_is_shown_as_it_is(tmp_path, db):
+    await queued_with(tmp_path, db, page_or_section="Page 66")
+    assert "page or section: Page 66" in markdown(start())
+
+
+async def test_the_two_sources_are_two_bordered_cards_and_the_review_is_not_a_third(tmp_path, db):
+    await queued(tmp_path, db)
+    at = start()
+    cards = bordered(at.tabs[1])
+    assert len(cards) == 2
+    first, second = (" ".join(m.value for m in card.markdown) for card in cards)
+    assert first.startswith("**Source A: SEC filing**") and second.startswith("**Source B: internal ledger**")
+    assert "rq-amount" in first and "rq-amount" in second
+
+
+async def test_a_source_with_no_value_says_so_and_cannot_be_approved(tmp_path, db):
+    Store(db).save_result(await run(tmp_path, filing=changed(income=row("Operating income", None)), ledger=CONFLICT))
+    at = start()
+    assert "value not recorded" in markdown(at)
+    assert at.button(key="approve-A-1").disabled and not at.warning
+
+
+def test_the_app_imports_when_streamlit_runs_it_with_only_ui_on_the_path(db):
+    """AppTest sees pytest's pythonpath; `streamlit run ui/app.py` does not, and evals is not an installed package."""
+    root = APP.parents[1]
+    done = subprocess.run(
+        [sys.executable, "-I", "-c", "import sys; sys.path.insert(0, 'ui'); import app"],
+        cwd=root, capture_output=True, text=True, encoding="utf-8", check=False,
+        env={**os.environ, "PYTHONPATH": "", "RECONCILER_DB": str(db)},
+    )
+    assert "ModuleNotFoundError" not in done.stderr, done.stderr[-400:]
 
 
 def test_the_app_config_hides_streamlit_chrome():
