@@ -13,3 +13,4 @@ data/embeddings/
 .agents/
 .claude/skills/developing-with-streamlit
 .playwright-cli/
+graphify-out/cache/
